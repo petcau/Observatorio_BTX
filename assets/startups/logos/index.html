@@ -12,6 +12,8 @@
     main { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; }
     article { min-width: 0; padding: 14px; background: #fff; border: 1px solid #ded7e2; border-radius: 12px; box-shadow: 0 6px 18px rgba(42, 13, 67, .06); }
     figure { height: 120px; margin: 0 0 10px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: linear-gradient(135deg, #fff, #f4f7fa); }
+    figure.logo-fundo-escuro { background: #000; }
+    figure.logo-fundo-sdw { background: #156665; }
     img { width: 100%; height: 100%; object-fit: contain; }
     strong, small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     small { margin-top: 3px; color: #766c7c; }
@@ -30,7 +32,7 @@
         const items = manifest.resultados.filter((item) => item.status === "baixada");
         document.querySelector("#resumo").textContent = `${items.length} de ${manifest.total} logos encontradas`;
         document.querySelector("#galeria").innerHTML = items.map((item) => `<article>
-          <figure><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
+          <figure class="${item.rank === 4 ? "logo-fundo-escuro" : item.rank === 30 ? "logo-fundo-sdw" : ""}"><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
           <strong>${item.rank}. ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</strong>
           <small>${item.metodo}</small>
         </article>`).join("");

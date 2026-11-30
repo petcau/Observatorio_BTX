@@ -118,6 +118,8 @@
     .startup-logo-preview[hidden] { display: none; }
     .startup-logo-preview .fechar { position: absolute; top: 8px; right: 8px; width: 30px; height: 30px; padding: 0; color: var(--soft); border: 0; border-radius: 50%; background: #eef3f6; font: 700 20px/30px Arial, sans-serif; cursor: pointer; }
     .startup-logo-quadro { display: grid; place-items: center; height: 170px; margin-bottom: 12px; padding: 12px; overflow: hidden; border-radius: 10px; background: #f7f9fa; }
+    .startup-logo-quadro.logo-fundo-escuro { background: #000; }
+    .startup-logo-quadro.logo-fundo-sdw { background: #156665; }
     .startup-logo-quadro img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
     .startup-logo-preview strong { display: block; padding-right: 28px; color: var(--deep); font-size: 1rem; }
     .startup-logo-preview span { display: block; margin-top: 4px; color: var(--soft); font-size: .8rem; }
@@ -464,8 +466,11 @@
         const logo = startupLogosPorRank.get(String(item.Rank || ""));
         const painel = $("startupLogoPreview");
         const imagem = $("startupLogoImagem");
+        const quadro = imagem.closest(".startup-logo-quadro");
         $("startupLogoNome").textContent = item.Startup || "Startup";
         painel.hidden = false;
+        quadro.classList.toggle("logo-fundo-escuro", String(item.Rank || "") === "4");
+        quadro.classList.toggle("logo-fundo-sdw", String(item.Rank || "") === "30");
 
         if (logo) {
           imagem.hidden = false;
