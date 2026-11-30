@@ -2027,6 +2027,17 @@ body.internal-page .top-row--internal + .numbers-hero {
     box-shadow: 0 24px 58px rgba(29, 8, 54, .2);
   }
 
+  html[data-layout="landscape"] .profile-land__side::after {
+    content: "";
+    position: absolute;
+    right: -34px;
+    bottom: -34px;
+    width: 100px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(245, 106, 11, .45);
+    transform: rotate(45deg);
+    pointer-events: none;
+  }
 
   html[data-layout="landscape"] .profile-land__side .profile-land__name,
   html[data-layout="landscape"] .profile-land__side .profile-land__meta,
@@ -2975,7 +2986,7 @@ body.internal-page .numbers-hero__lead {
   .startup-card:hover, .startup-card:focus-within { transform: none; }
 }
 
-/* ===== Moldura BTX 26 (painel da foto/logo): borda recortada, etiqueta e faixa de logos =====
+/* ===== Moldura BTX 26 (só no perfil da startup): borda recortada e faixa de logos =====
    As medidas usam a largura da própria moldura (cqw), então ela cresce e encolhe por igual. */
 html .btx-frame.btx-frame {
   container-type: inline-size;
@@ -2987,8 +2998,7 @@ html .btx-frame.btx-frame {
   background: #7d1f96;
   border-radius: 0;
 }
-html .paulo-template .btx-frame.btx-frame { position: absolute; }
-html .profile-land__side.btx-frame, html .startup-profile__side.btx-frame { position: relative; }
+html .startup-profile__side.btx-frame { position: relative; }
 .btx-frame > *,
 .btx-frame::before,
 .btx-frame::after {
@@ -3037,32 +3047,6 @@ html .profile-land__side.btx-frame, html .startup-profile__side.btx-frame { posi
   background: linear-gradient(145deg, #16062f, #2f0d4d);
   clip-path: var(--frame-shape);
 }
-/* etiqueta: tira laranja e bloco roxo com o logo */
-.btx-frame > .btx-frame__tag {
-  position: absolute;
-  z-index: 3;
-  left: 0;
-  top: min(7cqw, 48px);
-  width: min(30cqw, 220px);
-  display: flex;
-  flex-direction: column;
-  pointer-events: none;
-}
-.btx-frame__tag::before {
-  content: "";
-  height: min(3.6cqw, 26px);
-  background: #f2641c;
-  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
-}
-.btx-frame .btx-frame__tag img {
-  position: static;
-  width: 90%;
-  height: auto;
-  padding: min(1.8cqw, 13px) min(4.2cqw, 30px) min(1.8cqw, 13px) min(2.8cqw, 20px);
-  object-fit: contain;
-  background: #651f80;
-  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
-}
 /* faixa de baixo: aceita mais logos lado a lado (ex.: Sebrae) */
 .btx-frame > .btx-frame__bar {
   position: absolute;
@@ -3100,19 +3084,6 @@ html .profile-land__side.btx-frame, html .startup-profile__side.btx-frame { posi
   stroke: #34094b;
   stroke-width: 2;
   pointer-events: none;
-}
-
-/* ficha do pesquisador (celular e totem): a foto preenche a moldura */
-.paulo-template .btx-frame__inner { background: linear-gradient(145deg, #eff6ff, #dbeafe); }
-.paulo-template .btx-frame__inner > img { position: absolute; inset: 0; }
-.paulo-template .btx-frame .paulo-template__photo-fallback { font-size: 30cqw; }
-
-/* perfil do pesquisador em paisagem */
-@media (min-width: 900px) {
-  html[data-layout="landscape"] .profile-land__side .btx-frame__inner { gap: clamp(8px, 1.4vh, 16px); padding-bottom: clamp(14px, 2vh, 24px); }
-  html[data-layout="landscape"] .profile-land__side .profile-land__photo { border: 0; border-radius: 0; box-shadow: none; }
-  html[data-layout="landscape"] .profile-land__side .profile-land__head,
-  html[data-layout="landscape"] .profile-land__side .profile-land__facts { margin-inline: calc(var(--notch, 22px) + 12px); }
 }
 
 /* perfil da startup */
