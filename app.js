@@ -873,6 +873,11 @@
     return `<${tag} class="${classes}" aria-label="${escapeHTML(label)}">${escapeHTML(displayValue)}</${tag}>`;
   }
 
+  // Enfeites da moldura BTX 26: etiqueta, faixa de logos e símbolos (só visuais)
+  const BTX_FRAME_DECOR = `<span class="btx-frame__tag" aria-hidden="true"><img src="assets/logo_btx1.png" alt="" /></span>
+    <span class="btx-frame__bar" aria-hidden="true"><img src="assets/marca-do-lado-da-gente.png" alt="" /></span>
+    <svg class="btx-frame__marks" viewBox="0 0 96 16" aria-hidden="true"><path d="M1 1v14M5 1v14M8 1v14M13 1v14M16 1v14M21 1v14M25 1v14M28 1v14M33 1v14"/><path d="M50 2v12M44 8h12M46 4l8 8M54 4l-8 8M66 4l8 8M74 4l-8 8"/><circle cx="88" cy="8" r="4.5"/><circle cx="88" cy="8" r="1"/></svg>`;
+
   // Biografia em tópicos; quem não tem tópicos continua com o texto corrido
   function bioMarkup(researcher, text) {
     const topics = researcher.topicos;
@@ -1220,7 +1225,7 @@
       </div>
       <section class="paulo-template" aria-label="Ficha Descubra um talento da ciência">
         <img class="paulo-template__base" src="${isPhoneScreen() ? PAULO_TEMPLATE_IMAGE_PHONE : PAULO_TEMPLATE_IMAGE}" alt="" aria-hidden="true" decoding="async" />
-        <div class="paulo-template__photo" data-photo>${photoMarkup}</div>
+        <div class="paulo-template__photo btx-frame"><div class="btx-frame__inner" data-photo>${photoMarkup}</div>${BTX_FRAME_DECOR}</div>
         <div class="paulo-template__name${textFitClass(selected.nome, 22, 32)}" id="profile-title" tabindex="-1">
           <strong>${escapeHTML(selected.nome)}</strong>
           ${profileMeta ? `<span>${escapeHTML(profileMeta)}</span>` : ""}
@@ -1297,7 +1302,7 @@
         image.remove();
       });
     });
-    root.querySelectorAll(".paulo-template__photo img").forEach((image) => {
+    root.querySelectorAll("[data-photo] img").forEach((image) => {
       image.addEventListener("error", () => {
         const photo = image.closest("[data-photo]");
         photo.classList.add("is-empty");
@@ -1320,24 +1325,24 @@
         <strong>${escapeHTML(metric.value)}</strong>
       </div>`).join("");
 
-    // Esquerda: nome, foto e quadros. Direita: biografia e produções.
+    // Esquerda (moldura BTX): foto, nome e quadros. Direita: biografia e produções.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
-      <div class="profile-land__side">
-        <div class="profile-land__head">
-          <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
-          ${loveButtonMarkup(selected)}
-        </div>
+      <div class="profile-land__side btx-frame"><div class="btx-frame__inner">
         <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
           <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
           ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
         </figure>
+        <div class="profile-land__head">
+          <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
+          ${loveButtonMarkup(selected)}
+        </div>
         <div class="profile-land__facts">
           ${fact("flask", "Área de atuação", selected.area)}
           ${fact("degree", "Grau de formação", selected.graduacao)}
           ${fact("institution", "", institution)}
           ${fact("location", "Cidade de atuação", selected.cidade)}
         </div>
-      </div>
+      </div>${BTX_FRAME_DECOR}</div>
       <div class="profile-land__info">
         <h2 class="profile-land__titulo-bio">Biografia</h2>
         <div class="profile-land__bio">

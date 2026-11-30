@@ -2027,17 +2027,6 @@ body.internal-page .top-row--internal + .numbers-hero {
     box-shadow: 0 24px 58px rgba(29, 8, 54, .2);
   }
 
-  html[data-layout="landscape"] .profile-land__side::after {
-    content: "";
-    position: absolute;
-    right: -34px;
-    bottom: -34px;
-    width: 100px;
-    aspect-ratio: 1;
-    border: 1px solid rgba(245, 106, 11, .45);
-    transform: rotate(45deg);
-    pointer-events: none;
-  }
 
   html[data-layout="landscape"] .profile-land__side .profile-land__name,
   html[data-layout="landscape"] .profile-land__side .profile-land__meta,
@@ -2893,17 +2882,6 @@ body.internal-page .numbers-hero__lead {
   border-radius: 18px;
   box-shadow: 0 24px 58px rgba(29, 8, 54, .2);
 }
-.startup-profile__side::after {
-  content: "";
-  position: absolute;
-  right: -34px;
-  bottom: -34px;
-  width: 100px;
-  aspect-ratio: 1;
-  border: 1px solid rgba(245, 106, 11, .45);
-  transform: rotate(45deg);
-  pointer-events: none;
-}
 .startup-profile__side h1 {
   margin: 0;
   color: #fff;
@@ -2996,3 +2974,155 @@ body.internal-page .numbers-hero__lead {
   .startup-card { transition: none; }
   .startup-card:hover, .startup-card:focus-within { transform: none; }
 }
+
+/* ===== Moldura BTX 26 (painel da foto/logo): borda recortada, etiqueta e faixa de logos =====
+   As medidas usam a largura da própria moldura (cqw), então ela cresce e encolhe por igual. */
+html .btx-frame.btx-frame {
+  container-type: inline-size;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  background: #7d1f96;
+  border-radius: 0;
+}
+html .paulo-template .btx-frame.btx-frame { position: absolute; }
+html .profile-land__side.btx-frame, html .startup-profile__side.btx-frame { position: relative; }
+.btx-frame > *,
+.btx-frame::before,
+.btx-frame::after {
+  --edge: clamp(4px, 2.6cqw, 18px);
+  --foot: clamp(18px, 11cqw, 68px);
+  --notch: clamp(6px, 4.4cqw, 28px);
+  --cut: clamp(8px, 5cqw, 32px);
+  --frame-shape: polygon(
+    var(--cut) 0, calc(100% - var(--cut)) 0, 100% var(--cut),
+    100% 14%, calc(100% - var(--notch)) calc(14% + var(--notch)), calc(100% - var(--notch)) calc(32% - var(--notch)), 100% 32%,
+    100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, var(--cut) 100%, 0 calc(100% - var(--cut)),
+    0 88%, var(--notch) calc(88% - var(--notch)), var(--notch) calc(68% + var(--notch)), 0 68%,
+    0 var(--cut)
+  );
+}
+/* filete claro em volta do recorte */
+.btx-frame::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--edge) - 2px) calc(var(--edge) - 2px) calc(var(--foot) - 2px);
+  background: #cf5bec;
+  clip-path: var(--frame-shape);
+}
+/* parafusos nos cantos */
+.btx-frame::after {
+  --dot: clamp(2px, 1.1cqw, 7px);
+  --at: calc(var(--edge) + var(--dot) * .5);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--at) var(--at), #34094b var(--dot), transparent calc(var(--dot) + 1px)),
+    radial-gradient(circle at calc(100% - var(--at)) var(--at), #34094b var(--dot), transparent calc(var(--dot) + 1px)),
+    radial-gradient(circle at var(--at) calc(100% - var(--at)), #34094b var(--dot), transparent calc(var(--dot) + 1px));
+}
+.btx-frame > .btx-frame__inner {
+  position: relative;
+  z-index: 1;
+  min-height: 0;
+  flex: 1 1 auto;
+  margin: var(--edge) var(--edge) var(--foot);
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(145deg, #16062f, #2f0d4d);
+  clip-path: var(--frame-shape);
+}
+/* etiqueta: tira laranja e bloco roxo com o logo */
+.btx-frame > .btx-frame__tag {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  top: min(7cqw, 48px);
+  width: min(30cqw, 220px);
+  display: flex;
+  flex-direction: column;
+  pointer-events: none;
+}
+.btx-frame__tag::before {
+  content: "";
+  height: min(3.6cqw, 26px);
+  background: #f2641c;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+.btx-frame .btx-frame__tag img {
+  position: static;
+  width: 90%;
+  height: auto;
+  padding: min(1.8cqw, 13px) min(4.2cqw, 30px) min(1.8cqw, 13px) min(2.8cqw, 20px);
+  object-fit: contain;
+  background: #651f80;
+  clip-path: polygon(0 0, 100% 0, 89% 100%, 0 100%);
+}
+/* faixa de baixo: aceita mais logos lado a lado (ex.: Sebrae) */
+.btx-frame > .btx-frame__bar {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  width: 58%;
+  height: calc(var(--foot) + min(1cqw, 6px));
+  padding: min(1.1cqw, 7px) min(5cqw, 30px) min(1.1cqw, 7px) min(8cqw, 50px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: min(4cqw, 26px);
+  background: #571a73;
+  clip-path: polygon(6% 0, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.btx-frame .btx-frame__bar img {
+  position: static;
+  width: auto;
+  height: 100%;
+  padding: min(.7cqw, 4px) min(1.4cqw, 9px);
+  object-fit: contain;
+  background: #fff;
+  border-radius: min(.8cqw, 5px);
+}
+.btx-frame > .btx-frame__marks {
+  position: absolute;
+  z-index: 2;
+  left: 8cqw;
+  bottom: calc(var(--foot) / 2 - min(1.5cqw, 9px));
+  width: min(22cqw, 140px);
+  height: min(3cqw, 18px);
+  fill: none;
+  stroke: #34094b;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+/* ficha do pesquisador (celular e totem): a foto preenche a moldura */
+.paulo-template .btx-frame__inner { background: linear-gradient(145deg, #eff6ff, #dbeafe); }
+.paulo-template .btx-frame__inner > img { position: absolute; inset: 0; }
+.paulo-template .btx-frame .paulo-template__photo-fallback { font-size: 30cqw; }
+
+/* perfil do pesquisador em paisagem */
+@media (min-width: 900px) {
+  html[data-layout="landscape"] .profile-land__side .btx-frame__inner { gap: clamp(8px, 1.4vh, 16px); padding-bottom: clamp(14px, 2vh, 24px); }
+  html[data-layout="landscape"] .profile-land__side .profile-land__photo { border: 0; border-radius: 0; box-shadow: none; }
+  html[data-layout="landscape"] .profile-land__side .profile-land__head,
+  html[data-layout="landscape"] .profile-land__side .profile-land__facts { margin-inline: calc(var(--notch, 22px) + 12px); }
+}
+
+/* perfil da startup */
+.startup-profile .btx-frame__inner { gap: clamp(12px, 1.8vh, 20px); padding-bottom: clamp(16px, 2.4vh, 28px); }
+.startup-profile .btx-frame__inner > h1,
+.startup-profile .btx-frame__inner > .startup-profile__site { margin-inline: calc(var(--notch) + 12px); }
+.startup-profile .startup-profile__logo {
+  height: clamp(320px, 40vh, 560px);
+  padding: min(32cqw, 225px) calc(var(--notch) + 22px) clamp(18px, 4cqw, 40px);
+  border: 0;
+  border-radius: 0;
+}
+.startup-profile .startup-profile__logo.is-empty { padding-top: min(30cqw, 200px); }
