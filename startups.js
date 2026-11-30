@@ -1,14 +1,11 @@
-// Página "Startups Baianas". Lê só o arquivo público (data/ferramentas/gerar_startups_publico.js);
+// Páginas "Startups Baianas" (startups.html) e perfil da startup (startup.html?s=nome-da-startup).
+// Lê só o arquivo público (data/ferramentas/gerar_startups_publico.js);
 // nunca o startups.csv, que tem dados internos.
 (() => {
   "use strict";
 
   const DATA_URL = "data/startups_publico.json";
   const LOGO_PATH = "assets/startups/publico/";
-
-  const grid = document.querySelector("#startup-grid");
-  const count = document.querySelector("#startup-count");
-  const search = document.querySelector("#startup-search");
   let startups = [];
 
   const escapeHTML = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({
@@ -17,44 +14,85 @@
 
   // busca sem diferenciar maiúsculas nem acentos
   const normalize = (value) => String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const slug = (name) => normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  const profileURL = (item) => `startup.html?s=${encodeURIComponent(item.id)}`;
 
   const initials = (name) => name.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).slice(0, 2)
     .map((word) => word[0]).join("").toLocaleUpperCase("pt-BR");
 
-  function cardMarkup({ nome, diferencial, site, logo, fundo }) {
-    const logoClass = logo ? (fundo ? ` startup-card__logo--${escapeHTML(fundo)}` : "") : " is-empty";
-    return `<article class="startup-card">
-      <div class="startup-card__logo${logoClass}">
-        ${logo ? `<img src="${LOGO_PATH}${encodeURIComponent(logo)}" alt="Logo ${escapeHTML(nome)}" loading="lazy" decoding="async" />` : ""}
-        <span aria-hidden="true">${escapeHTML(initials(nome))}</span>
-      </div>
-      <h3>${escapeHTML(nome)}</h3>
-      <p>${escapeHTML(diferencial)}</p>
-      ${site ? `<a class="startup-card__link" href="${escapeHTML(site)}" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site de ${escapeHTML(nome)} (abre em nova aba)">Visitar site <span aria-hidden="true">↗</span></a>` : ""}
-    </article>`;
+  // "https://www.exemplo.com.br/inicio" → "exemplo.com.br"
+  function siteLabel(site) {
+    try {
+      return new URL(site).hostname.replace(/^www\./, "");
+    } catch {
+      return "Site da startup";
+    }
   }
 
-  function render() {
-    const term = normalize(search.value.trim());
-    const filtered = startups.filter((item) => item.searchable.includes(term));
-    count.textContent = `${filtered.length} ${filtered.length === 1 ? "startup" : "startups"}`;
-    grid.innerHTML = filtered.length
-      ? filtered.map(cardMarkup).join("")
-      : '<div class="empty-state"><h3>Nenhuma startup encontrada</h3><p>Tente buscar por outra palavra.</p></div>';
-    grid.querySelectorAll(".startup-card__logo img").forEach((image) => {
+  function logoMarkup({ nome, logo, fundo }, className = "") {
+    const logoClass = logo ? (fundo ? ` startup-card__logo--${escapeHTML(fundo)}` : "") : " is-empty";
+    return `<div class="startup-card__logo${logoClass}${className ? ` ${className}` : ""}">
+      ${logo ? `<img src="${LOGO_PATH}${encodeURIComponent(logo)}" alt="Logo ${escapeHTML(nome)}" loading="lazy" decoding="async" />` : ""}
+      <span aria-hidden="true">${escapeHTML(initials(nome))}</span>
+    </div>`;
+  }
+
+  // logo que não carrega: mostra as iniciais
+  function bindLogoFallbacks(container) {
+    container.querySelectorAll(".startup-card__logo img").forEach((image) => {
       image.addEventListener("error", () => {
-        image.parentElement.className = "startup-card__logo is-empty";
+        image.parentElement.classList.remove("startup-card__logo--escuro", "startup-card__logo--verde");
+        image.parentElement.classList.add("is-empty");
         image.remove();
       }, { once: true });
     });
   }
 
-  async function initialize() {
+  function siteLinkMarkup(item, className, content) {
+    return `<a class="${className}" href="${escapeHTML(item.site)}" target="_blank" rel="noopener noreferrer" aria-label="Visitar o site de ${escapeHTML(item.nome)} (abre em nova aba)">${content}</a>`;
+  }
+
+  // O link do nome cobre o cartão inteiro (CSS); "Visitar site" fica por cima dele
+  function cardMarkup(item) {
+    return `<article class="startup-card">
+      ${logoMarkup(item)}
+      <h3><a class="startup-card__open" href="${profileURL(item)}">${escapeHTML(item.nome)}</a></h3>
+      <p>${escapeHTML(item.diferencial)}</p>
+      ${item.site ? siteLinkMarkup(item, "startup-card__link", 'Visitar site <span aria-hidden="true">↗</span>') : ""}
+    </article>`;
+  }
+
+  async function loadStartups() {
+    const response = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Falha ao carregar as startups (${response.status})`);
+    const payload = await response.json();
+    startups = payload.startups.map((item) => ({
+      ...item,
+      id: slug(item.nome),
+      searchable: normalize(`${item.nome} ${item.diferencial}`)
+    }));
+  }
+
+  const errorMarkup = '<div class="empty-state" role="alert"><h3>Não foi possível carregar as startups</h3><p>Verifique a conexão e tente de novo.</p></div>';
+
+  // ===== Lista =====
+  async function initializeList() {
+    const grid = document.querySelector("#startup-grid");
+    const count = document.querySelector("#startup-count");
+    const search = document.querySelector("#startup-search");
+
+    const render = () => {
+      const term = normalize(search.value.trim());
+      const filtered = startups.filter((item) => item.searchable.includes(term));
+      count.textContent = `${filtered.length} ${filtered.length === 1 ? "startup" : "startups"}`;
+      grid.innerHTML = filtered.length
+        ? filtered.map(cardMarkup).join("")
+        : '<div class="empty-state"><h3>Nenhuma startup encontrada</h3><p>Tente buscar por outra palavra.</p></div>';
+      bindLogoFallbacks(grid);
+    };
+
     try {
-      const response = await fetch(DATA_URL, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`Falha ao carregar as startups (${response.status})`);
-      const payload = await response.json();
-      startups = payload.startups.map((item) => ({ ...item, searchable: normalize(`${item.nome} ${item.diferencial}`) }));
+      await loadStartups();
       render();
       search.addEventListener("input", render);
       document.querySelector("#startup-clear").addEventListener("click", () => {
@@ -65,9 +103,70 @@
     } catch (error) {
       console.error("Não foi possível carregar as startups:", error);
       count.textContent = "";
-      grid.innerHTML = '<div class="empty-state" role="alert"><h3>Não foi possível carregar as startups</h3><p>Verifique a conexão e tente de novo.</p></div>';
+      grid.innerHTML = errorMarkup;
     }
   }
 
-  initialize();
+  // ===== Perfil =====
+  function pickRandom(excluded, size) {
+    const pool = startups.filter((item) => item !== excluded);
+    for (let i = pool.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    return pool.slice(0, size);
+  }
+
+  function renderProfile(root) {
+    const id = new URLSearchParams(window.location.search).get("s");
+    const item = startups.find((startup) => startup.id === id);
+    if (!item) {
+      document.title = "Startup não encontrada • Ciência na Bahia";
+      root.innerHTML = `<div class="empty-state"><h1>Startup não encontrada</h1>
+        <p><a class="touch-button" href="startups.html">Ver todas as startups</a></p></div>`;
+      return;
+    }
+
+    document.title = `${item.nome} • Startups Baianas`;
+    const [next, ...others] = pickRandom(item, 4);
+    root.innerHTML = `<article class="startup-profile" aria-labelledby="startup-name">
+      <section class="startup-profile__side">
+        <h1 id="startup-name" tabindex="-1">${escapeHTML(item.nome)}</h1>
+        ${logoMarkup(item, "startup-profile__logo")}
+        ${item.site ? siteLinkMarkup(item, "startup-profile__site", `<span><small>Visitar site</small><strong>${escapeHTML(siteLabel(item.site))}</strong></span><span aria-hidden="true">↗</span>`) : ""}
+      </section>
+      <section class="startup-profile__info">
+        <div class="startup-profile__about">
+          <h2>Diferencial</h2>
+          <p>${escapeHTML(item.diferencial)}</p>
+        </div>
+        <div class="startup-profile__more">
+          <h2>Conheça também</h2>
+          <div class="startup-profile__others">
+            ${others.map((other) => `<a class="startup-mini" href="${profileURL(other)}">${logoMarkup(other)}<strong>${escapeHTML(other.nome)}</strong></a>`).join("")}
+          </div>
+        </div>
+        <div class="startup-profile__controls">
+          <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
+          <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+    </article>`;
+    bindLogoFallbacks(root);
+  }
+
+  async function initializeProfile() {
+    const root = document.querySelector("#startup-content");
+    try {
+      await loadStartups();
+      renderProfile(root);
+      window.scrollTo(0, 0);
+    } catch (error) {
+      console.error("Não foi possível carregar a startup:", error);
+      root.innerHTML = errorMarkup;
+    }
+  }
+
+  if (document.body.dataset.page === "startup") initializeProfile();
+  else initializeList();
 })();
