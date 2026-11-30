@@ -1,0 +1,632 @@
+{
+ "total": 120,
+ "startups": [
+  {
+   "nome": "+ SOLIDÁRIO EDUCAÇÃO e TECNOLOGIAS ESG",
+   "diferencial": "Modelo híbrido: marketplace de bolsas com receita recorrente por 36 meses por aluno."
+  },
+  {
+   "nome": "4AM",
+   "diferencial": "Simulação computacional e manufatura aditiva aplicadas a peças de óleo, gás e energia.",
+   "site": "https://4amengineering.com.br/"
+  },
+  {
+   "nome": "Aê Comunicação",
+   "diferencial": "Comunicação terceirizada para empreendedoras, sem precisar acompanhar cada etapa."
+  },
+  {
+   "nome": "Ágilitt",
+   "diferencial": "SaaS de gestão para empresas de serviço guiado por metodologia própria.",
+   "site": "https://www.agilitt.com.br/",
+   "logo": "agilitt.svg"
+  },
+  {
+   "nome": "AIMOTECH GAME STUDIO",
+   "diferencial": "Metodologia de formação em jogos validada em 4 edições, com referências culturais dos territórios.",
+   "site": "https://aimotech.com.br/",
+   "logo": "aimotech-game-studio.webp"
+  },
+  {
+   "nome": "Âmbar kombuchas",
+   "diferencial": "Kombucha com produtos apícolas, desenvolvida a partir de pesquisa acadêmica."
+  },
+  {
+   "nome": "AMBI9",
+   "diferencial": "Engenharia de materiais que transforma resíduo industrial em produto especificado, não commodity."
+  },
+  {
+   "nome": "Amorídico - Escola de Negócios Jurídicos",
+   "diferencial": "Une Direito, gestão, empreendedorismo e tecnologia na formação jurídica.",
+   "site": "https://www.instagram.com/amoridico/"
+  },
+  {
+   "nome": "Amplia Idiomas",
+   "diferencial": "Tecnologia própria de baixo custo e forte inserção comunitária na gestão educacional.",
+   "site": "https://www.ampliaidiomas.com.br/",
+   "logo": "amplia-idiomas.png"
+  },
+  {
+   "nome": "Appimmovi",
+   "diferencial": "Inteligência imobiliária com dados de municípios do interior, fora do foco das grandes plataformas."
+  },
+  {
+   "nome": "Areja",
+   "diferencial": "Ventilação inteligente que reduz o consumo do ar-condicionado em ônibus, com telemetria.",
+   "site": "https://arejamob.com/",
+   "logo": "areja.png"
+  },
+  {
+   "nome": "Bold Solution",
+   "diferencial": "Soluções sob medida que integram agentes de IA, automação e dados.",
+   "site": "https://www.boldsolution.com.br/",
+   "logo": "bold-solution.webp"
+  },
+  {
+   "nome": "Bora Planejar",
+   "diferencial": "IA generativa com curadoria pedagógica que considera a realidade de cada turma."
+  },
+  {
+   "nome": "BRANEF TECNOLOGIA DA INFORMAÇÃO S.A.",
+   "diferencial": "Especialização em licenciamento sanitário e ambiental para órgãos públicos, com base instalada consolidada.",
+   "site": "https://www.branef.com.br/"
+  },
+  {
+   "nome": "Bratecon",
+   "diferencial": "Modelos próprios de visão computacional para avarias de veículos e portaria.",
+   "site": "https://frotapilot.com.br/",
+   "logo": "bratecon.png"
+  },
+  {
+   "nome": "C2C Seller",
+   "diferencial": "Afiliados, indicação e cashback numa só plataforma integrada à Nuvemshop.",
+   "site": "https://www.c2cseller.com/"
+  },
+  {
+   "nome": "Cacaus Biocosméticos",
+   "diferencial": "Bioprocessos que reaproveitam resíduos do cacau e reduzem emissões e consumo de água.",
+   "site": "https://cacausbiocosmeticos.lojavirtualnuvem.com.br/",
+   "logo": "cacaus-biocosmeticos.webp"
+  },
+  {
+   "nome": "Canteiro Circular",
+   "diferencial": "IA que reconhece materiais no canteiro e conecta obra, diretoria e recicladores, inclusive offline.",
+   "site": "https://www.canteirocircular.com.br/"
+  },
+  {
+   "nome": "Capim Pimenta cosméticos LTDA",
+   "diferencial": "Dermocosméticos da biodiversidade com análise facial por IA.",
+   "site": "https://capimpimenta.com/"
+  },
+  {
+   "nome": "Cayres Transmídia: Games, Narrativas e Educação LTDA",
+   "diferencial": "Base tecnológica reutilizável que barateia experiências gamificadas sob medida.",
+   "site": "https://victorcayres.com.br/"
+  },
+  {
+   "nome": "Chama Drone",
+   "diferencial": "Marketplace especializado em serviços com drones agrícolas."
+  },
+  {
+   "nome": "CITI Tour Rural",
+   "diferencial": "Integra transporte, turismo rural e agricultura familiar numa mesma plataforma.",
+   "site": "https://linktr.ee/citirural",
+   "logo": "citi-tour-rural.png"
+  },
+  {
+   "nome": "Clube Conecta Fácil",
+   "diferencial": "Acesso ao comércio local via CDL e Rotary, com clube de benefícios para empresas.",
+   "site": "https://clubeconectafacil.com.br/home/",
+   "logo": "clube-conecta-facil.png"
+  },
+  {
+   "nome": "COGNITIO ONE TECNOLOGIA E EDUCAÇÃO LTDA",
+   "diferencial": "IA jurídica ancorada em fontes confiáveis para órgãos públicos.",
+   "site": "https://beta.cognitio.one/",
+   "logo": "cognitio-one-tecnologia-e-educacao-ltda.png"
+  },
+  {
+   "nome": "Conduzzir",
+   "diferencial": "Digitaliza a contratação de aulas de direção num mercado fragmentado.",
+   "site": "https://conduzzir.com.br/",
+   "logo": "conduzzir.svg"
+  },
+  {
+   "nome": "ConnectPlant",
+   "diferencial": "IoT, sensores, automação e alertas num só produto para hidroponia e aquaponia."
+  },
+  {
+   "nome": "Delta Tecnologia e Sistemas",
+   "diferencial": "App de condomínio com desenvolvimento personalizado."
+  },
+  {
+   "nome": "DGTAXPLUS",
+   "diferencial": "IA generativa ancorada em big data tributário próprio de 220 mil empresas.",
+   "site": "https://dgtax.com.br/",
+   "logo": "dgtaxplus.png"
+  },
+  {
+   "nome": "DOM NUTRI PRODUTOS ALIMENTÍCIOS LTADA",
+   "diferencial": "Alimentos de licuri colhido por mulheres camponesas e quilombolas da Caatinga."
+  },
+  {
+   "nome": "Dre Metrics",
+   "diferencial": "DRE, fluxo de caixa e indicadores automatizados a partir da experiência em consultoria.",
+   "site": "https://www.dremetrics.com.br/",
+   "logo": "dre-metrics.png"
+  },
+  {
+   "nome": "DUMAR",
+   "diferencial": "Coletes inteligentes sob medida para profissionais do mar, com PI no INPI e SENAI CIMATEC."
+  },
+  {
+   "nome": "Dyna Tecnologia",
+   "diferencial": "Tecnologia sob medida para PMEs, incluindo dispositivo de proteção para mulheres.",
+   "site": "https://dynatecnologia.com/",
+   "logo": "dyna-tecnologia.png"
+  },
+  {
+   "nome": "Eletroid",
+   "diferencial": "Integra equipamentos de várias marcas numa plataforma em nuvem, com hardware de baixo custo.",
+   "site": "https://eletroid.com.br/",
+   "logo": "eletroid.jpg"
+  },
+  {
+   "nome": "EndoAfetos",
+   "diferencial": "Educação em saúde e acolhimento para mulheres com endometriose.",
+   "site": "https://endoafetos.com.br/",
+   "logo": "endoafetos.png"
+  },
+  {
+   "nome": "ER.IA",
+   "diferencial": "Software house com produtos SaaS próprios e acessíveis para pequenos negócios.",
+   "site": "https://eria.tec.br/",
+   "logo": "er-ia.png"
+  },
+  {
+   "nome": "Escavador",
+   "diferencial": "Base judicial proprietária com +500 milhões de processos e LLM jurídico próprio, cara de replicar.",
+   "site": "https://escavador.com/",
+   "logo": "escavador.png"
+  },
+  {
+   "nome": "EtiquetAí",
+   "diferencial": "ERP para moda que unifica loja física e online, com etiquetas e e-commerce integrados.",
+   "site": "https://etiquetai.com.br/",
+   "logo": "etiquetai.webp"
+  },
+  {
+   "nome": "FlowEcho",
+   "diferencial": "Medição de vazão multifásica não invasiva por ressonância magnética, em linha de processo."
+  },
+  {
+   "nome": "FLYSERV DRONES",
+   "diferencial": "Limpeza industrial por drone com até 70% menos custo e 95% menos tempo de serviço.",
+   "site": "https://flyservdrones.com.br/",
+   "logo": "flyserv-drones.webp"
+  },
+  {
+   "nome": "Forgalenic",
+   "diferencial": "Bases galênicas com nanotecnologia embarcada para indústria e farmácias de manipulação."
+  },
+  {
+   "nome": "Forpy",
+   "diferencial": "Regras da Anvisa e do MAPA embutidas no software: o cliente fica conforme sem ser especialista.",
+   "site": "https://www.forpy.com.br/",
+   "logo": "forpy.jpg"
+  },
+  {
+   "nome": "Georaiz",
+   "diferencial": "Bioinsumo BIOGEM adaptado ao solo tropical, com eficiência agronômica comprovada em campo.",
+   "site": "https://www.georaiz.com/",
+   "logo": "georaiz.png"
+  },
+  {
+   "nome": "GermFree",
+   "diferencial": "Nanopartículas metálicas antimicrobianas com base em microbiologia aplicada."
+  },
+  {
+   "nome": "Gestor Condo",
+   "diferencial": "Assistente de IA no WhatsApp para gestores de múltiplos condomínios.",
+   "site": "https://gestorcondo.com.br/",
+   "logo": "gestor-condo.webp"
+  },
+  {
+   "nome": "Gravae",
+   "diferencial": "Hardware e software integrados para replays esportivos, com receita de gestor, praticante e publicidade.",
+   "site": "https://gravae.io/",
+   "logo": "gravae.svg",
+   "fundo": "escuro"
+  },
+  {
+   "nome": "Greenchat",
+   "diferencial": "Omnichannel com agentes de IA, automação e gestão comercial integrados e personalizáveis.",
+   "site": "https://greenchat.com.br/",
+   "logo": "greenchat.png"
+  },
+  {
+   "nome": "Guidar Sense",
+   "diferencial": "Vibrações direcionais em 360° numa faixa de cabeça discreta, à frente de Sunu Band e WeWalk.",
+   "site": "https://www.linkedin.com/company/guidar-sense/",
+   "logo": "guidar-sense.svg"
+  },
+  {
+   "nome": "HAO EDU",
+   "diferencial": "Parser do SIGAA validado em 164 cursos, processado no navegador do aluno, com motor de regras por matriz.",
+   "site": "https://historicoacaademico.com/"
+  },
+  {
+   "nome": "HOWL MARKETING E VENDAS LTDA",
+   "diferencial": "Produção audiovisual, estratégia e tráfego pago no mesmo time, com marcas como Nissan e Accor.",
+   "site": "https://mkthowl.com/"
+  },
+  {
+   "nome": "IB Inteligência Baiana Inova Simples",
+   "diferencial": "Cardápio do PNAE com IA e base territorial, ligado à agricultura familiar."
+  },
+  {
+   "nome": "Imersão Azul",
+   "diferencial": "Coleção didática de cultura oceânica com chancela da UNESCO e formação de professores."
+  },
+  {
+   "nome": "Impactaê",
+   "diferencial": "Programas educacionais de impacto desenhados a partir dos objetivos de cada instituto ou fundação.",
+   "site": "https://www.impactae.org/links",
+   "logo": "impactae.png"
+  },
+  {
+   "nome": "Imtech",
+   "diferencial": "Sistema de central SAMU adaptável a cada serviço, com conhecimento especializado em regulação médica.",
+   "site": "https://www.imtech.com.br/",
+   "logo": "imtech.png"
+  },
+  {
+   "nome": "INOVALE",
+   "diferencial": "Isca com sensor sem fio que comprova a eficácia do controle de pragas."
+  },
+  {
+   "nome": "Instituto SDW",
+   "diferencial": "Saneamento descentralizado e água potável off-grid integrados a educação, alimentação e saúde comunitária.",
+   "site": "https://www.sdwforall.com/",
+   "logo": "instituto-sdw.webp",
+   "fundo": "verde"
+  },
+  {
+   "nome": "ITECH",
+   "diferencial": "Sensores espectrais e modelos preditivos próprios para diagnóstico de solo mais rápido e barato."
+  },
+  {
+   "nome": "K-TECH",
+   "diferencial": "Bengala que detecta e luva que avisa pelo tato, conectadas sem fio; patente depositada."
+  },
+  {
+   "nome": "KAELLO",
+   "diferencial": "ERP de 12 módulos nascido dentro de operações reais de serviço e BPO.",
+   "site": "https://www.kaello.com.br/",
+   "logo": "kaello.png"
+  },
+  {
+   "nome": "KONTULARI TECNOLOGIA LTDA",
+   "diferencial": "Gestão de informação fiscal simples, buscando dados direto nas fontes oficiais.",
+   "site": "https://kontulari.com.br/",
+   "logo": "kontulari-tecnologia-ltda.webp"
+  },
+  {
+   "nome": "Lead.IA",
+   "diferencial": "Entrega a IA comercial implantada e acompanhada, não o software solto."
+  },
+  {
+   "nome": "Levolt",
+   "diferencial": "Rede de microusinas solares de pequenos investidores, com créditos de energia ao consumidor.",
+   "site": "https://www.levolt.com.br/"
+  },
+  {
+   "nome": "Ludicus",
+   "diferencial": "Material próprio de ensino maker, baixo custo de implantação e 100% de renovação em 4 anos."
+  },
+  {
+   "nome": "Lyrio ESG IA",
+   "diferencial": "Experiência prática em consultoria ESG transformada em plataforma com IA e monitoramento.",
+   "site": "https://www.instagram.com/lyrioesg_sustentabilidade/"
+  },
+  {
+   "nome": "Made In Rudado",
+   "diferencial": "Cosmética vegana com ativos da Caatinga, como o óleo de licuri.",
+   "site": "https://madeinrudado.com.br/",
+   "logo": "made-in-rudado.webp"
+  },
+  {
+   "nome": "Maker Lab 3D",
+   "diferencial": "Pacote completo para espaços maker em escolas, com produtos próprios e plataforma gamificada.",
+   "site": "https://www.makerlab3d.com.br/"
+  },
+  {
+   "nome": "Malaika Academia Audiovisual",
+   "diferencial": "Formação audiovisual voltada a públicos sub-representados."
+  },
+  {
+   "nome": "Marargila",
+   "diferencial": "Cosméticos de argila com identidade cultural e +5 mil clientes atendidos.",
+   "site": "https://marargila.com/",
+   "logo": "marargila.webp"
+  },
+  {
+   "nome": "MEPER INOVA SIMPLES (I.S.)",
+   "diferencial": "Kits de robótica modulares e reutilizáveis, mais baratos que kits tradicionais."
+  },
+  {
+   "nome": "MilIeco Moda que transforma",
+   "diferencial": "Moda a partir de resíduos têxteis, com inclusão produtiva de mulheres.",
+   "site": "https://www.milieco.com.br/",
+   "logo": "milieco-moda-que-transforma.png"
+  },
+  {
+   "nome": "Minha Escola de Línguas",
+   "diferencial": "Idiomas aplicados a situações reais de negócio.",
+   "site": "https://minhaescoladelinguas.com.br/"
+  },
+  {
+   "nome": "Mobapps",
+   "diferencial": "Além do app white label, entrega suporte de negócio para operadores de mobilidade e entrega.",
+   "site": "https://mobapps.com.br/",
+   "logo": "mobapps.webp"
+  },
+  {
+   "nome": "MORADIA LEGAL & GeoSmart Fiscal GovTech",
+   "diferencial": "Une inteligência geoespacial, cadastro multifinalitário, regularização fundiária e fiscal numa só GovTech.",
+   "site": "https://www.efirma.com.br/empresa/moradia-legal-geosmart-fiscal-govtech"
+  },
+  {
+   "nome": "MTM Tecnologia",
+   "diferencial": "Plataforma agêntica completa (dados, integrações, interfaces e IA) com governança por identidade do usuário.",
+   "site": "https://www.mtmtecnologia.com.br/",
+   "logo": "mtm-tecnologia.jpg"
+  },
+  {
+   "nome": "MV Vision",
+   "diferencial": "Vídeo 360° com ART na entrega de apartamentos do MCMV, preço por unidade.",
+   "site": "https://mvvision.com.br/",
+   "logo": "mv-vision.webp"
+  },
+  {
+   "nome": "NeuroSight",
+   "diferencial": "Avaliação motora por câmera do celular, com método clínico validado por especialistas.",
+   "site": "https://neurosight.tech/",
+   "logo": "neurosight.svg"
+  },
+  {
+   "nome": "Nexus ESG 360",
+   "diferencial": "ESG ligado à decisão financeira em 10 domínios integrados, com rastreabilidade documental.",
+   "site": "https://nexusesg360.app/",
+   "logo": "nexus-esg-360.png"
+  },
+  {
+   "nome": "NIB NUCLEO DE INOVACAO BIM",
+   "diferencial": "Pioneirismo regional na adoção de BIM, com forte articulação institucional.",
+   "site": "https://nucleobim.com/"
+  },
+  {
+   "nome": "O.S.10",
+   "diferencial": "Entre o caderninho e o ERP: completo para o campo, simples para o autônomo começar no primeiro dia."
+  },
+  {
+   "nome": "Ocean Ride",
+   "diferencial": "Dispositivo passivo que coleta microplásticos no mar, sem gasto de energia.",
+   "site": "http://www.oxeanhub.com/",
+   "logo": "ocean-ride.ico"
+  },
+  {
+   "nome": "Officeless",
+   "diferencial": "Escritório virtual 2D no navegador, em português e com preço em reais.",
+   "site": "https://officeless.io/",
+   "logo": "officeless.png"
+  },
+  {
+   "nome": "Open Seller",
+   "diferencial": "Marketplace white label modular, com menor custo e prazo de implantação."
+  },
+  {
+   "nome": "OPUS - Building Intelligence Ecosystem",
+   "diferencial": "Primeira plataforma brasileira a operar em software um método de maturidade BIM licenciado.",
+   "site": "https://opusecosystem.com.br/"
+  },
+  {
+   "nome": "Orzon",
+   "diferencial": "OKRs, KPIs e automação com IA integrados ao WhatsApp, com preço local.",
+   "site": "https://orzon.app/",
+   "logo": "orzon.svg"
+  },
+  {
+   "nome": "Participe.ai - Plataforma que conecta soluções sustentáveis e tecnologia",
+   "diferencial": "Conecta toda a cadeia do excedente alimentar, da doação à venda, com rastreabilidade.",
+   "site": "https://www.participeai.com.br/",
+   "logo": "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia.jpg"
+  },
+  {
+   "nome": "PlenÀsSoluções",
+   "diferencial": "Formação, mentoria e rede de apoio para mulheres numa só proposta."
+  },
+  {
+   "nome": "Points",
+   "diferencial": "Guia de entretenimento com recomendações por IA e imagens em 360°."
+  },
+  {
+   "nome": "praticonfe",
+   "diferencial": "Gestão, nota fiscal e mais de 80 marketplaces integrados para pequenos negócios.",
+   "site": "https://praticonfe.com.br/",
+   "logo": "praticonfe.png"
+  },
+  {
+   "nome": "Prefiro Delivery",
+   "diferencial": "Ecossistema completo para delivery: pedidos, PDV, estoque, marketing e fidelização numa só plataforma.",
+   "site": "https://www.prefirodelivery.com.br/",
+   "logo": "prefiro-delivery.svg"
+  },
+  {
+   "nome": "Prettu's Bee",
+   "diferencial": "Chocolate sem açúcar com pólen apícola e formulação patenteada."
+  },
+  {
+   "nome": "PreVita",
+   "diferencial": "Converte guias TISS em FHIR com trilha de auditoria verificável, sem expor dado clínico.",
+   "site": "https://previtasaude.com.br/",
+   "logo": "previta.webp"
+  },
+  {
+   "nome": "Prolytiq",
+   "diferencial": "Revisão sistemática inteira num só fluxo, da pergunta ao gráfico publicável.",
+   "site": "https://prolytiq.com/pt",
+   "logo": "prolytiq.png"
+  },
+  {
+   "nome": "Pronto Afeto",
+   "diferencial": "Rede de cuidadores com plataforma web e base de clientes construída desde 2016.",
+   "site": "https://prontoafeto.com.br/",
+   "logo": "pronto-afeto.webp"
+  },
+  {
+   "nome": "Puba",
+   "diferencial": "Plataforma própria de nanotecnologia verde e fermentação para ingredientes da biodiversidade."
+  },
+  {
+   "nome": "QLIFE",
+   "diferencial": "Ecossistema de cuidado que conecta paciente, família, cuidador e profissional de saúde."
+  },
+  {
+   "nome": "Quero Ser Interprete",
+   "diferencial": "Onze anos no mercado de Libras, +1.000 intérpretes formados e +400 aprovações em proficiência.",
+   "site": "https://queroserinterprete.com.br/"
+  },
+  {
+   "nome": "QuGEM",
+   "diferencial": "Gerador quântico que monitora a entropia em operação, em vez de só interromper o fluxo ao falhar.",
+   "site": "https://qugem.com/"
+  },
+  {
+   "nome": "RAIZ BRASIL AGRO",
+   "diferencial": "Biometria do focinho bovino integrada à gestão, alinhada à rastreabilidade obrigatória até 2032.",
+   "site": "https://raizbrasil.agr.br/",
+   "logo": "raiz-brasil-agro.svg"
+  },
+  {
+   "nome": "Recicla Valor",
+   "diferencial": "Máquinas inteligentes de reciclagem com recompensas ao usuário."
+  },
+  {
+   "nome": "RitMEI",
+   "diferencial": "Social media por R$ 99,90/mês com aprovação pelo WhatsApp, feito para o MEI."
+  },
+  {
+   "nome": "Room Connect",
+   "diferencial": "PMS e channel manager num só sistema, voltado a pequenos operadores de temporada.",
+   "site": "https://roomconnect.io/",
+   "logo": "room-connect.png"
+  },
+  {
+   "nome": "RS TEK",
+   "diferencial": "Stand de vendas digital que rastreia cada compartilhamento e visualização do material comercial.",
+   "site": "https://rstek.com.br/",
+   "logo": "rs-tek.png"
+  },
+  {
+   "nome": "RSBUILD Inovação Corporativa",
+   "diferencial": "Publiscan automatiza o acompanhamento de publicações jurídicas, somado à frente de inovação corporativa.",
+   "site": "https://rs2build.com.br/"
+  },
+  {
+   "nome": "SALUT BIOTECH",
+   "diferencial": "Lenço com resfriamento físico e óleos nanoencapsulados, de origem acadêmica e TRL 9.",
+   "site": "https://www.salutbio.com.br/",
+   "logo": "salut-biotech.webp"
+  },
+  {
+   "nome": "San'Mielle Hidromelaria",
+   "diferencial": "Hidromel premium com fermentação otimizada a partir de pesquisa científica."
+  },
+  {
+   "nome": "Soff.ia",
+   "diferencial": "Cada decisão da IA é explicada, revisada pela escola e contestável pelo aluno; está no Sandbox do MEC.",
+   "site": "https://soffia.tech/",
+   "logo": "soff-ia.svg"
+  },
+  {
+   "nome": "Soft Line",
+   "diferencial": "Fábrica de software com 30 anos de mercado e prêmios do setor.",
+   "site": "https://ftp.softlineinfo.com.br/",
+   "logo": "soft-line.png"
+  },
+  {
+   "nome": "start solidarium",
+   "diferencial": "Tecnologias patenteadas que transformam resíduos em materiais para a construção civil.",
+   "site": "https://www.startsolucoes.ind.br/",
+   "logo": "start-solidarium.webp"
+  },
+  {
+   "nome": "Syntro",
+   "diferencial": "Cruza mais de dez bases oficiais a partir do polígono da fazenda: regularização, crédito e mercado."
+  },
+  {
+   "nome": "TAP IA INOVA SIMPLES (I.S)",
+   "diferencial": "IA na borda com hardware próprio, decisão em tempo real mesmo com conectividade limitada.",
+   "site": "https://tap-ia-startup.web.app/",
+   "logo": "tap-ia-inova-simples-i-s.png"
+  },
+  {
+   "nome": "TempusMed",
+   "diferencial": "Previne glosa do SUS no momento do registro, com assinatura ICP-Brasil e operação sem papel.",
+   "site": "https://tempusmed.com.br/",
+   "logo": "tempusmed.png"
+  },
+  {
+   "nome": "TRILHA-i",
+   "diferencial": "Uma plataforma de jornadas gamificadas usada em educação, treinamento, eventos e turismo."
+  },
+  {
+   "nome": "Tunero",
+   "diferencial": "Spin-off de produtora de eventos automotivos com 200 mil visitantes: aquisição a custo baixo.",
+   "site": "https://tunero.com.br/",
+   "logo": "tunero.png"
+  },
+  {
+   "nome": "UiDo",
+   "diferencial": "Foca na carreira do autônomo da construção, com conteúdo técnico da indústria traduzido por IA.",
+   "site": "https://uido.app/",
+   "logo": "uido.svg"
+  },
+  {
+   "nome": "Upver",
+   "diferencial": "Rede social que mede credibilidade por acertos de previsão, não por popularidade.",
+   "site": "https://upver.app/",
+   "logo": "upver.png"
+  },
+  {
+   "nome": "UZE Collection Center",
+   "diferencial": "Hub que conecta bureaus e brokers de cobrança, com IA nativa no CRM.",
+   "site": "https://collectioncenter.com.br/"
+  },
+  {
+   "nome": "Vetlligence",
+   "diferencial": "ERP veterinário gratuito integrado a uma rede social de tutores."
+  },
+  {
+   "nome": "Vetor",
+   "diferencial": "Consultoria que acompanha a execução com portal próprio de gestão.",
+   "site": "https://eusouvetor.com.br/",
+   "logo": "vetor.png"
+  },
+  {
+   "nome": "Vivai",
+   "diferencial": "Foco em experiências brasileiras e pequenos operadores locais, longe das plataformas globais.",
+   "site": "https://vivaitour.com.br/",
+   "logo": "vivai.svg"
+  },
+  {
+   "nome": "Voxel4D",
+   "diferencial": "Onze anos produzindo nuvens de pontos para Suzano, Braskem e Vinci; visualização direto no navegador."
+  },
+  {
+   "nome": "YABÁ AROMAS DE ENCANTO ANCESTRAL",
+   "diferencial": "Aromas de plantas nativas do semiárido baiano, obtidos por biotransformação e síntese verde.",
+   "site": "https://www.instagram.com/aromasyaba/"
+  }
+ ]
+}

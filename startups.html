@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#024a60" />
+    <link rel="icon" href="data:," />
+    <title>Startups Baianas • Ciência na Bahia</title>
+    <link rel="stylesheet" href="internal.css?v=20261130-startups" />
+    <script src="orientation.js?v=20261109-btx25"></script>
+    <script src="startups.js?v=20261130" defer></script>
+  </head>
+  <body class="internal-page" data-page="startups">
+    <main class="internal-shell">
+      <nav class="top-row top-row--internal" aria-label="Navegação principal">
+        <a class="institutional-brand" href="index.html" aria-label="Observatório de CT&amp;I da Bahia — início">
+          <img class="institutional-brand__logo" src="assets/logo observatório sem texto.jpeg" alt="" width="72" height="72" />
+          <p><strong>Observatório</strong><span>de CT&amp;I da Bahia</span></p>
+          <img class="brand-btx brand-btx--home" src="assets/logo_btx1.png" alt="BTX — Bahia Tech Experience 2026" />
+        </a>
+        <p class="top-title">CIÊNCIA <em>NA BAHIA</em></p>
+        <img class="top-gov" src="assets/marca-do-lado-da-gente.png" alt="Governo da Bahia" onerror="this.remove()" />
+      </nav>
+
+      <header class="page-hero">
+        <h1>Startups Baianas</h1>
+        <p>Conheça as startups que inovam na Bahia.</p>
+      </header>
+
+      <section class="filter-panel" aria-label="Busca de startups">
+        <div class="search-row">
+          <div class="field">
+            <label for="startup-search">Busque uma startup</label>
+            <input id="startup-search" type="search" placeholder="Digite um nome ou uma palavra" autocomplete="off" />
+          </div>
+          <button class="touch-button touch-button--text" id="startup-clear" type="button">Limpar busca</button>
+        </div>
+      </section>
+
+      <section aria-labelledby="startups-title">
+        <div class="results-heading"><h2 id="startups-title">Startups</h2><p id="startup-count" aria-live="polite">Carregando...</p></div>
+        <div class="startup-grid" id="startup-grid"></div>
+      </section>
+    </main>
+    <footer class="site-footer"><button class="screen-mode-button" type="button" data-screen-mode hidden>Tela</button><p class="site-footer__credit"><a href="https://observatoriocti.secti.ba.gov.br/" target="_blank" rel="noopener noreferrer">Observatório de CT&amp;I da Bahia</a> · BTX 2026</p><span>BTX 2026 • SECTI-BA</span></footer>
+  </body>
+</html>

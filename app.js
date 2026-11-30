@@ -974,34 +974,22 @@
     }
   }
 
-  // Telão: a fila nunca interrompe quem está na tela e sempre há um sorteado antes de cada pedido:
-  // atual → sorteado → 1º da fila → sorteado → 2º da fila → …
-  // true = o perfil na tela é o sorteado que antecede o próximo da fila
-  let queueTurn = false;
-
-  async function telaoHasQueue() {
-    try {
-      return (await telaoRpc("listar_fila_telao")).length > 0;
-    } catch {
-      return true; // sem a lista, mantém a alternância para nenhum pedido ficar parado
-    }
-  }
+  // Telão: a fila nunca interrompe quem está na tela e há um sorteado entre um pedido e outro:
+  // atual → 1º da fila → sorteado → 2º da fila → …
+  let lastFromQueue = false; // o perfil na tela veio da fila
 
   async function showNextOnTelao() {
-    const request = profileRequest;
-    if (queueTurn) {
-      queueTurn = false;
+    if (!lastFromQueue) {
+      const request = profileRequest;
       const requestedId = await nextTelaoRequest();
       const requested = requestedId && researchers.find((item) => String(item.id) === String(requestedId));
       if (requested) {
+        lastFromQueue = true;
         showResearcher(requested, true);
         return;
       }
+      if (request !== profileRequest) return; // alguém trocou o perfil enquanto a fila era consultada
     }
-    // só quem já estava na fila quando este sorteado entra pode vir logo depois dele
-    const hasQueue = await telaoHasQueue();
-    if (request !== profileRequest) return; // alguém trocou o perfil enquanto a fila era consultada
-    queueTurn = hasQueue;
     discoverResearcher(currentProfileId, true);
   }
 
@@ -1363,6 +1351,7 @@
 
   function discoverResearcher(currentId = null, isAutomatic = false) {
     clearAutoRotationTimer();
+    lastFromQueue = false;
     const selected = chooseRandomResearcher(currentId);
     if (!selected) {
       scheduleAutoRotation();

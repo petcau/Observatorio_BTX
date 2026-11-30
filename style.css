@@ -1674,3 +1674,20 @@ html[data-layout="landscape"] .hero__qr small {
     margin-top: -20px;
   }
 }
+
+/* Página inicial com 5 cartões */
+.nav-card:nth-child(4) { --card-accent: var(--btx-purple); }
+html[data-layout="landscape"] .card-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.nav-card:nth-child(5) { --card-accent: var(--btx-orange); }
+html:not([data-layout="landscape"]) .nav-card--featured { grid-column: 1 / -1; }
+/* tela deitada: ícone e seta em cima, texto embaixo na largura toda */
+html[data-layout="landscape"] .nav-card {
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto 1fr;
+  gap: .8rem;
+  align-content: start;
+  align-items: start;
+}
+html[data-layout="landscape"] .nav-card__icon { grid-column: 1; grid-row: 1; }
+html[data-layout="landscape"] .nav-card__arrow { grid-column: 3; grid-row: 1; align-self: center; }
+html[data-layout="landscape"] .nav-card__content { grid-column: 1 / -1; grid-row: 2; }

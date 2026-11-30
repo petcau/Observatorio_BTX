@@ -378,7 +378,8 @@
   const routes = {
     cientistas: "cientistas.html",
     tematicas: "tematicas.html",
-    numeros: "numeros.html"
+    numeros: "numeros.html",
+    startups: "startups.html"
   };
   let lastFocusedElement = null;
 
