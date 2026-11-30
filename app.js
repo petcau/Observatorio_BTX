@@ -1,13 +1,23 @@
 (() => {
   "use strict";
 
-  const CSV_URL = "data/pesquisadoras.csv";
-  const JSON_URL = "data/dados_simcc_completo.json";
+  // Base gerada por data/atualizar_dados.js: índice leve + textos longos em partes
+  const INDEX_URL = "data/publico/indice.json";
+  const DETAILS_URL = "data/publico/detalhes";
+  const INDEX_FIELDS = [
+    "nome", "id", "area", "area_ia", "instituicao", "sigla",
+    "sexo", "lattes_id", "lattes_10_id", "orcid", "formacao_ia", "graduacao",
+    "tematica_ia", "cidade", "artigos", "livros", "capitulos", "patentes",
+    "softwares", "marcas", "indice_h", "citacoes", "indice_i10", "trabalhos",
+    "openalex", "classificacao"
+  ];
   const PAULO_TEMPLATE_IMAGE = "assets/perfil-template-btx.png";
   // no celular a ficha não mostra o brasão do Estado
   const PAULO_TEMPLATE_IMAGE_PHONE = "assets/perfil-template-btx-celular.png";
   const isPhoneScreen = () => document.documentElement.classList.contains("is-handheld") || window.matchMedia("(max-width: 760px)").matches;
   const RESEARCHER_PAGE_SIZE = 10;
+  // cartões de instituição em Cientistas (as demais continuam na busca)
+  const INSTITUTION_TILES = 12;
   const SHOWCASE_METRIC_THRESHOLDS = {
     publications: 10,
     citations: 100,
@@ -90,16 +100,6 @@
     .replace(/\bsoftwares\b/gi, "programas de computador")
     .replace(/\bsoftware\b/gi, "programa de computador");
 
-  function normalizeKey(value) {
-    return String(value || "")
-      .replace(/^\uFEFF/, "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_|_$/g, "");
-  }
-
   const areaLabels = {
     CIENCIAS_AGRARIAS: "Ciências Agrárias",
     CIENCIAS_BIOLOGICAS: "Ciências Biológicas",
@@ -144,82 +144,20 @@
         : word);
   }
 
-  function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let value = "";
-    let quoted = false;
-
-    for (let index = 0; index < text.length; index += 1) {
-      const character = text[index];
-      const next = text[index + 1];
-
-      if (character === '"') {
-        if (quoted && next === '"') {
-          value += '"';
-          index += 1;
-        } else {
-          quoted = !quoted;
-        }
-        continue;
-      }
-
-      if (character === "," && !quoted) {
-        row.push(value);
-        value = "";
-        continue;
-      }
-
-      if ((character === "\n" || character === "\r") && !quoted) {
-        if (character === "\r" && next === "\n") index += 1;
-        row.push(value);
-        if (row.some((cell) => validText(cell))) rows.push(row);
-        row = [];
-        value = "";
-        continue;
-      }
-
-      value += character;
-    }
-
-    if (value || row.length) {
-      row.push(value);
-      if (row.some((cell) => validText(cell))) rows.push(row);
-    }
-
-    if (!rows.length) return [];
-    const headers = rows.shift().map(normalizeKey);
-    return rows.map((cells) => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])));
+  function pick(record, ...keys) {
+    return firstText(...keys.map((key) => record[key]));
   }
 
-  function csvValue(record, ...keys) {
-    return firstText(...keys.map((key) => record[normalizeKey(key)]));
-  }
-
-  function jsonValue(record, ...keys) {
-    for (const key of keys) {
-      if (key.includes(".")) {
-        const value = key.split(".").reduce((source, part) => source?.[part], record);
-        const text = validText(value);
-        if (text) return text;
-      } else {
-        const text = validText(record[key]);
-        if (text) return text;
-      }
-    }
-    return null;
-  }
-
-  function normalizeImagePath(value) {
+  // Textos do Lattes podem trazer códigos HTML (&#10;, &quot;…); o escapeHTML continua sendo aplicado na tela
+  const HTML_ENTITIES = { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " };
+  function decodeEntities(value) {
     const text = validText(value);
-    if (!text) return null;
-    if (/^(https?:|data:)/i.test(text)) return text;
-    if (/^[a-z]:\\/i.test(text) || /^file:/i.test(text)) return null;
-
-    const normalized = text.replace(/\\/g, "/").replace(/^\.?\//, "");
-    if (!normalized) return null;
-    if (normalized.includes("/")) return normalized.replace(/^\/+/, "");
-    return `assets/pesquisadoras/${normalized}`;
+    if (!text || !text.includes("&")) return text;
+    return text.replace(/&(?:#(\d{1,7})|#x([0-9a-f]{1,6})|(amp|quot|apos|lt|gt|nbsp));/gi, (match, decimal, hex, name) => {
+      if (name) return HTML_ENTITIES[name.toLowerCase()];
+      const code = decimal ? Number(decimal) : parseInt(hex, 16);
+      return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : match;
+    }).normalize("NFC");
   }
 
   function makeAreas(rawArea, rawAreaIA) {
@@ -228,53 +166,46 @@
     return [...new Set(source.split(";").map((item) => displayArea(item)).filter(Boolean))];
   }
 
-  function normalizeResearcher(record, source) {
-    const pick = source === "csv" ? csvValue : jsonValue;
-
-    const nome = pick(record, "nome", "name");
-    const id = pick(record, "id", "lattes_id", "lattes_10_id") || nome;
+  function normalizeResearcher(record) {
+    const nome = pick(record, "nome");
+    const id = pick(record, "id");
     if (!id || !nome) return null;
 
     const rawArea = pick(record, "area");
-    const rawAreaIA = pick(record, "area_ia", "ÁREA IA");
+    const rawAreaIA = pick(record, "area_ia");
     const areas = makeAreas(rawArea, rawAreaIA);
-    const institution = source === "csv"
-      ? pick(record, "instituicao", "university")
-      : pick(record, "university", "institution.name");
-    const sigla = source === "csv"
-      ? pick(record, "sigla", "SIGLA IA")
-      : pick(record, "SIGLA IA", "institution.acronym");
+    const institution = pick(record, "instituicao");
+    const sigla = pick(record, "sigla");
 
     return {
       id,
       nome,
-      sexo: (pick(record, "sexo", "Sexo") || "").toUpperCase(),
+      sexo: (pick(record, "sexo") || "").toUpperCase(),
       lattesId: pick(record, "lattes_id"),
       lattes10Id: pick(record, "lattes_10_id"),
       orcid: pick(record, "orcid"),
-      graduacao: pick(record, "graduacao", "graduation"),
+      graduacao: pick(record, "formacao_ia", "graduacao"),
       area: areas[0] || displayArea(rawAreaIA) || displayArea(rawArea) || "Área não informada",
       areas,
-      tematica: pick(record, "tematica_ia", "TEMÁTICA IA") || "Temática não informada",
-      tema: pick(record, "tema_ia", "TEMA IA"),
-      cidade: pick(record, "cidade", "city") || "Cidade não informada",
+      tematica: pick(record, "tematica_ia") || "Temática não informada",
+      tema: null, // vem de loadDetails
+      cidade: pick(record, "cidade") || "Cidade não informada",
       instituicao: displayInstitutionName(institution) || "Instituição não informada",
       sigla: sigla || displayInstitutionName(institution) || "Instituição",
-      resumo: pick(record, "biografia", "abstract", "abstract_ai") || "Informação biográfica não disponível na base.",
-      abstractAI: pick(record, "abstract_ai"),
-      artigos: toNumber(pick(record, "artigos", "articles")),
-      livros: toNumber(pick(record, "livros", "book")),
-      capitulos: toNumber(pick(record, "capitulos", "book_chapters")),
-      patentes: toNumber(pick(record, "patentes", "patent")),
-      softwares: toNumber(pick(record, "softwares", "software")),
-      marcas: toNumber(pick(record, "marcas", "brand")),
-      indiceH: toNumber(pick(record, "indice_h", "h_index")),
-      citacoes: toNumber(pick(record, "citacoes", "cited_by_count")),
-      indiceI10: toNumber(pick(record, "indice_i10", "i10_index")),
-      trabalhos: toNumber(pick(record, "trabalhos", "works_count")),
+      resumo: "Informação biográfica não disponível na base.", // resumo e abstractAI vêm de loadDetails
+      abstractAI: null,
+      artigos: toNumber(pick(record, "artigos")),
+      livros: toNumber(pick(record, "livros")),
+      capitulos: toNumber(pick(record, "capitulos")),
+      patentes: toNumber(pick(record, "patentes")),
+      softwares: toNumber(pick(record, "softwares")),
+      marcas: toNumber(pick(record, "marcas")),
+      indiceH: toNumber(pick(record, "indice_h")),
+      citacoes: toNumber(pick(record, "citacoes")),
+      indiceI10: toNumber(pick(record, "indice_i10")),
+      trabalhos: toNumber(pick(record, "trabalhos")),
       openalex: pick(record, "openalex"),
-      classificacao: pick(record, "classificacao", "classification"),
-      imagem: normalizeImagePath(pick(record, "imagem", "image", "foto", "photo", "image_url", "url_image"))
+      classificacao: pick(record, "classificacao")
     };
   }
 
@@ -285,55 +216,50 @@
       const key = String(item.id || item.nome).toLocaleLowerCase("pt-BR");
       if (!unique.has(key)) unique.set(key, item);
     });
-    return [...unique.values()].sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+    const collator = new Intl.Collator("pt-BR");
+    return [...unique.values()].sort((a, b) => collator.compare(a.nome, b.nome));
   }
 
-  async function loadCSVResearchers() {
-    const response = await fetch(CSV_URL, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Falha ao carregar CSV (${response.status})`);
-    const records = parseCSV(await response.text());
-    const normalized = dedupeResearcherList(records.map((record) => normalizeResearcher(record, "csv")));
-    if (!normalized.length) throw new Error("CSV sem pesquisadoras válidas");
-    return normalized;
-  }
-
-  async function loadJSONResearchers() {
-    const response = await fetch(JSON_URL, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Falha ao carregar JSON (${response.status})`);
-    const payload = await response.json();
-    const records = Array.isArray(payload) ? payload : payload.data || [];
-    const normalized = dedupeResearcherList(records.map((record) => normalizeResearcher(record, "json")));
-    if (!normalized.length) throw new Error("JSON sem pesquisadoras válidas");
-    return normalized;
-  }
-
+  // indice.json vem em colunas: { campos: [...], linhas: [[...], ...] }
   async function loadResearchers() {
-    const errors = [];
-
-    // JSON completo (homens e mulheres) é a fonte principal; CSV fica como reserva.
-    try {
-      const jsonResearchers = await loadJSONResearchers();
-      dataSourceLabel = "Base carregada do JSON do Observatório";
-      return jsonResearchers;
-    } catch (error) {
-      errors.push(error.message);
-    }
-
-    try {
-      const csvResearchers = await loadCSVResearchers();
-      dataSourceLabel = "Base carregada do CSV do Observatório";
-      return csvResearchers;
-    } catch (error) {
-      errors.push(error.message);
-    }
-
-    if (Array.isArray(window.PESQUISADORAS) && window.PESQUISADORAS.length) {
-      dataSourceLabel = "Base demonstrativa local";
-      return dedupeResearcherList(window.PESQUISADORAS.map((record) => normalizeResearcher(record, "json")));
-    }
-
-    throw new Error(errors.join(" | ") || "Nenhuma base de pesquisadoras disponível");
+    const response = await fetch(INDEX_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Falha ao carregar a base (${response.status})`);
+    const { campos, linhas } = await response.json();
+    if (!Array.isArray(campos) || !Array.isArray(linhas)) throw new Error("Estrutura da base inválida");
+    // monta só as colunas que o painel usa (mais leve no celular)
+    const columns = INDEX_FIELDS.map((field) => [field, campos.indexOf(field)]).filter(([, index]) => index >= 0);
+    const normalized = dedupeResearcherList(linhas.map((linha) => {
+      const record = {};
+      for (const [field, index] of columns) record[field] = linha[index];
+      return normalizeResearcher(record);
+    }));
+    if (!normalized.length) throw new Error("Base sem cientistas válidos");
+    dataSourceLabel = "Base de dados do Observatório";
+    return normalized;
   }
+
+  // Biografia, resumo e tema ficam em data/publico/detalhes/XX.json (XX = início do id)
+  // e só são baixados quando o perfil é aberto. Nunca lança erro: sem rede, o perfil abre sem o texto.
+  async function loadDetails(researcher) {
+    if (!researcher || researcher.detailsLoaded) return;
+    const id = String(researcher.id);
+    const prefix = id.slice(0, 2).toLowerCase();
+    const part = /^[0-9a-f]{2}$/.test(prefix) ? prefix : "xx";
+    try {
+      const response = await fetch(`${DETAILS_URL}/${part}.json`, { cache: "no-cache" });
+      if (!response.ok) throw new Error(`Falha ao carregar os detalhes (${response.status})`);
+      const details = (await response.json())[id] || {};
+      researcher.resumo = decodeEntities(details.biografia) || researcher.resumo;
+      researcher.abstractAI = decodeEntities(details.abstract_ai);
+      researcher.tema = decodeEntities(details.tema_ia);
+      researcher.detailsLoaded = true;
+    } catch (error) {
+      console.warn("Detalhes do perfil indisponíveis:", error);
+    }
+  }
+
+  // sigla para mostrar na tela (vazia quando a pessoa não tem instituição informada)
+  const publicSigla = (researcher) => (researcher.sigla === "Instituição" ? "" : researcher.sigla || "");
 
   function initials(name = "") {
     return name
@@ -457,7 +383,7 @@
       <button class="researcher-card" type="button" data-researcher-id="${escapeHTML(researcher.id)}" aria-label="Conheça a trajetória de ${escapeHTML(researcher.nome)}">
         ${avatarMarkup(researcher)}
         <span class="researcher-card__info">
-          <span class="researcher-card__institution">${escapeHTML(displayOrFallback(researcher.sigla))}</span>
+          <span class="researcher-card__institution">${escapeHTML(publicSigla(researcher))}</span>
           <h3>${escapeHTML(researcher.nome)}</h3>
           <span class="researcher-card__meta">
             <span>${escapeHTML(researcher.area)}</span><span>${escapeHTML(researcher.cidade)}</span>
@@ -492,15 +418,20 @@
 
   function institutionGroups() {
     const groups = researchers.reduce((map, item) => {
-      const label = displayOrFallback(item.instituicao);
-      const group = map.get(label) || { count: 0, sigla: item.sigla, label };
+      if (item.sigla === "Instituição" || item.sigla === item.instituicao) return map; // sem instituição ou sem sigla
+      const group = map.get(item.sigla) || { count: 0, sigla: item.sigla, names: new Map() };
       group.count += 1;
-      if (!group.sigla && item.sigla) group.sigla = item.sigla;
-      map.set(label, group);
+      group.names.set(item.instituicao, (group.names.get(item.instituicao) || 0) + 1);
+      map.set(item.sigla, group);
       return map;
     }, new Map());
 
-    return [...groups.values()].sort((a, b) => a.label.localeCompare(b.label, "pt-BR"));
+    // a mesma sigla pode ter várias grafias do nome: usa a mais comum
+    return [...groups.values()]
+      .sort((a, b) => b.count - a.count)
+      .slice(0, INSTITUTION_TILES)
+      .map((group) => ({ ...group, label: [...group.names].sort((a, b) => b[1] - a[1])[0][0] }))
+      .sort((a, b) => a.sigla.localeCompare(b.sigla, "pt-BR"));
   }
 
   function institutionMark(group) {
@@ -575,10 +506,10 @@
       const allButton = `<button class="institution-tile${selectedInstitution ? "" : " is-active"}" type="button" data-institution="">
         <span class="institution-tile__mark" aria-hidden="true">BA</span>
         <strong>Todas</strong>
-        <span>${researchers.length} cientistas</span>
+        <span>${formatNumber(researchers.length)} cientistas</span>
       </button>`;
       // Só logo e sigla; o nome completo fica no title (aparece ao passar o mouse) e no aria-label.
-      institutionGrid.innerHTML = allButton + groups.map((group) => `<button class="institution-tile${group.label === selectedInstitution ? " is-active" : ""}" type="button" data-institution="${escapeHTML(group.label)}" title="${escapeHTML(group.label)}" aria-label="${escapeHTML(`${displayOrFallback(group.sigla)} — ${group.label}`)}">
+      institutionGrid.innerHTML = allButton + groups.map((group) => `<button class="institution-tile${group.sigla === selectedInstitution ? " is-active" : ""}" type="button" data-institution="${escapeHTML(group.sigla)}" title="${escapeHTML(group.label)}" aria-label="${escapeHTML(`${displayOrFallback(group.sigla)} — ${group.label}`)}">
         ${institutionLogoMarkup(group)}
         <strong>${escapeHTML(displayOrFallback(group.sigla))}</strong>
       </button>`).join("");
@@ -599,23 +530,25 @@
 
     const applyFilters = (shouldScroll = false) => {
       const term = search.value.trim().toLocaleLowerCase("pt-BR");
-      const selectedGroup = groups.find((group) => group.label === selectedInstitution);
+      const selectedGroup = groups.find((group) => group.sigla === selectedInstitution);
       listingTitle.textContent = selectedGroup
         ? `Cientistas da ${displayOrFallback(selectedGroup.sigla)}`
         : "Encontre cientistas";
 
       const filtered = researchers.filter((item) => {
-        const searchable = [item.nome, item.instituicao, item.sigla, item.area, item.tematica, item.cidade, item.tema]
+        // texto de busca montado uma vez só por pessoa (a base tem dezenas de milhares de registros)
+        item.searchable ||= [item.nome, item.instituicao, item.sigla, item.area, item.tematica, item.cidade]
           .filter(Boolean)
           .join(" ")
           .toLocaleLowerCase("pt-BR");
-        const institutionMatch = !selectedInstitution || item.instituicao === selectedInstitution;
-        return searchable.includes(term) && institutionMatch;
+        // o link de Território usa o nome completo; os cartões usam a sigla
+        const institutionMatch = !selectedInstitution || item.sigla === selectedInstitution || item.instituicao === selectedInstitution;
+        return item.searchable.includes(term) && institutionMatch;
       });
 
       updateListingURL();
       count.textContent = filtered.length
-        ? `${filtered.length} ${filtered.length === 1 ? "cientista encontrado" : "cientistas encontrados"}`
+        ? `${formatNumber(filtered.length)} ${filtered.length === 1 ? "cientista encontrado" : "cientistas encontrados"}`
         : "Nenhum resultado encontrado";
       filteredList = filtered;
       shownCount = 0;
@@ -659,7 +592,7 @@
     return `<button class="researcher-icon" type="button" data-researcher-id="${escapeHTML(researcher.id)}" aria-label="Abrir perfil de ${escapeHTML(researcher.nome)}">
       ${avatarMarkup(researcher, "researcher-icon__photo")}
       <strong>${escapeHTML(researcher.nome)}</strong>
-      <span>${escapeHTML(displayOrFallback(researcher.sigla))}</span>
+      <span>${escapeHTML(publicSigla(researcher))}</span>
     </button>`;
   }
 
@@ -667,8 +600,38 @@
     return `<button class="explore-card${isActive ? " is-active" : ""}" type="button" data-theme="${escapeHTML(theme)}" aria-pressed="${isActive ? "true" : "false"}">
       <h3>${escapeHTML(theme)}</h3>
       <p>${escapeHTML(themeDescriptions[theme] || "Uma rede de pesquisas e conexões científicas.")}</p>
-      <span class="explore-card__footer"><span>${count} ${count === 1 ? "cientista" : "cientistas"}</span></span>
+      <span class="explore-card__footer"><span>${formatNumber(count)} ${count === 1 ? "cientista" : "cientistas"}</span></span>
     </button>`;
+  }
+
+  // Mostra a lista em lotes: o próximo entra quando o fim da lista aparece na tela
+  function renderInBatches(container, items, markup, size = 60) {
+    container.batchObserver?.disconnect();
+    container.innerHTML = "";
+    let shown = 0;
+    const append = () => {
+      const holder = document.createElement("div");
+      holder.innerHTML = items.slice(shown, shown + size).map(markup).join("");
+      bindResearcherCards(holder);
+      container.append(...holder.children);
+      shown += size;
+    };
+    append();
+    if (!("IntersectionObserver" in window)) {
+      while (shown < items.length) append();
+      return;
+    }
+    const watchLast = () => {
+      if (shown < items.length && container.lastElementChild) observer.observe(container.lastElementChild);
+    };
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      append();
+      watchLast();
+    }, { rootMargin: "600px 0px" });
+    container.batchObserver = observer;
+    watchLast();
   }
 
   function renderTematicas() {
@@ -700,25 +663,27 @@
     const renderSelectedTheme = (shouldScroll = false) => {
       if (!selection || !selectionGrid) return;
       if (!activeTheme && activeArea === "Todas as áreas") {
+        selectionGrid.batchObserver?.disconnect();
         selection.hidden = true;
         selectionGrid.innerHTML = "";
         return;
       }
 
       const selectedResearchers = currentAreaResearchers()
-        .filter((item) => !activeTheme || item.tematica === activeTheme)
-        .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
+        .filter((item) => !activeTheme || item.tematica === activeTheme); // a base já vem em ordem alfabética
       selection.hidden = false;
       if (selectionTitle) {
         selectionTitle.textContent = activeTheme || activeArea;
       }
       if (selectionCount) {
-        selectionCount.textContent = `${selectedResearchers.length} ${selectedResearchers.length === 1 ? "cientista" : "cientistas"}`;
+        selectionCount.textContent = `${formatNumber(selectedResearchers.length)} ${selectedResearchers.length === 1 ? "cientista" : "cientistas"}`;
       }
-      selectionGrid.innerHTML = selectedResearchers.length
-        ? selectedResearchers.map(renderResearcherIcon).join("")
-        : '<div class="empty-state"><h3>Nenhum resultado nesta seleção</h3></div>';
-      bindResearcherCards(selectionGrid);
+      if (selectedResearchers.length) {
+        renderInBatches(selectionGrid, selectedResearchers, renderResearcherIcon);
+      } else {
+        selectionGrid.batchObserver?.disconnect();
+        selectionGrid.innerHTML = '<div class="empty-state"><h3>Nenhum resultado nesta seleção</h3></div>';
+      }
       if (shouldScroll) selection.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
     };
 
@@ -852,10 +817,8 @@
   }
 
   function buildHighlightPhrase(researcher) {
-    const institution = researcher.sigla && researcher.sigla !== "Instituição"
-      ? researcher.sigla
-      : compactText(researcher.instituicao, 34);
-    const place = firstText(institution, researcher.cidade, "Bahia");
+    const city = researcher.cidade !== "Cidade não informada" ? researcher.cidade : null;
+    const place = firstText(publicSigla(researcher), city, "Bahia");
 
     if (researcher.tematica && researcher.tematica !== "Temática não informada") {
       return `Pesquisa em ${compactText(researcher.tematica, 58)} com atuação em ${place}.`;
@@ -881,7 +844,6 @@
   }
 
   function lattesPhotoURL(researcher) {
-    if (researcher.imagem) return researcher.imagem;
     if (!researcher.lattes10Id) return null;
     return `https://servicosweb.cnpq.br/wspessoa/servletrecuperafoto?tipo=1&id=${encodeURIComponent(researcher.lattes10Id)}`;
   }
@@ -1139,10 +1101,10 @@
     const overlay = document.querySelector("#randomizing");
     overlay?.classList.add("is-visible");
     overlay?.setAttribute("aria-hidden", "false");
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
+      await renderProfile(selected, true);
       overlay?.classList.remove("is-visible");
       overlay?.setAttribute("aria-hidden", "true");
-      renderProfile(selected, true);
       if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
     }, reducedMotion ? 80 : 520);
   }
@@ -1182,7 +1144,9 @@
     </label>`;
   }
 
-  function renderProfile(targetResearcher = null, updateHistory = false) {
+  let profileRequest = 0;
+  async function renderProfile(targetResearcher = null, updateHistory = false) {
+    const request = ++profileRequest;
     const root = document.querySelector("#profile-content");
     const status = document.querySelector("#profile-status");
     const selected = targetResearcher
@@ -1194,6 +1158,9 @@
       if (status) status.textContent = "Perfil não encontrado.";
       return;
     }
+
+    await loadDetails(selected);
+    if (request !== profileRequest) return; // outro perfil foi pedido enquanto este carregava
 
     currentProfileId = selected.id;
     document.title = `${selected.nome} • Ciência na Bahia`;
@@ -1208,8 +1175,8 @@
     const abstract = selected.abstractAI || selected.resumo;
     const highlight = buildHighlightPhrase(selected);
     const photo = lattesPhotoURL(selected);
-    const institution = `${selected.instituicao}${selected.sigla && selected.sigla !== selected.instituicao ? ` • ${selected.sigla}` : ""}`;
-    const profileMeta = [selected.sigla, selected.cidade].filter(Boolean).join(" • ");
+    const institution = `${selected.instituicao}${publicSigla(selected) && selected.sigla !== selected.instituicao ? ` • ${selected.sigla}` : ""}`;
+    const profileMeta = [publicSigla(selected), selected.cidade].filter(Boolean).join(" • ");
     const metrics = buildShowcaseMetrics(selected);
     const visibleMetrics = metrics.filter(Boolean);
     const themeAction = selected.tematica && selected.tematica !== "Temática não informada"
@@ -1296,15 +1263,9 @@
         // sem conexão: o Amei fica marcado neste aparelho, mas não soma no banco
       }
     }));
-    // Foto do layout de paisagem: arquivo local em alta → foto do Lattes → iniciais
+    // Foto do layout de paisagem: foto do Lattes → iniciais
     root.querySelectorAll("[data-land-photo] img").forEach((image) => {
       image.addEventListener("error", () => {
-        const fallback = image.dataset.fallback;
-        if (fallback && !image.dataset.triedFallback) {
-          image.dataset.triedFallback = "1";
-          image.src = fallback;
-          return;
-        }
         image.closest("[data-land-photo]")?.classList.add("is-empty");
         image.remove();
       });
@@ -1331,7 +1292,6 @@
         <span>${iconSVG(metric.icon)} ${escapeHTML(metric.label)}</span>
         <strong>${escapeHTML(metric.value)}</strong>
       </div>`).join("");
-    const localPhoto = `assets/carousel/${encodeURIComponent(selected.id)}.webp`;
 
     // Esquerda: nome, foto e quadros. Direita: biografia e produções.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
@@ -1340,9 +1300,9 @@
           <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
           ${loveButtonMarkup(selected)}
         </div>
-        <figure class="profile-land__photo" data-land-photo>
+        <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
           <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
-          <img src="${localPhoto}" data-fallback="${escapeHTML(photo || "")}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />
+          ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
         </figure>
         <div class="profile-land__facts">
           ${fact("flask", "Área de atuação", selected.area)}
@@ -1373,10 +1333,10 @@
     overlay?.classList.add("is-visible");
     overlay?.setAttribute("aria-hidden", "false");
 
-    window.setTimeout(() => {
+    window.setTimeout(async () => {
+      await renderProfile(selected, true);
       overlay?.classList.remove("is-visible");
       overlay?.setAttribute("aria-hidden", "true");
-      renderProfile(selected, true);
       // telão: perfil sorteado conta na regra "só repete depois de 3 outros"
       if (isAutomatic && IS_TELAO) telaoRpc("registrar_exibicao", { p_researcher_id: String(selected.id) }).catch(() => {});
       if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });

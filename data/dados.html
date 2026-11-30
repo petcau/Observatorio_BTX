@@ -241,6 +241,10 @@
         selecao.addRange(intervalo);
       }
 
+      // nomes exibidos na tela; a chave interna do campo continua a mesma do CSV
+      const ROTULOS = { graduacao: "Formação", formacao_ia: "Formação_IA" };
+      const rotulo = (c) => ROTULOS[c] || c;
+
       async function carregar() {
         const resposta = await fetch("pesquisadores.json", { cache: "no-cache" });
         if (!resposta.ok) throw new Error(`não foi possível abrir pesquisadores.json (${resposta.status})`);
@@ -259,6 +263,7 @@
         depois("biografia_topicos_origem", "biografia_topicos");
         depois("abstract_ai", "biografia_topicos_origem");
         depois("abstract_ai_origem", "abstract_ai");
+        depois("formacao_ia", "biografia_topicos");
 
         // colunas numéricas: todos os valores preenchidos são números
         for (const c of campos) {
@@ -273,7 +278,7 @@
 
         desenharPipeline(m);
         $("meta").innerHTML = `Fonte <b>${esc(m.fonte || "?")}</b> · gerado em <b>${esc(m.gerado_em ? new Date(m.gerado_em).toLocaleString("pt-BR") : "?")}</b> · <b>${todos.length.toLocaleString("pt-BR")}</b> registros · <b>${campos.length}</b> campos`;
-        const opcoes = campos.map((c) => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+        const opcoes = campos.map((c) => `<option value="${esc(c)}">${esc(rotulo(c))}</option>`).join("");
         $("coluna").insertAdjacentHTML("beforeend", opcoes);
         $("ordenarPor").insertAdjacentHTML("beforeend", opcoes);
         aplicar();
@@ -328,12 +333,12 @@
           const sorted = ordem.campo === c;
           const seta = sorted ? (ordem.dir === 1 ? "▲" : "▼") : "↕";
           const f = filtrosCol[c] || "";
-          const filtro = `<select class="filtro-col${f ? " ativo" : ""}" data-filtro="${esc(c)}" aria-label="Filtrar ${esc(c)}">
+          const filtro = `<select class="filtro-col${f ? " ativo" : ""}" data-filtro="${esc(c)}" aria-label="Filtrar ${esc(rotulo(c))}">
               <option value=""${f === "" ? " selected" : ""}>Todos</option>
               <option value="vazio"${f === "vazio" ? " selected" : ""}>Em branco</option>
               <option value="preenchido"${f === "preenchido" ? " selected" : ""}>Preenchido</option>
             </select>`;
-          return `<th data-campo="${esc(c)}" class="${sorted ? "sorted" : ""}${f ? " filtrada" : ""}" title="Clique no nome para ordenar por ${esc(c)}">${esc(c)} <span class="seta">${seta}</span>${cacheCabecalho[i]}${filtro}</th>`;
+          return `<th data-campo="${esc(c)}" class="${sorted ? "sorted" : ""}${f ? " filtrada" : ""}" title="Clique no nome para ordenar por ${esc(rotulo(c))}">${esc(rotulo(c))} <span class="seta">${seta}</span>${cacheCabecalho[i]}${filtro}</th>`;
         }).join("")}</tr>`;
         const corpo = linhas.map((r, i) => `<tr><td class="row-num">${(inicio + i + 1).toLocaleString("pt-BR")}</td>${campos.map((c) => {
           const v = r[c];

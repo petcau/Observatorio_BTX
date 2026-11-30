@@ -1,8 +1,8 @@
 (() => {
-  const CSV_URL = "data/pesquisadoras.csv";
-  const JSON_URL = "data/dados_simcc_completo.json";
+  const INDEX_URL = "data/publico/indice.json";
   const CAROUSEL_MIN_PHOTOS = 8;
   const CAROUSEL_PHOTO_TIMEOUT = 7_000;
+  // Fotos locais usadas só no destaque do topo (os nomes dos arquivos são ids da base antiga)
   const CAROUSEL_APPROVED_PHOTO_IDS = new Set([
     "22fc7ca5-1f2f-4c66-9876-44659f00a80c",
     "5681bdab-2003-4190-b216-54d813dee72b",
@@ -396,70 +396,6 @@
     return text && !["null", "undefined", "nan"].includes(text.toLowerCase()) ? text : null;
   };
 
-  const normalizeKey = (value) => String(value || "")
-    .replace(/^\uFEFF/, "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_|_$/g, "");
-
-  const initials = (name = "") => name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0])
-    .join("")
-    .toLocaleUpperCase("pt-BR");
-
-  function parseCSV(text) {
-    const rows = [];
-    let row = [];
-    let value = "";
-    let quoted = false;
-
-    for (let index = 0; index < text.length; index += 1) {
-      const character = text[index];
-      const next = text[index + 1];
-
-      if (character === '"') {
-        if (quoted && next === '"') {
-          value += '"';
-          index += 1;
-        } else {
-          quoted = !quoted;
-        }
-        continue;
-      }
-
-      if (character === "," && !quoted) {
-        row.push(value);
-        value = "";
-        continue;
-      }
-
-      if ((character === "\n" || character === "\r") && !quoted) {
-        if (character === "\r" && next === "\n") index += 1;
-        row.push(value);
-        if (row.some((cell) => validText(cell))) rows.push(row);
-        row = [];
-        value = "";
-        continue;
-      }
-
-      value += character;
-    }
-
-    if (value || row.length) {
-      row.push(value);
-      if (row.some((cell) => validText(cell))) rows.push(row);
-    }
-
-    if (!rows.length) return [];
-    const headers = rows.shift().map(normalizeKey);
-    return rows.map((cells) => Object.fromEntries(headers.map((header, index) => [header, cells[index] ?? ""])));
-  }
-
   function shuffle(items) {
     const copy = [...items];
     for (let index = copy.length - 1; index > 0; index -= 1) {
@@ -470,9 +406,6 @@
   }
 
   function photoURL(researcher) {
-    if (CAROUSEL_APPROVED_PHOTO_IDS.has(researcher.id)) return `assets/carousel/${researcher.id}.webp`;
-    const image = validText(researcher.imagem);
-    if (image && /^(https?:|data:|assets\/)/i.test(image)) return image;
     const lattes10Id = validText(researcher.lattes_10_id);
     return lattes10Id
       ? `https://servicosweb.cnpq.br/wspessoa/servletrecuperafoto?tipo=1&id=${encodeURIComponent(lattes10Id)}`
@@ -515,27 +448,13 @@
     </a>`;
   }
 
-  // Lê o JSON completo (homens e mulheres); se falhar, usa o CSV.
+  // indice.json vem em colunas: { campos: [...], linhas: [[...], ...] }
   async function loadCarouselRecords() {
-    try {
-      const response = await fetch(JSON_URL, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`Falha ao carregar JSON (${response.status})`);
-      const payload = await response.json();
-      const records = Array.isArray(payload) ? payload : payload.data || [];
-      return records.map((record) => ({
-        id: record.id,
-        nome: record.name,
-        lattes_10_id: record.lattes_10_id,
-        sigla: record["SIGLA IA"] || record.institution?.acronym,
-        instituicao: record.university || record.institution?.name,
-        imagem: record.image || record.image_url
-      }));
-    } catch (error) {
-      console.warn("JSON indisponível para o carrossel, usando CSV:", error);
-      const response = await fetch(CSV_URL, { cache: "no-cache" });
-      if (!response.ok) throw new Error(`Falha ao carregar CSV (${response.status})`);
-      return parseCSV(await response.text());
-    }
+    const response = await fetch(INDEX_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`Falha ao carregar a base (${response.status})`);
+    const { campos, linhas } = await response.json();
+    const keys = ["id", "nome", "lattes_10_id", "sigla", "instituicao"];
+    return linhas.map((linha) => Object.fromEntries(keys.map((key) => [key, linha[campos.indexOf(key)]])));
   }
 
   async function initializeScientistCarousel() {
@@ -545,8 +464,7 @@
       const researchers = (await loadCarouselRecords())
         .filter((item) => validText(item.id)
           && validText(item.nome)
-          && validText(item.lattes_10_id)
-          && CAROUSEL_APPROVED_PHOTO_IDS.has(item.id));
+          && validText(item.lattes_10_id));
       const candidates = shuffle(researchers).slice(0, 48);
       const loaded = (await Promise.all(candidates.map(preloadCarouselPhoto))).filter(Boolean).slice(0, 18);
       if (loaded.length < CAROUSEL_MIN_PHOTOS) throw new Error("Poucas fotos carregadas para o carrossel");

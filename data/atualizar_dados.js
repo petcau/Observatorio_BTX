@@ -908,6 +908,118 @@ function resumirTopicos(registros) {
 }
 
 // ---------------------------------------------------------------------------
+// ETAPA — preencherFormacao  →  grava formacao_ia e formacao_ia_origem
+// 1. Copia `graduacao` (formacao_ia_origem = "fonte").
+// 2. Se `graduacao` está em branco, ou a classificação é E ou E+: procura na biografia
+//    a maior formação CONCLUÍDA (doutor, mestre, especialista, graduado, licenciado…).
+//    Se for maior que a da fonte, usa a da biografia
+//    (formacao_ia_origem = "inferido_biografia"). Nunca rebaixa a formação.
+// 3. Cada palavra só vale pelo trecho ao redor dela. Não contam: mestrando/doutorando,
+//    cursos em andamento ou incompletos, doutorado sanduíche, honoris causa e títulos
+//    de outras pessoas ("orientado pela professora doutora…").
+// 4. Sem nada na fonte nem na biografia: em branco.
+// O campo `graduacao` não é alterado.
+// ---------------------------------------------------------------------------
+const NIVEIS_FORMACAO = ["", "Ensino Médio", "Graduação", "Especialização", "Mestrado", "Doutorado", "Pós-Doutorado"];
+const CLASSES_FORMACAO_BIO = new Set(["E", "E+"]);
+
+// palavra → [nível, é título da pessoa ("mestre") e não nome do curso ("mestrado")]
+const PALAVRAS_FORMACAO = [
+  [/^pos-?\s?doutora?$/, 6, true], [/^pos-?\s?doutorado$/, 6, false],
+  [/^doutora?$/, 5, true], [/^doutorado$/, 5, false],
+  [/^mestr[ea]$/, 4, true], [/^mestrado$/, 4, false],
+  [/^(especialista|pos-?\s?graduad[oa])$/, 3, true], [/^especializacao$/, 3, false],
+  [/^(graduad|licenciad|formad|tecnolog)[oa]$|^bacharela?$/, 2, true],
+  [/^(graduacao|licenciatura|bacharelado|(ensino|curso) superior)$/, 2, false],
+  [/^((ensino|nivel) medio|segundo grau)$/, 1, false],
+];
+// inclui mestrando, doutorando etc. só para separar os trechos (não valem como título)
+const RE_PALAVRA_FORMACAO = /\b(?:pos-?\s?doutor(?:ado|and[oa]|a)?|doutor(?:ado|and[oa]|a)?|mestr(?:ado|and[oa]|e|a)|especialista|especializacao|pos-?\s?gradua(?:d[oa]|nd[oa]|cao)|(?:gradua|licencia)(?:d[oa]|nd[oa])|graduacao|licenciatura|bacharel(?:ado|and[oa]|a)?|formad[oa]|tecnolog[oa]|(?:ensino|curso) superior|(?:ensino|nivel) medio|segundo grau)\b/g;
+
+const RE_ANTES_INVALIDO = /\b(curs(a|o|ando|ei)|alun[oa]|estudante|discente|candidat[oa]|futur[oa]|concluindo|finalizando|iniciando|iniciou|ingress\w+|aprovad[oa]|selecionad[oa]|matriculad[oa]|faz|fazendo|realiza|realizando|nao|sem|orient\w+|coorden\w+|supervis\w+|bolsista|bolsa|docente|leciona\w*|cursos? de|programas? de|nivel de|niveis de|projeto de|tese de|dissertacao de|durante|pre|andamento|objeto de|pesquisa de|prova de)\b/;
+const RE_DEPOIS_INVALIDO = /\b(andamento|em conclusao|incomplet[oa]|interrompid[oa]|trancad[oa]|cursando|em curso|nao concluid[oa]|previsao|prevista?|previsto|desistencia|honoris|como alun[oa] especial|inicio em|iniciad[oa]|atual)\b|\b20(2[7-9]|[3-9]\d)\b|\d{4}\s*[-–]\s*(\)|$)/;
+const RE_INICIO_CURSO = /(^|\b(possui|possuo|tem|tenho|com|concluiu|conclui|fez|fiz|obteve|e|titulo de|titulacao de|grau de)(\s+(o|a|um|uma|seu|sua))?)$/;
+
+function formacaoDaBiografia(biografia) {
+  const texto = semAcentoMin(biografia).replace(/\s+/g, " ");
+  const achados = [...texto.matchAll(RE_PALAVRA_FORMACAO)];
+  let melhor = 0;
+  achados.forEach((m, i) => {
+    const tipo = PALAVRAS_FORMACAO.find(([re]) => re.test(m[0]));
+    if (!tipo || tipo[1] <= melhor) return;
+    const [, nivel, pessoa] = tipo;
+    const fim = m.index + m[0].length;
+    const fimAnterior = i ? achados[i - 1].index + achados[i - 1][0].length : 0;
+    const proxima = i + 1 < achados.length ? achados[i + 1].index : texto.length;
+    // antes: a frase até a palavra; antesPerto: só depois da última pontuação
+    const antes = texto.slice(Math.max(fimAnterior, m.index - 70), m.index).split(/[.;]/).pop();
+    const antesPerto = antes.split(/[,:()/•*-]|\d\s/).pop().trim();
+    const depois = texto.slice(fim, Math.min(proxima, fim + 160)).split(/[.;]|\batualmente\b/)[0];
+
+    const frase = texto.slice(Math.max(0, m.index - 250), m.index).split(/[.;]\s/).pop();
+    const colado = i > 0 && /^\s*(e|,|\/|\()?\s*$/.test(texto.slice(fimAnterior, m.index)); // "mestrado e doutorado"
+
+    if (RE_ANTES_INVALIDO.test(antesPerto) || RE_DEPOIS_INVALIDO.test(depois)) return;
+    if (pessoa) {
+      if (/\b(orient|coorden|supervis)\w*/.test(antes)) return;
+      if (nivel >= 4 && /\bintitulad[oa]s?\b/.test(frase)) return; // autor(a) de trabalho citado
+      if (nivel >= 5 && /\b(orientad[oa]|orientacao|coordenacao|supervisao|autoria)\b/.test(frase)) return;
+      if (/\b(como|pelas?|pelos?|d[oa]s?|a|o|ao)$/.test(antesPerto)) return;
+      if (/^\s*em (capoeira|obras|reiki|cerimonia)/.test(depois)) return;
+      if (nivel === 3 && /\b(de|membro|cargo)$/.test(antesPerto) && !/titulo de$/.test(antesPerto)) return;
+      if (nivel === 6 && /\b(e|sou|atua)$/.test(antesPerto) && /\batualmente\b/.test(antes)) return;
+      // "doutor e mestre em…", "mestra e doutoranda em…": a palavra seguinte é outro título
+      const dupla = /^\s*(e|,|\/)\s*$/.test(texto.slice(fim, proxima)) && i + 1 < achados.length;
+      if (!dupla && !/^\s*\(?(em|pel[ao]|no programa|profissional em|academic[oa] em)\b/.test(depois)) return;
+    } else {
+      if (/^\s*-?\s*sanduiche/.test(depois)) return;
+      const afirma = /\b(possui|possuo|tem|tenho)$/.test(antesPerto);
+      if (!afirma && /\b(atualmente|no momento|cursando)\b/.test(frase)) return;
+      if (!afirma && !/^\s*\(?(complet|concluid)[oa]\b/.test(depois)) {
+        if (/\(\s*$/.test(antes)) return; // "programa X (mestrado em…)"
+        if (/\b(estudante|alun[oa]|andamento|mestrand[oa]|pos-?\s?graduand[oa])\b/.test(frase.slice(-60))) return;
+      }
+      // colado a outro curso: só vale com "possui/com mestrado e doutorado…"
+      if (colado && !/\b(possui|possuo|tem|tenho|com|concluiu)( o)?$/.test(texto.slice(0, achados[i - 1].index).trim())) return;
+      const completo = /^\s*\(?(complet|concluid)[oa]\b/.test(depois);
+      const inicioOk = RE_INICIO_CURSO.test(antesPerto) || (nivel === 6 && /\brealizou( o| um| seu)?$/.test(antesPerto));
+      const seguido = /^\s*\(?(em|pel[ao]|n[ao]|profissional|academico|lato|multi\w*|direto)\b/.test(depois);
+      if (!completo && !(inicioOk && seguido)) return;
+      // "e mestrado em…" só vale se vier depois de outro título concluído, não de cursos oferecidos ou em andamento
+      if (/(^|\s)e$/.test(antesPerto) && !completo) {
+        if (!/\b(possui|possuo|tem|tenho|graduacao|graduad[oa]|licenciad[oa]|licenciatura|bacharela?|formad[oa]|mestrado|especializacao)\b/.test(frase) || RE_ANTES_INVALIDO.test(frase)) return;
+      }
+    }
+    melhor = nivel;
+  });
+  return NIVEIS_FORMACAO[melhor];
+}
+
+function preencherFormacao(registros) {
+  const conta = { fonte: 0, inferido_biografia: 0, branco: 0 };
+  const trocas = {};
+  for (const r of registros) {
+    const fonte = String(r.graduacao || "").trim();
+    r.formacao_ia = r.graduacao || "";
+    r.formacao_ia_origem = fonte ? "fonte" : "";
+    if (!fonte || CLASSES_FORMACAO_BIO.has(r.classificacao)) {
+      const daBio = formacaoDaBiografia(r.biografia);
+      const nivelFonte = NIVEIS_FORMACAO.indexOf(fonte); // −1 = valor desconhecido: mantém a fonte
+      if (nivelFonte >= 0 && NIVEIS_FORMACAO.indexOf(daBio) > nivelFonte) {
+        r.formacao_ia = daBio;
+        r.formacao_ia_origem = "inferido_biografia";
+        const k = `${fonte || "em branco"} → ${daBio}`;
+        trocas[k] = (trocas[k] || 0) + 1;
+      }
+    }
+    conta[r.formacao_ia_origem || "branco"] += 1;
+  }
+  console.log(`    resultado: da fonte ${conta.fonte} | pela biografia ${conta.inferido_biografia} | em branco ${conta.branco}`);
+  for (const [k, n] of Object.entries(trocas).sort((a, b) => b[1] - a[1])) console.log(`    ${k}: ${n}`);
+  return registros;
+}
+
+// ---------------------------------------------------------------------------
 // ETAPAS de transformação (executadas em ordem depois de carregar)
 // Cada etapa recebe a lista de registros e devolve a lista (pode ser async).
 // ---------------------------------------------------------------------------
@@ -923,6 +1035,7 @@ const ETAPAS = [
   inferirTematica,         // 7. tematica_ia: base antiga / curso / palavras-chave (regras em data/regras/tematicas.json)
   resumirBiografia,        // 8. abstract_ai: resumo da biografia (≤ 900 caracteres) feito pela IA no chat
   resumirTopicos,          // 9. biografia_topicos: resumo em tópicos (≤ 600 caracteres) feito pela IA no chat
+  preencherFormacao,       // 10. formacao_ia: copia graduacao; em E, E+ e em branco, usa a biografia se a formação for maior
 ];
 
 // Descrição de cada etapa (aparece na aba Pipeline de data/dados.html)
@@ -937,6 +1050,7 @@ const DESCRICOES = {
   extrairTema: { titulo: "Tema (tema_ia)", tipo: "transformacao", texto: "Extrai da biografia os temas de pesquisa: a lista após \"seguintes temas:\" ou, se não houver, o trecho \"com ênfase em…\". Formato: A; B; C." },
   resumirBiografia: { titulo: "Resumo (abstract_ai)", tipo: "transformacao", texto: "Resumo da biografia com até 900 caracteres. Biografias curtas usam o texto original; as longas usam o resumo feito pela IA no chat (cache em data/cache/abstract_ai.json) ou, enquanto não houver, a biografia cortada no fim de uma frase." },
   resumirTopicos: { titulo: "Tópicos (biografia_topicos)", tipo: "transformacao", texto: "Resumo da biografia em tópicos, na ordem em que aparecem no texto, com até 600 caracteres. Usa os tópicos feitos pela IA no chat (cache em data/cache/biografia_topicos.json) ou, enquanto não houver, as frases da biografia como tópicos até o limite. Regras de escrita em data/regras/biografia_topicos.md." },
+  preencherFormacao: { titulo: "Formação (formacao_ia)", tipo: "transformacao", texto: "Copia graduacao para formacao_ia. Nas classificações E e E+ (e quando graduacao está em branco), usa a maior formação concluída citada na biografia, se for maior que a da fonte. Cursos em andamento e títulos de outras pessoas não contam, e a formação nunca é rebaixada." },
   inferirTematica: { titulo: "Temática (tematica_ia)", tipo: "transformacao", texto: "Classifica nas 57 temáticas: bolsistas antigos mantêm a sua; os demais pelo curso citado ou pelas palavras-chave da biografia. Regras editáveis em data/regras/tematicas.json." },
   inferirSexoBiografia3: { titulo: "Sexo pela biografia 3", tipo: "transformacao", texto: "Pares escolhidos pela equipe (aluno, graduando, médico, professor, mestre, pesquisador, monitor, secretário, estagiário, voluntário). Só um gênero presente → esse gênero." }
 };
