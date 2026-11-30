@@ -3121,8 +3121,7 @@ html .profile-land__side.btx-frame, html .startup-profile__side.btx-frame { posi
 .startup-profile .btx-frame__inner > .startup-profile__site { margin-inline: calc(var(--notch) + 12px); }
 .startup-profile .startup-profile__logo {
   height: clamp(320px, 40vh, 560px);
-  padding: min(32cqw, 225px) calc(var(--notch) + 22px) clamp(18px, 4cqw, 40px);
+  padding: clamp(28px, 9cqw, 64px) calc(var(--notch) + 22px); /* igual dos lados: logo no centro */
   border: 0;
   border-radius: 0;
 }
-.startup-profile .startup-profile__logo.is-empty { padding-top: min(30cqw, 200px); }

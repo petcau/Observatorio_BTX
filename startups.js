@@ -48,9 +48,8 @@
     });
   }
 
-  // Enfeites da moldura BTX 26: etiqueta, faixa de logos e símbolos (só visuais)
-  const BTX_FRAME_DECOR = `<span class="btx-frame__tag" aria-hidden="true"><img src="assets/logo_btx1.png" alt="" /></span>
-    <span class="btx-frame__bar" aria-hidden="true"><img src="assets/marca-do-lado-da-gente.png" alt="" /></span>
+  // Enfeites da moldura: faixa de logos e símbolos (só visuais; aqui sem a etiqueta da BTX)
+  const BTX_FRAME_DECOR = `<span class="btx-frame__bar" aria-hidden="true"><img src="assets/marca-do-lado-da-gente.png" alt="" /></span>
     <svg class="btx-frame__marks" viewBox="0 0 96 16" aria-hidden="true"><path d="M1 1v14M5 1v14M8 1v14M13 1v14M16 1v14M21 1v14M25 1v14M28 1v14M33 1v14"/><path d="M50 2v12M44 8h12M46 4l8 8M54 4l-8 8M66 4l8 8M74 4l-8 8"/><circle cx="88" cy="8" r="4.5"/><circle cx="88" cy="8" r="1"/></svg>`;
 
   function siteLinkMarkup(item, className, content) {
