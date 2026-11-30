@@ -974,20 +974,45 @@
     }
   }
 
-  function scheduleAutoRotation() {
-    clearAutoRotationTimer();
-    if (!autoRotationEnabled || page !== "perfil" || researchers.length < 2) return;
+  // Telão: a fila nunca interrompe quem está na tela e sempre há um sorteado antes de cada pedido:
+  // atual → sorteado → 1º da fila → sorteado → 2º da fila → …
+  // true = o perfil na tela é o sorteado que antecede o próximo da fila
+  let queueTurn = false;
 
-    autoRotationTimer = window.setTimeout(async () => {
-      autoRotationTimer = null;
-      // Telão: se alguém pediu um perfil pelo celular, ele entra antes do sorteio
-      const requestedId = IS_TELAO ? await nextTelaoRequest() : null;
-      const requested = requestedId && researchers.find((item) => String(item.id) === requestedId);
+  async function telaoHasQueue() {
+    try {
+      return (await telaoRpc("listar_fila_telao")).length > 0;
+    } catch {
+      return true; // sem a lista, mantém a alternância para nenhum pedido ficar parado
+    }
+  }
+
+  async function showNextOnTelao() {
+    const request = profileRequest;
+    if (queueTurn) {
+      queueTurn = false;
+      const requestedId = await nextTelaoRequest();
+      const requested = requestedId && researchers.find((item) => String(item.id) === String(requestedId));
       if (requested) {
         showResearcher(requested, true);
         return;
       }
-      discoverResearcher(currentProfileId, true);
+    }
+    // só quem já estava na fila quando este sorteado entra pode vir logo depois dele
+    const hasQueue = await telaoHasQueue();
+    if (request !== profileRequest) return; // alguém trocou o perfil enquanto a fila era consultada
+    queueTurn = hasQueue;
+    discoverResearcher(currentProfileId, true);
+  }
+
+  function scheduleAutoRotation() {
+    clearAutoRotationTimer();
+    if (!autoRotationEnabled || page !== "perfil" || researchers.length < 2) return;
+
+    autoRotationTimer = window.setTimeout(() => {
+      autoRotationTimer = null;
+      if (IS_TELAO) showNextOnTelao();
+      else discoverResearcher(currentProfileId, true);
     }, AUTO_ROTATION_DELAY);
   }
 
@@ -1015,7 +1040,8 @@
     const response = await fetch(`${TELAO_API}/${name}`, {
       method: "POST",
       headers: { apikey: TELAO_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify(body)
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout?.(10_000) // rede lenta não pode travar a troca automática
     });
     if (!response.ok) throw new Error(`Telão indisponível (${response.status})`);
     return response.json();
@@ -1049,7 +1075,7 @@
         const bDate = String(b?.created_at || b?.criado_em || b?.solicitado_em || "");
         return aDate.localeCompare(bDate);
       })
-      .slice(0, 8);
+      .slice(0, 5); // cabe na parte de baixo do painel do QR code
   }
 
   // Lê a fila (tabela telao_pedidos, só os ainda não exibidos) pela função listar_fila_telao
@@ -1094,7 +1120,7 @@
     try {
       const result = await telaoRpc("pedir_telao", { p_researcher_id: String(researcher.id) });
       const messages = {
-        ok: ["Enviado! Aparece no telão da BTX em instantes.", "success"],
+        ok: ["Enviado! Este perfil entrou na fila do telão da BTX.", "success"],
         ja_na_fila: ["Este perfil já está na fila do telão. Aguarde!", "info"],
         aguarde: ["Este perfil já apareceu no telão. Tente novamente daqui alguns minutos!", "warning"],
         fila_cheia: ["A fila do telão está cheia. Tente novamente daqui alguns minutos!", "warning"]
@@ -1380,7 +1406,6 @@
   if (page === "perfil") {
     autoRotationEnabled = readAutoRotationPreference();
     initializeFinderDrawer();
-    startTelaoQueueWatch();
     // Troca automática fica no rodapé fino (uma vez só, não é recriada a cada perfil)
     const footer = document.querySelector(".site-footer");
     if (footer && !footer.querySelector("[data-auto-rotate]")) {
@@ -1391,23 +1416,6 @@
       renderProfile();
       initializeFinderQueue();
     });
-  }
-
-  // Telão: olha a fila a cada 4 segundos e mostra o pedido na hora (só com a troca automática ligada).
-  function startTelaoQueueWatch() {
-    let busy = false;
-    window.setInterval(async () => {
-      if (!IS_TELAO || busy || !autoRotationEnabled || !researchers.length) return;
-      if (document.documentElement.classList.contains("is-handheld")) return;
-      busy = true;
-      try {
-        const requestedId = await nextTelaoRequest();
-        const requested = requestedId && researchers.find((item) => String(item.id) === requestedId);
-        if (requested) showResearcher(requested, true); // reinicia os 30 segundos a partir do pedido
-      } finally {
-        busy = false;
-      }
-    }, 4000);
   }
 
   // Barra lateral "Encontre seu Pesquisador" (perfil).

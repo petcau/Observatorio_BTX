@@ -2797,3 +2797,20 @@ body.internal-page .numbers-hero__lead {
 .paulo-template__bio .bio-topics li:first-child { padding-top: 0; }
 .paulo-template__bio .bio-topics li::before { top: .75em; }
 .paulo-template__bio .bio-topics li:first-child::before { top: .43em; }
+
+/* Fila do telão na parte de baixo do painel do QR code (o QR continua no centro do espaço livre) */
+.finder-drawer__title { margin-top: auto; }
+.finder-drawer__hint { margin-bottom: auto; }
+.finder-drawer__queue { flex: none; }
+.finder-drawer__queue ol { gap: 8px; }
+.finder-drawer__queue li {
+  padding: 8px 10px;
+  font-size: .82rem;
+  background: #f7f2fb;
+  border-radius: 10px;
+}
+.finder-drawer__queue li:first-child {
+  color: #fff;
+  background: linear-gradient(120deg, #2a0d4f, #6b2394);
+}
+.finder-drawer__queue li::before { font-size: .8rem; }
