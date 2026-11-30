@@ -194,6 +194,7 @@
       sigla: sigla || displayInstitutionName(institution) || "Instituição",
       resumo: "Informação biográfica não disponível na base.", // resumo e abstractAI vêm de loadDetails
       abstractAI: null,
+      topicos: [], // biografia em tópicos, também de loadDetails
       artigos: toNumber(pick(record, "artigos")),
       livros: toNumber(pick(record, "livros")),
       capitulos: toNumber(pick(record, "capitulos")),
@@ -251,6 +252,10 @@
       const details = (await response.json())[id] || {};
       researcher.resumo = decodeEntities(details.biografia) || researcher.resumo;
       researcher.abstractAI = decodeEntities(details.abstract_ai);
+      researcher.topicos = String(details.biografia_topicos || "")
+        .split(/(?:^|\n)\s*•\s*/)
+        .map((topic) => (decodeEntities(topic) || "").replace(/\s+/g, " ").trim())
+        .filter(Boolean);
       researcher.tema = decodeEntities(details.tema_ia);
       researcher.detailsLoaded = true;
     } catch (error) {
@@ -868,6 +873,14 @@
     return `<${tag} class="${classes}" aria-label="${escapeHTML(label)}">${escapeHTML(displayValue)}</${tag}>`;
   }
 
+  // Biografia em tópicos; quem não tem tópicos continua com o texto corrido
+  function bioMarkup(researcher, text) {
+    const topics = researcher.topicos;
+    if (!topics.length) return `<p>${escapeHTML(displayPublicText(text))}</p>`;
+    const items = topics.map((topic) => `<li>${escapeHTML(displayPublicText(topic))}</li>`).join("");
+    return `<ul class="bio-topics${topics.length > 7 ? " is-dense" : ""}">${items}</ul>`;
+  }
+
   function pauloInfoCard(name, value, label, icon, options = {}) {
     const displayValue = displayPublicText(value);
     const fitClass = textFitClass(value, options.mediumAt, options.longAt);
@@ -1201,7 +1214,7 @@
         ${loveButtonMarkup(selected)}
         ${pauloInfoCard("area", selected.area, "Área de atuação", "flask", { mediumAt: 18, longAt: 25 })}
         ${pauloInfoCard("degree", selected.graduacao, "Grau de formação", "degree", { mediumAt: 20, longAt: 34 })}
-        ${pauloTextField("bio", abstract, "Resumo", { tag: "div", fit: false })}
+        <div class="paulo-template__field paulo-template__bio" aria-label="Biografia">${bioMarkup(selected, abstract)}</div>
         ${pauloInfoCard("institution", institution, "Instituição", "institution", { mediumAt: 42, longAt: 78 })}
         ${pauloInfoCard("city", selected.cidade, "Cidade de atuação", "location", { mediumAt: 24, longAt: 42 })}
         <div class="paulo-template__metrics-mask paulo-template__metrics-mask--count${visibleMetrics.length}" aria-hidden="true"></div>
@@ -1211,7 +1224,7 @@
           <dt>Nome</dt><dd>${escapeHTML(selected.nome)}</dd>
           <dt>Área de atuação</dt><dd>${escapeHTML(displayOrFallback(selected.area))}</dd>
           <dt>Grau de formação</dt><dd>${escapeHTML(displayOrFallback(selected.graduacao))}</dd>
-          <dt>Resumo</dt><dd>${escapeHTML(displayPublicText(abstract))}</dd>
+          <dt>Biografia</dt><dd>${escapeHTML(displayPublicText(selected.topicos.join("; ") || abstract))}</dd>
           <dt>Instituição</dt><dd>${escapeHTML(displayPublicText(institution))}</dd>
           <dt>Cidade de atuação</dt><dd>${escapeHTML(displayOrFallback(selected.cidade))}</dd>
           ${visibleMetrics.length
@@ -1314,7 +1327,7 @@
       <div class="profile-land__info">
         <h2 class="profile-land__titulo-bio">Biografia</h2>
         <div class="profile-land__bio">
-          <p>${escapeHTML(displayPublicText(abstract))}</p>
+          ${bioMarkup(selected, abstract)}
         </div>
         ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
         ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}

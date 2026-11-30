@@ -2757,3 +2757,43 @@ body.internal-page .numbers-hero__lead {
     padding-block: 10px;
   }
 }
+
+/* Biografia em tópicos (perfil) */
+.bio-topics {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: normal;
+}
+.bio-topics li {
+  position: relative;
+  padding: .5em 0 .5em 1.5em;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.bio-topics li + li { border-top: 1px solid rgba(91, 33, 140, .12); }
+.bio-topics li:first-child { padding-top: 0; }
+.bio-topics li:last-child { padding-bottom: 0; }
+.bio-topics li::before {
+  content: "";
+  position: absolute;
+  left: .1em;
+  top: .93em;
+  width: .55em;
+  height: .55em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f76b07, #6b2394);
+  box-shadow: 0 0 0 .2em rgba(247, 107, 7, .13);
+}
+.bio-topics li:first-child::before { top: .43em; }
+.bio-topics.is-dense li { padding-block: .3em; }
+.bio-topics.is-dense li:first-child { padding-top: 0; }
+.bio-topics.is-dense li::before { top: .73em; }
+.bio-topics.is-dense li:first-child::before { top: .43em; }
+.profile-land__bio .bio-topics { color: var(--ink); font-size: 18px; }
+.profile-land__bio .bio-topics.is-dense { font-size: 16.5px; }
+.paulo-template__bio > p { margin: 0; }
+.paulo-template__bio .bio-topics li { padding-block: .32em; }
+.paulo-template__bio .bio-topics li:first-child { padding-top: 0; }
+.paulo-template__bio .bio-topics li::before { top: .75em; }
+.paulo-template__bio .bio-topics li:first-child::before { top: .43em; }
