@@ -1394,7 +1394,6 @@
   if (page === "territorio") initializeDataPage(renderTerritorio);
   if (page === "perfil") {
     autoRotationEnabled = readAutoRotationPreference();
-    initializeFinderDrawer();
     // Troca automática fica no rodapé fino (uma vez só, não é recriada a cada perfil)
     const footer = document.querySelector(".site-footer");
     if (footer && !footer.querySelector("[data-auto-rotate]")) {
@@ -1405,27 +1404,6 @@
       renderProfile();
       initializeFinderQueue();
     });
-  }
-
-  // Barra lateral "Encontre seu Pesquisador" (perfil).
-  // Abre/fecha pela aba; com a troca automática ligada, alterna sozinha a cada 15 segundos.
-  function initializeFinderDrawer() {
-    const drawer = document.querySelector("#finder-drawer");
-    const toggle = drawer?.querySelector("[data-finder-toggle]");
-    if (!drawer || !toggle) return;
-    const FINDER_CYCLE = 15_000;
-
-    const setOpen = (open) => {
-      drawer.classList.toggle("is-open", open);
-      document.documentElement.classList.toggle("finder-open", open); // empurra o conteúdo
-      toggle.setAttribute("aria-expanded", String(open));
-    };
-
-    toggle.addEventListener("click", () => setOpen(!drawer.classList.contains("is-open")));
-
-    window.setInterval(() => {
-      if (autoRotationEnabled) setOpen(!drawer.classList.contains("is-open"));
-    }, FINDER_CYCLE);
   }
 
   function initializeFinderQueue() {
