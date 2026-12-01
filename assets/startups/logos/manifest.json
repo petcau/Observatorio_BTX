@@ -225,13 +225,13 @@
     {
       "rank": 24,
       "startup": "Maker Lab 3D",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "024-maker-lab-3d-full.png",
+      "origem_pagina": "https://www.makerlab3d.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://www.makerlab3d.com.br/portifolio/",
-      "observacao": "https://www.makerlab3d.com.br/: nenhuma imagem identificada explicitamente como logo"
+      "observacao": ""
     },
     {
       "rank": 26,
