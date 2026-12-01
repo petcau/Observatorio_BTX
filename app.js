@@ -18,24 +18,22 @@
   const RESEARCHER_PAGE_SIZE = 10;
   // cartões de instituição em Cientistas (as demais continuam na busca)
   const INSTITUTION_TILES = 12;
-  const SHOWCASE_METRIC_THRESHOLDS = {
-    publications: 10,
-    citations: 100,
-    hindex: 5
-  };
   const LAST_DISCOVERY_KEY = "cienciaDelasLastResearcherId";
   const LOVE_STORAGE_KEY = "cienciaDelasLoveCounts";
   const AUTO_ROTATION_STORAGE_KEY = "cienciaDelasAutoRotation";
   const AUTO_ROTATION_DELAY = 30_000;
-  const PRIMARY_METRICS = [
-    { key: "publications", label: "Publicações", icon: "document", threshold: SHOWCASE_METRIC_THRESHOLDS.publications },
-    { key: "citations", label: "Citações", icon: "quote", threshold: SHOWCASE_METRIC_THRESHOLDS.citations },
-    { key: "hindex", label: "Índice h", icon: "chart", threshold: SHOWCASE_METRIC_THRESHOLDS.hindex }
-  ];
-  const FALLBACK_METRICS = [
-    { key: "books", label: "Livros", icon: "book", threshold: 1 },
-    { key: "patents", label: "Patentes", icon: "patent", threshold: 1 },
-    { key: "programs", label: "Programas de computador", icon: "code", threshold: 1 }
+  // Quadros do perfil, nesta ordem (key = campo do pesquisador; threshold = valor mínimo para aparecer).
+  // Primeiro as produções; citações e índice h entram se sobrar lugar.
+  const MAX_METRICS = 6;
+  const SHOWCASE_METRICS = [
+    { key: "artigos", label: "Artigos", icon: "document", threshold: 1 },
+    { key: "livros", label: "Livros", icon: "book", threshold: 1 },
+    { key: "capitulos", label: "Capítulos", icon: "bookmark", threshold: 1 },
+    { key: "patentes", label: "Patentes", icon: "patent", threshold: 1 },
+    { key: "softwares", label: "Programas de computador", icon: "code", threshold: 1 },
+    { key: "marcas", label: "Marcas", icon: "trademark", threshold: 1 },
+    { key: "citacoes", label: "Citações", icon: "quote", threshold: 100 },
+    { key: "indiceH", label: "Índice h", icon: "chart", threshold: 5 }
   ];
   const INSTITUTION_LOGOS = {
     EBMSP: "assets/instituicoes/ebmsp.png",
@@ -319,6 +317,7 @@
       chart: '<path d="M5 27V17h6v10m5 0V6h6v21m5 0V12h-5"/><path d="M3 27h26"/>',
       book: '<path d="M7 5h10a4 4 0 0 1 4 4v18H10a3 3 0 0 0-3 3V5Z"/><path d="M21 5h3a2 2 0 0 1 2 2v20h-5"/>',
       patent: '<path d="M9 4h14v24H9V4Z"/><path d="M13 9h6m-6 5h6m-6 5h4"/><path d="m19 22 2 2 4-5"/>',
+      trademark: '<circle cx="16" cy="16" r="12"/><path d="M12 22V10h5a3.5 3.5 0 0 1 0 7h-5m4 0 4 5"/>',
       code: '<path d="m11 10-5 6 5 6M21 10l5 6-5 6M18 7l-4 18"/>',
       heart: '<path d="M16 28S5 21.5 5 12.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 11 4.5C27 21.5 16 28 16 28Z"/>',
       bookmark: '<path d="M9 4h14v25l-7-4-7 4V4Z"/>',
@@ -1022,25 +1021,14 @@
     </div>`;
   }
 
-  function metricNumber(researcher, key) {
-    if (key === "publications") return researcher.artigos ?? researcher.trabalhos;
-    if (key === "citations") return researcher.citacoes;
-    if (key === "hindex") return researcher.indiceH;
-    if (key === "books") return researcher.livros;
-    if (key === "patents") return researcher.patentes;
-    if (key === "programs") return researcher.softwares;
-    return null;
-  }
-
   function buildMetricCandidate(researcher, metric) {
-    const value = metricNumber(researcher, metric.key);
+    const value = researcher[metric.key];
     if (!Number.isFinite(value) || value < metric.threshold) return null;
     return { ...metric, value: formatNumber(value) };
   }
 
   function buildShowcaseMetrics(researcher) {
-    const fallback = FALLBACK_METRICS.map((metric) => buildMetricCandidate(researcher, metric)).filter(Boolean);
-    return PRIMARY_METRICS.map((metric) => buildMetricCandidate(researcher, metric) || fallback.shift() || null);
+    return SHOWCASE_METRICS.map((metric) => buildMetricCandidate(researcher, metric)).filter(Boolean).slice(0, MAX_METRICS);
   }
 
   function pauloMetricCard(slot, metric) {
@@ -1469,8 +1457,7 @@
     const photo = lattesPhotoURL(selected);
     const institution = `${selected.instituicao}${publicSigla(selected) && selected.sigla !== selected.instituicao ? ` • ${selected.sigla}` : ""}`;
     const profileMeta = [publicSigla(selected), selected.cidade].filter(Boolean).join(" • ");
-    const metrics = buildShowcaseMetrics(selected);
-    const visibleMetrics = metrics.filter(Boolean);
+    const visibleMetrics = buildShowcaseMetrics(selected);
     const themeAction = selected.tematica && selected.tematica !== "Temática não informada"
       ? `<button class="touch-button" type="button" data-link-theme>${iconSVG("flask")} <span>Mesma temática</span></button>`
       : "";
@@ -1630,7 +1617,7 @@
               ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
               ${loveButtonMarkup(selected)}
             </figure>
-            ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
+            ${metricCards ? `<div class="profile-land__metrics${visibleMetrics.length > 3 ? " is-many" : ""}">${metricCards}</div>` : ""}
           </div>
           ${caption.some(Boolean) ? `<p class="profile-land__caption">
             ${caption[0] ? `<strong>${escapeHTML(caption[0])}</strong>` : ""}
