@@ -3275,3 +3275,22 @@ html .startup-profile__side.btx-frame { position: relative; }
 
 /* Celular: no perfil da startup, a barra de ações só tem o botão do telão */
 html.is-handheld .mobile-actions--single { grid-template-columns: 1fr; margin: 12px 0 0; }
+
+/* Startup no painel (telão/computador): botões abaixo da dobra, só aparecem ao rolar,
+   como no perfil do pesquisador. No celular/tablet continuam logo depois do conteúdo. */
+html:not(.is-handheld) .startup-profile--panel {
+  --fold-gap: clamp(40px, 8vh, 90px);
+  position: relative;
+  min-height: max(540px, 100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px));
+  margin-bottom: calc(var(--fold-gap) + 88px); /* espaço dos botões, que ficam fora da altura do painel */
+  align-content: start;
+}
+html[data-layout="landscape"]:not(.is-handheld) .startup-profile--panel { align-content: normal; }
+html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
+  position: absolute;
+  top: calc(100% + var(--fold-gap));
+  left: 0;
+  right: 0;
+  grid-template-columns: repeat(2, minmax(0, 340px));
+  justify-content: center;
+}
