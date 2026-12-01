@@ -2584,7 +2584,10 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
   html[data-layout="landscape"] .profile-land__info .profile-land__bio { flex: 1 1000 auto; background: #ffffff; } /* 1000: encolhe antes das startups */
   /* com tópicos, cada um tem a própria caixa branca; sem tópicos, o texto fica no quadro branco */
   html[data-layout="landscape"] .profile-land__info .profile-land__bio:has(.bio-timeline) {
-    padding: 0;
+    align-self: flex-start;
+    width: min(100%, 100% * 2 / 3 + 36px); /* caixas com 2/3 da largura livre; 36px: ajuste do ícone, folga e barra */
+    padding: 0 8px 0 0; /* folga entre as caixas e a barra de rolagem */
+    scrollbar-gutter: stable; /* mesma largura com ou sem a barra */
     background: none;
     border: 0;
     border-radius: 0;
@@ -3367,14 +3370,14 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
 .bio-timeline.bio-timeline { --icon: 42px; }
 .bio-timeline.is-dense { --icon: 34px; }
 .bio-timeline.bio-timeline li {
-  padding: 5px 0;
+  padding: 7px 0;
   display: flex;
   align-items: center;
   gap: 14px;
   line-height: 1.3;
   border: 0;
 }
-.bio-timeline.is-dense.is-dense li { padding-block: 3px; gap: 12px; }
+.bio-timeline.is-dense.is-dense li { padding-block: 5px; gap: 12px; }
 .bio-timeline.bio-timeline li::before {
   top: 0;
   bottom: 0;
@@ -3390,7 +3393,7 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
 .bio-timeline.bio-timeline li:last-child::before { bottom: 50%; }
 .bio-timeline.bio-timeline li:only-child::before { display: none; }
 .bio-timeline__text {
-  flex: 0 1 calc((100% - var(--icon) - 14px) * 2 / 3); /* 2/3 da largura livre ao lado do ícone */
+  flex: 1 1 0;
   min-width: 0;
   padding: 7px 14px;
   background: #ffffff;
@@ -3420,6 +3423,6 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
 }
 @media (max-height: 700px) {
   .bio-timeline.bio-timeline { --icon: 32px; }
-  .bio-timeline.bio-timeline li { padding-block: 2px; gap: 10px; line-height: 1.2; }
+  .bio-timeline.bio-timeline li { padding-block: 4px; gap: 10px; line-height: 1.2; }
   .bio-timeline.bio-timeline .bio-timeline__text { padding: 4px 12px; border-radius: 10px; }
 }
