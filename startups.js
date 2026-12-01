@@ -1,4 +1,5 @@
 // Páginas "Startups Baianas" (startups.html) e perfil da startup (startup.html?s=nome-da-startup).
+// No painel dos pesquisadores (perfil.html), só fornece as startups para o app.js (window.BTXStartups).
 // Lê só o arquivo público (data/ferramentas/gerar_startups_publico.js);
 // nunca o startups.csv, que tem dados internos.
 (() => {
@@ -67,7 +68,7 @@
   }
 
   async function loadStartups() {
-    const response = await fetch(DATA_URL, { cache: "no-cache" });
+    const response = await fetch(DATA_URL, { cache: "no-cache", signal: AbortSignal.timeout?.(10_000) });
     if (!response.ok) throw new Error(`Falha ao carregar as startups (${response.status})`);
     const payload = await response.json();
     startups = payload.startups.map((item) => ({
@@ -133,7 +134,14 @@
 
     document.title = `${item.nome} • Startups Baianas`;
     const [next, ...others] = pickRandom(item, 4);
-    root.innerHTML = `<article class="startup-profile" aria-labelledby="startup-name">
+    root.innerHTML = profileMarkup(item, others, `
+          <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
+          <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>`);
+    bindLogoFallbacks(root);
+  }
+
+  function profileMarkup(item, others, controls, className = "") {
+    return `<article class="startup-profile${className}" aria-labelledby="startup-name">
       <section class="startup-profile__side btx-frame"><div class="btx-frame__inner">
         ${logoMarkup(item, "startup-profile__logo")}
         <h1 id="startup-name" tabindex="-1">${escapeHTML(item.nome)}</h1>
@@ -150,13 +158,52 @@
             ${others.map((other) => `<a class="startup-mini" href="${profileURL(other)}">${logoMarkup(other)}<strong>${escapeHTML(other.nome)}</strong></a>`).join("")}
           </div>
         </div>
-        <div class="startup-profile__controls">
-          <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
-          <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>
+        <div class="startup-profile__controls">${controls}
         </div>
       </section>
     </article>`;
+  }
+
+  // ===== Painel dos pesquisadores (perfil.html) =====
+  const DECK_KEY = "btxBaralhoStartups";
+  let deck = [];
+
+  // Próxima startup sorteada, sem repetir até passar por todas (a sequência fica salva no navegador)
+  async function drawStartup() {
+    if (!startups.length) {
+      await loadStartups();
+      try {
+        const saved = JSON.parse(localStorage.getItem(DECK_KEY) || "[]");
+        if (Array.isArray(saved)) deck = saved;
+      } catch { /* sem armazenamento: começa uma sequência nova */ }
+    }
+    const next = () => {
+      const id = deck.pop();
+      return startups.find((startup) => startup.id === id);
+    };
+    let item = null;
+    while (!item && deck.length) item = next(); // pula quem saiu da base
+    if (!item) {
+      deck = pickRandom(null, startups.length).map((startup) => startup.id);
+      item = next() || null;
+    }
+    try { localStorage.setItem(DECK_KEY, JSON.stringify(deck)); } catch { /* vale só nesta visita */ }
+    return item;
+  }
+
+  // Os toques trocam o perfil no próprio painel, sem sair da página
+  function renderInPanel(root, item, { onStartup, onAnotherStartup, onResearcher }) {
+    const others = pickRandom(item, 3);
+    root.innerHTML = profileMarkup(item, others, `
+          <button class="touch-button" type="button" data-panel-startup>Conheça outra startup</button>
+          <button class="touch-button touch-button--primary" type="button" data-discover>Conheça outro talento</button>`, " startup-profile--panel");
     bindLogoFallbacks(root);
+    root.querySelectorAll(".startup-mini").forEach((link, index) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      onStartup(others[index]);
+    }));
+    root.querySelector("[data-panel-startup]").addEventListener("click", onAnotherStartup);
+    root.querySelector("[data-discover]").addEventListener("click", onResearcher);
   }
 
   async function initializeProfile() {
@@ -171,6 +218,8 @@
     }
   }
 
-  if (document.body.dataset.page === "startup") initializeProfile();
-  else initializeList();
+  const { page } = document.body.dataset;
+  if (page === "startup") initializeProfile();
+  else if (page === "startups") initializeList();
+  else window.BTXStartups = { draw: drawStartup, render: renderInPanel };
 })();

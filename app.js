@@ -1020,8 +1020,83 @@
     }
   }
 
-  // Telão: a fila nunca interrompe quem está na tela e há um sorteado entre um pedido e outro:
-  // atual → 1º da fila → sorteado → 2º da fila → …
+  // Painel: alterna pesquisador → startup → pesquisador → …
+  let startupOnScreen = false;
+
+  // null: startups indisponíveis (o painel segue só com pesquisadores)
+  async function drawStartup() {
+    try {
+      return await window.BTXStartups.draw();
+    } catch {
+      return null;
+    }
+  }
+
+  async function showNextAutomatically() {
+    if (!startupOnScreen) {
+      const request = profileRequest;
+      const discovery = discoveryRequest;
+      const startup = await drawStartup();
+      if (request !== profileRequest || discovery !== discoveryRequest || !autoRotationEnabled) return;
+      if (startup) {
+        showStartup(startup, true);
+        return;
+      }
+    }
+    if (IS_TELAO) showNextOnTelao();
+    else discoverResearcher(currentProfileId, true);
+  }
+
+  function showStartup(startup, isAutomatic = false) {
+    clearAutoRotationTimer();
+    lastFromQueue = false; // a startup já separa um pedido da fila do outro
+    const request = ++discoveryRequest;
+    toggleOverlay(true, "Encontrando uma startup baiana...");
+    window.setTimeout(() => {
+      if (request !== discoveryRequest) return;
+      renderStartup(startup);
+      toggleOverlay(false);
+      if (!isAutomatic) document.querySelector("#startup-name")?.focus?.({ preventScroll: true });
+    }, reducedMotion ? 80 : 520);
+  }
+
+  async function showAnotherStartup() {
+    const request = ++discoveryRequest;
+    const startup = await drawStartup();
+    if (request !== discoveryRequest) return;
+    if (startup) showStartup(startup);
+    else showToast("Não foi possível carregar outra startup. Tente de novo.", "warning");
+  }
+
+  function renderStartup(startup) {
+    profileRequest += 1; // descarta um pesquisador que ainda esteja carregando
+    startupOnScreen = true;
+    document.title = `${startup.nome} • Startups Baianas`;
+    const status = document.querySelector("#profile-status");
+    if (status) {
+      status.textContent = `Startup ${startup.nome} carregada.`;
+      status.classList.add("is-complete");
+    }
+    window.BTXStartups.render(document.querySelector("#profile-content"), startup, {
+      onStartup: (other) => showStartup(other),
+      onAnotherStartup: showAnotherStartup,
+      onResearcher: () => discoverResearcher(currentProfileId)
+    });
+    scheduleAutoRotation();
+  }
+
+  // Aviso em tela cheia durante a troca
+  function toggleOverlay(visible, message = "Encontrando outro talento da ciência...") {
+    const overlay = document.querySelector("#randomizing");
+    if (!overlay) return;
+    if (visible) overlay.querySelector("strong").textContent = message;
+    overlay.classList.toggle("is-visible", visible);
+    overlay.setAttribute("aria-hidden", String(!visible));
+  }
+
+  // Telão: a fila nunca interrompe quem está na tela. Na vez do pesquisador, a fila vem primeiro:
+  // atual → startup → 1º da fila → startup → 2º da fila → …
+  // Sem as startups, há um sorteado entre um pedido e outro.
   let lastFromQueue = false; // o perfil na tela veio da fila
 
   async function showNextOnTelao() {
@@ -1046,8 +1121,7 @@
 
     autoRotationTimer = window.setTimeout(() => {
       autoRotationTimer = null;
-      if (IS_TELAO) showNextOnTelao();
-      else discoverResearcher(currentProfileId, true);
+      showNextAutomatically();
     }, AUTO_ROTATION_DELAY);
   }
 
@@ -1173,13 +1247,10 @@
   function showResearcher(selected, isAutomatic = false) {
     clearAutoRotationTimer();
     discoveryRequest += 1; // cancela um sorteio que ainda esteja procurando foto
-    const overlay = document.querySelector("#randomizing");
-    overlay?.classList.add("is-visible");
-    overlay?.setAttribute("aria-hidden", "false");
+    toggleOverlay(true);
     window.setTimeout(async () => {
       await renderProfile(selected, true);
-      overlay?.classList.remove("is-visible");
-      overlay?.setAttribute("aria-hidden", "true");
+      toggleOverlay(false);
       if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
     }, reducedMotion ? 80 : 520);
   }
@@ -1248,6 +1319,7 @@
     if (request !== profileRequest) return; // outro perfil foi pedido enquanto este carregava
 
     currentProfileId = selected.id;
+    startupOnScreen = false;
     document.title = `${selected.nome} • Ciência na Bahia`;
     if (status) {
       status.textContent = `${selected.nome} carregada.`;
@@ -1409,11 +1481,6 @@
     clearAutoRotationTimer();
     lastFromQueue = false;
     const request = ++discoveryRequest;
-    const overlay = document.querySelector("#randomizing");
-    const toggleOverlay = (visible) => {
-      overlay?.classList.toggle("is-visible", visible);
-      overlay?.setAttribute("aria-hidden", String(!visible));
-    };
 
     // no toque, o aviso aparece já; na troca automática, o perfil atual fica na tela até achar uma foto
     if (!isAutomatic) toggleOverlay(true);
@@ -1421,6 +1488,13 @@
     if (request !== discoveryRequest) return; // outro sorteio ou pedido da fila assumiu
     if (isAutomatic && !autoRotationEnabled) return; // desligaram a troca durante a busca
     if (!selected) {
+      // CNPq fora do ar: o painel continua trocando, só com startups
+      const startup = isAutomatic ? await drawStartup() : null;
+      if (request !== discoveryRequest) return;
+      if (startup && autoRotationEnabled) {
+        showStartup(startup, true);
+        return;
+      }
       toggleOverlay(false);
       if (!isAutomatic) showToast("Não foi possível carregar outro perfil. Tente de novo.", "warning");
       scheduleAutoRotation();
@@ -1431,8 +1505,7 @@
     window.setTimeout(async () => {
       if (request !== discoveryRequest) return;
       await renderProfile(selected, true);
-      overlay?.classList.remove("is-visible");
-      overlay?.setAttribute("aria-hidden", "true");
+      toggleOverlay(false);
       // telão: perfil sorteado conta na regra "só repete depois de 3 outros"
       if (isAutomatic && IS_TELAO) telaoRpc("registrar_exibicao", { p_researcher_id: String(selected.id) }).catch(() => {});
       if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });

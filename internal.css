@@ -3096,3 +3096,16 @@ html .startup-profile__side.btx-frame { position: relative; }
   border: 0;
   border-radius: 0;
 }
+
+/* Startup no painel dos pesquisadores: mesma altura e colunas do perfil do pesquisador */
+@media (min-width: 900px) {
+  html[data-layout="landscape"] .startup-profile--panel {
+    height: calc(100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px));
+    min-height: 540px;
+    grid-template-rows: minmax(0, 1fr);
+    column-gap: clamp(20px, 3vw, 48px);
+    padding: clamp(8px, 1.4vh, 16px) 0;
+  }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__logo { height: auto; min-height: 140px; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { min-height: 0; gap: clamp(12px, 2vh, 24px); }
+}
