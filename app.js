@@ -974,7 +974,7 @@
 
   // Biografia em tópicos; quem não tem tópicos continua com o texto corrido
   function bioMarkup(researcher, text) {
-    const topics = researcher.topicos;
+    const topics = [...researcher.topicos].reverse(); // na tela, do último tópico para o primeiro
     if (!topics.length) return `<p>${escapeHTML(displayPublicText(text))}</p>`;
     const items = topics.map((topic) => `<li>${escapeHTML(displayPublicText(topic))}</li>`).join("");
     return `<ul class="bio-topics${topics.length > 7 ? " is-dense" : ""}">${items}</ul>`;
@@ -1473,7 +1473,7 @@
           <dt>Nome</dt><dd>${escapeHTML(selected.nome)}</dd>
           <dt>Área de atuação</dt><dd>${escapeHTML(displayOrFallback(selected.area))}</dd>
           <dt>Grau de formação</dt><dd>${escapeHTML(displayOrFallback(selected.graduacao))}</dd>
-          <dt>Biografia</dt><dd>${escapeHTML(displayPublicText(selected.topicos.join("; ") || abstract))}</dd>
+          <dt>Biografia</dt><dd>${escapeHTML(displayPublicText([...selected.topicos].reverse().join("; ") || abstract))}</dd>
           <dt>Instituição</dt><dd>${escapeHTML(displayPublicText(institution))}</dd>
           <dt>Cidade de atuação</dt><dd>${escapeHTML(displayOrFallback(selected.cidade))}</dd>
           ${visibleMetrics.length
@@ -1492,6 +1492,8 @@
         </button>
       </div>
     </article>`;
+
+    fitProfileLines(root);
 
     // Startups com aproximação na pesquisa: entram depois, sem atrasar o perfil
     const linkedStartups = root.querySelectorAll("[data-research-startups]");
@@ -1552,6 +1554,22 @@
     scheduleAutoRotation();
   }
 
+  // Perfil em paisagem: nome e instituição sempre em uma linha. Se não couber, a letra diminui
+  // só o necessário (--fit, usado no CSS). Refaz a conta quando a tela muda de tamanho.
+  function fitProfileLines(root) {
+    const side = root.querySelector(".profile-land__side");
+    if (!side) return;
+    const lines = side.querySelectorAll(".profile-land__name, .profile-land__caption strong");
+    const fit = () => lines.forEach((line) => {
+      line.style.removeProperty("--fit");
+      if (line.scrollWidth > line.clientWidth) {
+        line.style.setProperty("--fit", ((line.clientWidth - 1) / line.scrollWidth).toFixed(4));
+      }
+    });
+    fit();
+    new ResizeObserver(fit).observe(side);
+  }
+
   // Layout do perfil para tela deitada: informações à esquerda, foto à direita em toda a altura.
   // Fica oculto no modo retrato (lá aparece a ficha .paulo-template).
   function landscapeProfileMarkup(selected, { abstract, highlight, photo, institution, visibleMetrics }) {
@@ -1570,15 +1588,18 @@
       selected.cidade !== "Cidade não informada" ? selected.cidade : ""
     ];
 
-    // Esquerda: nome, foto com legenda e quadros. Direita: biografia e produções.
+    // Esquerda: nome, foto com as produções ao lado, legenda e quadros. Direita: biografia e startups.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
       <div class="profile-land__side">
         <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
-        <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
-          <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
-          ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
-          ${loveButtonMarkup(selected)}
-        </figure>
+        <div class="profile-land__media${metricCards ? " has-metrics" : ""}">
+          <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
+            <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
+            ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
+            ${loveButtonMarkup(selected)}
+          </figure>
+          ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
+        </div>
         ${caption.some(Boolean) ? `<p class="profile-land__caption">
           ${caption[0] ? `<strong>${escapeHTML(caption[0])}</strong>` : ""}
           ${caption[1] ? `<span>${escapeHTML(caption[1])}</span>` : ""}
@@ -1594,7 +1615,6 @@
           ${bioMarkup(selected, abstract)}
         </div>
         <section class="research-startups" data-research-startups hidden></section>
-        ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
         ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
       </div>
     </section>`;
