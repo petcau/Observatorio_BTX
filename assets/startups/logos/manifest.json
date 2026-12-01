@@ -379,13 +379,13 @@
     {
       "rank": 41,
       "startup": "UZE Collection Center",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
+      "status": "baixada",
+      "arquivo": "041-uze-collection-center-full.png",
       "origem_pagina": "https://collectioncenter.com.br/",
-      "origem_imagem": "https://files.manuscdn.com/user_upload_by_module/web_dev_logo/310519663093172131/JICTNwpyamlCOAfZ.png",
-      "metodo": "arquivo institucional no domínio validado",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1visGSx9Und4OhyZ6PDY7zs44L3PYE2Zh/view?usp=sharing",
-      "observacao": "o arquivo encontrado é um ícone vazio e não identifica a UZE Collection Center"
+      "observacao": ""
     },
     {
       "rank": 42,

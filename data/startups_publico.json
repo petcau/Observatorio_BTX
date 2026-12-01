@@ -616,7 +616,9 @@
   {
    "nome": "UZE Collection Center",
    "diferencial": "Hub que conecta bureaus e brokers de cobrança, com IA nativa no CRM.",
-   "site": "https://collectioncenter.com.br/"
+   "site": "https://collectioncenter.com.br/",
+   "logo": "uze-collection-center.png",
+   "fundo": "escuro"
   },
   {
    "nome": "Vetlligence",

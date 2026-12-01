@@ -28,7 +28,8 @@ const FUNDOS = {
   gravae: "escuro",
   "instituto-sdw": "verde",
   "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro",
-  "yaba-aromas-de-encanto-ancestral": "escuro"
+  "yaba-aromas-de-encanto-ancestral": "escuro",
+  "uze-collection-center": "escuro"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas
