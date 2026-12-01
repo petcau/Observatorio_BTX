@@ -3390,7 +3390,7 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
 .bio-timeline.bio-timeline li:last-child::before { bottom: 50%; }
 .bio-timeline.bio-timeline li:only-child::before { display: none; }
 .bio-timeline__text {
-  flex: 1 1 0;
+  flex: 0 1 calc((100% - var(--icon)) / 2 - 7px); /* metade da largura livre ao lado do ícone */
   min-width: 0;
   padding: 7px 14px;
   background: #ffffff;
