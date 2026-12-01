@@ -1499,7 +1499,7 @@
         </dl>
       </section>
 
-      ${landscapeProfileMarkup(selected, { abstract, highlight, photo, institution, visibleMetrics })}
+      ${landscapeProfileMarkup(selected, { abstract, photo, institution, visibleMetrics })}
 
       <section class="research-startups research-startups--portrait" data-research-startups hidden></section>
 
@@ -1589,7 +1589,7 @@
 
   // Layout do perfil para tela deitada: informações à esquerda, foto à direita em toda a altura.
   // Fica oculto no modo retrato (lá aparece a ficha .paulo-template).
-  function landscapeProfileMarkup(selected, { abstract, highlight, photo, institution, visibleMetrics }) {
+  function landscapeProfileMarkup(selected, { abstract, photo, institution, visibleMetrics }) {
     const fact = (icon, label, value) => `<div class="profile-land__fact">
         <span class="profile-land__fact-icon" aria-hidden="true">${iconSVG(icon)}</span>
         <span><small>${escapeHTML(label)}</small><strong>${escapeHTML(displayOrFallback(value))}</strong></span>
@@ -1633,7 +1633,6 @@
             ${bioMarkup(selected, abstract, true)}
           </div>
           <section class="research-startups" data-research-startups hidden></section>
-          ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
         </div>
       </div>
     </section>`;
