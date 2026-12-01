@@ -138,12 +138,16 @@
     root.innerHTML = profileMarkup(item, others, `
           <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
           <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>`);
-    // só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
+    addTelaoButton(root, item);
+    bindLogoFallbacks(root);
+  }
+
+  // Só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
+  function addTelaoButton(root, item) {
     root.insertAdjacentHTML("afterbegin", `<div class="mobile-actions mobile-actions--single">
       <button class="telao-button" type="button" data-telao><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6m0 16v6M2 16h6m16 0h6M6 6l4 4m12 12 4 4M26 6l-4 4M10 22l-4 4"/><circle cx="16" cy="16" r="5"/></svg> <span>Mostrar no Telão da BTX</span></button>
     </div>`);
     root.querySelector("[data-telao]").addEventListener("click", (event) => window.BTXTelao?.request(item.queueId, event.currentTarget));
-    bindLogoFallbacks(root);
   }
 
   function profileMarkup(item, others, controls, className = "") {
@@ -228,6 +232,7 @@
     root.innerHTML = profileMarkup(item, others, `
           <button class="touch-button" type="button" data-panel-startup>Conheça outra startup</button>
           <button class="touch-button touch-button--primary" type="button" data-discover>Conheça outro talento</button>`, " startup-profile--panel");
+    addTelaoButton(root, item);
     bindLogoFallbacks(root);
     root.querySelectorAll(".startup-mini").forEach((link, index) => link.addEventListener("click", (event) => {
       event.preventDefault();

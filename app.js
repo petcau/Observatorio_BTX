@@ -1107,8 +1107,23 @@
       toggleOverlay(false);
       // telão: startup sorteada também conta na regra "só repete depois de 3 outros"
       if (isDrawn && IS_TELAO) telaoRpc("registrar_exibicao", { p_researcher_id: startup.queueId }).catch(() => {});
-      if (!isAutomatic) document.querySelector("#startup-name")?.focus?.({ preventScroll: true });
+      if (!isAutomatic) {
+        window.scrollTo(0, 0); // o botão fica no fim da página
+        document.querySelector("#startup-name")?.focus?.({ preventScroll: true });
+      }
     }, reducedMotion ? 80 : 520);
+  }
+
+  // Botão "Conheça outro talento" no perfil do pesquisador: a próxima é uma startup.
+  // (No perfil da startup, o mesmo botão mostra um pesquisador.)
+  async function showStartupAfterResearcher() {
+    clearAutoRotationTimer();
+    const request = ++discoveryRequest;
+    toggleOverlay(true, "Encontrando uma startup baiana...");
+    const startup = await drawStartup();
+    if (request !== discoveryRequest) return;
+    if (startup) showStartup(startup);
+    else discoverResearcher(currentProfileId); // sem as startups, mostra outro pesquisador
   }
 
   async function showAnotherStartup() {
@@ -1455,7 +1470,7 @@
       </div>
     </article>`;
 
-    root.querySelector("[data-discover]").addEventListener("click", () => discoverResearcher(currentProfileId));
+    root.querySelector("[data-discover]").addEventListener("click", showStartupAfterResearcher);
     root.querySelector("[data-telao]")?.addEventListener("click", (event) => requestTelao(selected.id, event.currentTarget));
     root.querySelector("[data-link-theme]")?.addEventListener("click", () => navigate(`tematicas.html?tematica=${encodeURIComponent(selected.tematica)}`));
     // Há um botão "Amei" na ficha (retrato) e outro no layout de paisagem: os dois ficam sincronizados.
@@ -1582,7 +1597,10 @@
       toggleOverlay(false);
       // telão: perfil sorteado conta na regra "só repete depois de 3 outros"
       if (isAutomatic && IS_TELAO) telaoRpc("registrar_exibicao", { p_researcher_id: String(selected.id) }).catch(() => {});
-      if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
+      if (!isAutomatic) {
+        window.scrollTo(0, 0);
+        document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
+      }
     }, reducedMotion ? 80 : 520);
   }
 
