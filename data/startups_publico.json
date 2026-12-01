@@ -103,7 +103,7 @@
    "diferencial": "IA que reconhece materiais no canteiro e conecta obra, diretoria e recicladores, inclusive offline.",
    "site": "https://www.canteirocircular.com.br/",
    "logo": "canteiro-circular.png",
-   "fundo": "#030806"
+   "fundo": "escuro"
   },
   {
    "nome": "Capim Pimenta cosméticos LTDA",
@@ -356,7 +356,7 @@
    "diferencial": "Pacote completo para espaços maker em escolas, com produtos próprios e plataforma gamificada.",
    "site": "https://www.makerlab3d.com.br/",
    "logo": "maker-lab-3d.png",
-   "fundo": "#f0d24a"
+   "fundo": "escuro"
   },
   {
    "nome": "Malaika Academia Audiovisual",
@@ -517,7 +517,7 @@
    "diferencial": "Onze anos no mercado de Libras, +1.000 intérpretes formados e +400 aprovações em proficiência.",
    "site": "https://queroserinterprete.com.br/",
    "logo": "quero-ser-interprete.png",
-   "fundo": "#010e21"
+   "fundo": "escuro"
   },
   {
    "nome": "QuGEM",
@@ -621,7 +621,7 @@
    "diferencial": "Rede social que mede credibilidade por acertos de previsão, não por popularidade.",
    "site": "https://upver.app/",
    "logo": "upver.png",
-   "fundo": "#0b1220"
+   "fundo": "escuro"
   },
   {
    "nome": "UZE Collection Center",

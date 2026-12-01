@@ -30,11 +30,11 @@
       .then((response) => response.json())
       .then((manifest) => {
         // cor do fundo da própria imagem, por posição (igual a gerar_startups_publico.js)
-        const cores = { 11: "#001c32", 24: "#f0d24a", 35: "#030806", 53: "#010e21", 67: "#004de7", 68: "#0b6655", 90: "#aa529e", 109: "#0b1220" };
+        const cores = { 11: "#001c32", 67: "#004de7", 68: "#0b6655", 90: "#aa529e" };
         const items = manifest.resultados.filter((item) => item.status === "baixada");
         document.querySelector("#resumo").textContent = `${items.length} de ${manifest.total} logos encontradas`;
         document.querySelector("#galeria").innerHTML = items.map((item) => `<article>
-          <figure class="${[4, 32, 41, 57, 59, 83].includes(item.rank) ? "logo-fundo-escuro" : item.rank === 30 ? "logo-fundo-sdw" : ""}"${cores[item.rank] ? ` style="background:${cores[item.rank]}"` : ""}><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
+          <figure class="${[4, 24, 32, 35, 41, 53, 57, 59, 83, 109].includes(item.rank) ? "logo-fundo-escuro" : item.rank === 30 ? "logo-fundo-sdw" : ""}"${cores[item.rank] ? ` style="background:${cores[item.rank]}"` : ""}><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
           <strong>${item.rank}. ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</strong>
           <small>${item.metodo}</small>
         </article>`).join("");
