@@ -1156,7 +1156,15 @@
     window.BTXStartups.render(document.querySelector("#profile-content"), startup, {
       onStartup: (other) => showStartup(other),
       onAnotherStartup: showAnotherStartup,
-      onResearcher: () => discoverResearcher(currentProfileId)
+      onResearcher: () => discoverResearcher(currentProfileId),
+      onLinkedResearcher: (id) => {
+        const researcher = researchers.find((item) => String(item.id) === id);
+        if (researcher) {
+          lastFromQueue = false;
+          showResearcher(researcher);
+        }
+        return Boolean(researcher);
+      }
     });
     scheduleAutoRotation();
   }
@@ -1345,7 +1353,10 @@
     window.setTimeout(async () => {
       await renderProfile(selected, true);
       toggleOverlay(false);
-      if (!isAutomatic) document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
+      if (!isAutomatic) {
+        window.scrollTo({ top: 0, behavior: "instant" }); // a rolagem suave do site pode parar no meio da troca
+        document.querySelector("#profile-title")?.focus?.({ preventScroll: true });
+      }
     }, reducedMotion ? 80 : 520);
   }
 
@@ -1473,6 +1484,8 @@
 
       ${landscapeProfileMarkup(selected, { abstract, highlight, photo, institution, visibleMetrics })}
 
+      <section class="research-startups research-startups--portrait" data-research-startups hidden></section>
+
       <div class="paulo-profile__controls">
         <button class="touch-button touch-button--primary" type="button" data-discover>
           ${iconSVG("spark")} <span>Conheça outro talento</span>
@@ -1480,6 +1493,13 @@
       </div>
     </article>`;
 
+    // Startups com aproximação na pesquisa: entram depois, sem atrasar o perfil
+    const linkedStartups = root.querySelectorAll("[data-research-startups]");
+    window.BTXStartups?.forResearcher(selected.id)
+      .then((items) => {
+        if (items.length) linkedStartups.forEach((box) => window.BTXStartups.renderForResearcher(box, items, (item) => showStartup(item)));
+      })
+      .catch(() => {}); // sem as startups, o perfil fica sem o quadro
     root.querySelector("[data-discover]").addEventListener("click", showStartupAfterResearcher);
     root.querySelector("[data-telao]")?.addEventListener("click", (event) => requestTelao(selected.id, event.currentTarget));
     root.querySelector("[data-link-theme]")?.addEventListener("click", () => navigate(`tematicas.html?tematica=${encodeURIComponent(selected.tematica)}`));
@@ -1565,6 +1585,7 @@
         <div class="profile-land__bio">
           ${bioMarkup(selected, abstract)}
         </div>
+        <section class="research-startups" data-research-startups hidden></section>
         ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
         ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
       </div>

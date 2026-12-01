@@ -3120,6 +3120,85 @@ html .startup-profile__side.btx-frame { position: relative; }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { min-height: 0; gap: clamp(12px, 2vh, 24px); }
 }
 
+/* ===== Aproximação na pesquisa: pesquisadores (perfil da startup) e startups (perfil do pesquisador) ===== */
+.research-list,
+.research-startups__list { margin: 0; padding: 0; list-style: none; }
+.research-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; }
+.research-list a {
+  height: 100%;
+  min-height: 44px;
+  padding: 6px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--btx-night);
+  font-size: 1rem;
+  line-height: 1.15;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid #6b2394;
+  border-radius: 8px;
+}
+.research-list strong { min-width: 0; overflow-wrap: anywhere; }
+.research-list small { flex: none; max-width: 40%; color: var(--ink-soft); font-size: .78rem; font-weight: 700; text-align: right; }
+.research-list a:hover, .research-list a:focus-visible,
+.research-startups a:hover, .research-startups a:focus-visible { border-color: #6b2394; box-shadow: 0 8px 18px rgba(37, 15, 66, .14); }
+
+.research-startups[hidden] { display: none; }
+.research-startups h2 { margin: 0 0 8px; color: var(--btx-night); font-family: var(--font-display); font-size: clamp(1rem, 1.9vh, 1.35rem); }
+.research-startups__list { display: flex; flex-wrap: wrap; gap: 8px; }
+.research-startups__list li { min-width: 0; max-width: 100%; }
+.research-startups a {
+  min-height: 44px;
+  max-width: 300px;
+  padding: 4px 12px 4px 4px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--btx-night);
+  font-size: .92rem;
+  line-height: 1.15;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.research-startups a > strong:first-child { padding-left: 8px; }
+.research-startups strong { min-width: 0; display: -webkit-box; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.research-startups .startup-card__logo { flex: none; width: 64px; height: 36px; padding: 4px; border-radius: 5px; }
+.research-startups .startup-card__logo > span { display: none; }
+.research-startups--portrait { width: min(100%, 941px); margin: 18px auto 0; }
+
+@media (min-width: 900px) {
+  html[data-layout="landscape"] .research-startups--portrait { display: none; }
+  html[data-layout="landscape"] .profile-land__info .research-startups { flex: none; }
+}
+@media (min-width: 900px) {
+  html[data-layout="landscape"] .startup-profile--panel .startup-mini .startup-card__logo { height: 66px; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__about { padding-block: clamp(14px, 2.2vh, 24px); }
+}
+/* Painel em telas baixas (notebook): tudo menor, para a startup caber sem rolar */
+@media (min-width: 900px) and (max-height: 960px) {
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { gap: 10px; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__info h2 { margin-bottom: 6px; font-size: 1rem; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__about { padding: 12px 24px; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__about p { font-size: clamp(1.1rem, 2.9vh, 1.6rem); line-height: 1.25; }
+  html[data-layout="landscape"] .startup-profile--panel .research-list { gap: 5px 10px; }
+  html[data-layout="landscape"] .startup-profile--panel .research-list a { min-height: 36px; padding: 2px 10px; font-size: .86rem; line-height: 1.1; }
+  html[data-layout="landscape"] .startup-profile--panel .research-list small { font-size: .7rem; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-mini { height: 100%; padding: 6px; flex-direction: row; align-items: center; font-size: .78rem; line-height: 1.1; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-mini .startup-card__logo { --name-max: .7rem; flex: none; width: 72px; height: 42px; padding: 4px; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-mini strong { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__controls .touch-button { min-height: 44px; padding-block: 8px; }
+}
+@media (max-width: 760px) {
+  .research-list { grid-template-columns: 1fr; }
+  .research-startups__list { display: grid; }
+  .research-startups a { max-width: none; }
+}
+
 /* Startups encontradas na busca de cientistas */
 .startup-results { margin-bottom: 40px; }
 .startup-results .startup-grid { padding-bottom: 0; }

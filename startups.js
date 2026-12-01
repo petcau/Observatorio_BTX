@@ -6,8 +6,10 @@
   "use strict";
 
   const DATA_URL = "data/startups_publico.json";
+  const LINKS_URL = "data/startups_pesquisadores.json"; // gerado por data/ferramentas/gerar_vinculos_startups.js
   const LOGO_PATH = "assets/startups/publico/";
   let startups = [];
+  let links = null; // pesquisadores com aproximação na pesquisa: { startups, pesquisadores }
 
   const escapeHTML = (value = "") => String(value).replace(/[&<>'"]/g, (char) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;"
@@ -83,6 +85,61 @@
       id: slug(item.nome),
       queueId: `startup-${slug(item.nome)}`.slice(0, 64), // código na fila do telão (o banco aceita até 64 letras)
       searchable: normalize(`${item.nome} ${item.diferencial}`)
+    }));
+  }
+
+  // Nunca lança erro: sem este arquivo, os perfis abrem sem os quadros de aproximação
+  let loadingLinks = null;
+  function loadLinks() {
+    loadingLinks ||= (async () => {
+      try {
+        const response = await fetch(LINKS_URL, { cache: "no-cache", signal: AbortSignal.timeout?.(10_000) });
+        if (!response.ok) throw new Error(`Falha ao carregar as aproximações (${response.status})`);
+        links = await response.json();
+      } catch (error) {
+        console.warn("Aproximações na pesquisa indisponíveis:", error);
+        loadingLinks = null; // tenta de novo no próximo perfil
+      }
+    })();
+    return loadingLinks;
+  }
+
+  // Quadro do perfil da startup: até 10 pesquisadores, de A+ até D (a ordem já vem pronta do arquivo)
+  function researchersMarkup(item) {
+    const people = (links?.startups[item.id] || [])
+      .map((id) => ({ id, ...links.pesquisadores[id] }))
+      .filter((person) => person.nome);
+    if (!people.length) return "";
+    return `<div class="startup-profile__research">
+          <h2>Pesquisadores com Aproximação na pesquisa</h2>
+          <ul class="research-list">
+            ${people.map((person) => `<li><a href="perfil.html?id=${encodeURIComponent(person.id)}" data-researcher="${escapeHTML(person.id)}">
+              <strong>${escapeHTML(person.nome)}</strong>${person.local ? `<small>${escapeHTML(person.local)}</small>` : ""}
+            </a></li>`).join("")}
+          </ul>
+        </div>`;
+  }
+
+  // Startups em que o pesquisador aparece, em ordem alfabética
+  async function startupsForResearcher(id) {
+    await Promise.all([ensureLoaded(), loadLinks()]);
+    return startups.filter((item) => links?.startups[item.id]?.includes(String(id)));
+  }
+
+  // Quadro do perfil do pesquisador (desenhado pelo app.js, nos dois layouts da página)
+  function renderResearcherStartups(container, items, onStartup) {
+    container.innerHTML = `<h2>Startups com Aproximação na pesquisa</h2>
+      <ul class="research-startups__list">
+        ${items.map((item) => `<li><a href="${profileURL(item)}" title="${escapeHTML(item.nome)}">${item.logo ? logoMarkup(item) : ""}<strong>${escapeHTML(item.nome)}</strong></a></li>`).join("")}
+      </ul>`;
+    container.hidden = false;
+    // o nome já aparece ao lado: se a logo falhar, ela só some
+    container.querySelectorAll(".startup-card__logo img").forEach((image) => {
+      image.addEventListener("error", () => image.parentElement.remove(), { once: true });
+    });
+    container.querySelectorAll("a").forEach((link, index) => link.addEventListener("click", (event) => {
+      event.preventDefault();
+      onStartup(items[index]);
     }));
   }
 
@@ -169,6 +226,7 @@
           <h2>Diferencial</h2>
           <p>${escapeHTML(item.diferencial)}</p>
         </div>
+        ${researchersMarkup(item)}
         <div class="startup-profile__more">
           <h2>Conheça também</h2>
           <div class="startup-profile__others">
@@ -209,9 +267,11 @@
   let deck = [];
   let deckRead = false;
 
+  const loadForPanel = () => Promise.all([ensureLoaded(), loadLinks()]);
+
   // Próxima startup sorteada, sem repetir até passar por todas (a sequência fica salva no navegador)
   async function drawStartup() {
-    await ensureLoaded();
+    await loadForPanel();
     if (!deckRead) {
       deckRead = true;
       try {
@@ -234,7 +294,7 @@
   }
 
   // Os toques trocam o perfil no próprio painel, sem sair da página
-  function renderInPanel(root, item, { onStartup, onAnotherStartup, onResearcher }) {
+  function renderInPanel(root, item, { onStartup, onAnotherStartup, onResearcher, onLinkedResearcher }) {
     const others = pickRandom(item, 3);
     root.innerHTML = profileMarkup(item, others, `
           <button class="touch-button" type="button" data-panel-startup>Conheça outra startup</button>
@@ -245,6 +305,9 @@
       event.preventDefault();
       onStartup(others[index]);
     }));
+    root.querySelectorAll("[data-researcher]").forEach((link) => link.addEventListener("click", (event) => {
+      if (onLinkedResearcher(link.dataset.researcher)) event.preventDefault(); // se não achar, segue o link
+    }));
     root.querySelector("[data-panel-startup]").addEventListener("click", onAnotherStartup);
     root.querySelector("[data-discover]").addEventListener("click", onResearcher);
   }
@@ -252,7 +315,7 @@
   async function initializeProfile() {
     const root = document.querySelector("#startup-content");
     try {
-      await loadStartups();
+      await Promise.all([loadStartups(), loadLinks()]);
       renderProfile(root);
       window.scrollTo(0, 0);
     } catch (error) {
@@ -266,12 +329,14 @@
   else if (page === "startups") initializeList();
   else {
     window.BTXStartups = {
-      load: ensureLoaded,
+      load: loadForPanel,
       fromQueue: (queueId) => startups.find((item) => item.queueId === queueId),
       draw: drawStartup,
       render: renderInPanel,
       search: searchStartups,
-      renderCards
+      renderCards,
+      forResearcher: startupsForResearcher,
+      renderForResearcher: renderResearcherStartups
     };
   }
 })();
