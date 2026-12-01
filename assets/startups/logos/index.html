@@ -32,7 +32,7 @@
         const items = manifest.resultados.filter((item) => item.status === "baixada");
         document.querySelector("#resumo").textContent = `${items.length} de ${manifest.total} logos encontradas`;
         document.querySelector("#galeria").innerHTML = items.map((item) => `<article>
-          <figure class="${item.rank === 4 ? "logo-fundo-escuro" : item.rank === 30 ? "logo-fundo-sdw" : ""}"><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
+          <figure class="${[4, 57].includes(item.rank) ? "logo-fundo-escuro" : item.rank === 30 ? "logo-fundo-sdw" : ""}"><img src="${encodeURI(item.arquivo)}" alt="Logo de ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;")}" /></figure>
           <strong>${item.rank}. ${item.startup.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</strong>
           <small>${item.metodo}</small>
         </article>`).join("");

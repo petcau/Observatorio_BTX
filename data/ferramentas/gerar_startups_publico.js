@@ -24,7 +24,11 @@ const SAIDA = path.join(RAIZ, "data", "startups_publico.json");
 const LOGOS_PUBLICOS = path.join(RAIZ, "assets", "startups", "publico");
 
 // Logos claros que precisam de fundo colorido (pelo nome do arquivo público, sem extensão)
-const FUNDOS = { gravae: "escuro", "instituto-sdw": "verde" };
+const FUNDOS = {
+  gravae: "escuro",
+  "instituto-sdw": "verde",
+  "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro"
+};
 
 // CSV separado por ponto e vírgula, com campos entre aspas
 function lerCSV(texto) {

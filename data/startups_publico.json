@@ -3,16 +3,19 @@
  "startups": [
   {
    "nome": "+ SOLIDÁRIO EDUCAÇÃO e TECNOLOGIAS ESG",
-   "diferencial": "Modelo híbrido: marketplace de bolsas com receita recorrente por 36 meses por aluno."
+   "diferencial": "Modelo híbrido: marketplace de bolsas com receita recorrente por 36 meses por aluno.",
+   "logo": "solidario-educacao-e-tecnologias-esg.jpg"
   },
   {
    "nome": "4AM",
    "diferencial": "Simulação computacional e manufatura aditiva aplicadas a peças de óleo, gás e energia.",
-   "site": "https://4amengineering.com.br/"
+   "site": "https://4amengineering.com.br/",
+   "logo": "4am.png"
   },
   {
    "nome": "Aê Comunicação",
-   "diferencial": "Comunicação terceirizada para empreendedoras, sem precisar acompanhar cada etapa."
+   "diferencial": "Comunicação terceirizada para empreendedoras, sem precisar acompanhar cada etapa.",
+   "logo": "ae-comunicacao.jpg"
   },
   {
    "nome": "Ágilitt",
@@ -32,12 +35,14 @@
   },
   {
    "nome": "AMBI9",
-   "diferencial": "Engenharia de materiais que transforma resíduo industrial em produto especificado, não commodity."
+   "diferencial": "Engenharia de materiais que transforma resíduo industrial em produto especificado, não commodity.",
+   "logo": "ambi9.png"
   },
   {
    "nome": "Amorídico - Escola de Negócios Jurídicos",
    "diferencial": "Une Direito, gestão, empreendedorismo e tecnologia na formação jurídica.",
-   "site": "https://www.instagram.com/amoridico/"
+   "site": "https://www.instagram.com/amoridico/",
+   "logo": "amoridico-escola-de-negocios-juridicos.jpg"
   },
   {
    "nome": "Amplia Idiomas",
@@ -47,7 +52,8 @@
   },
   {
    "nome": "Appimmovi",
-   "diferencial": "Inteligência imobiliária com dados de municípios do interior, fora do foco das grandes plataformas."
+   "diferencial": "Inteligência imobiliária com dados de municípios do interior, fora do foco das grandes plataformas.",
+   "logo": "appimmovi.png"
   },
   {
    "nome": "Areja",
@@ -63,12 +69,14 @@
   },
   {
    "nome": "Bora Planejar",
-   "diferencial": "IA generativa com curadoria pedagógica que considera a realidade de cada turma."
+   "diferencial": "IA generativa com curadoria pedagógica que considera a realidade de cada turma.",
+   "logo": "bora-planejar.png"
   },
   {
    "nome": "BRANEF TECNOLOGIA DA INFORMAÇÃO S.A.",
    "diferencial": "Especialização em licenciamento sanitário e ambiental para órgãos públicos, com base instalada consolidada.",
-   "site": "https://www.branef.com.br/"
+   "site": "https://www.branef.com.br/",
+   "logo": "branef-tecnologia-da-informacao-s-a.webp"
   },
   {
    "nome": "Bratecon",
@@ -79,7 +87,8 @@
   {
    "nome": "C2C Seller",
    "diferencial": "Afiliados, indicação e cashback numa só plataforma integrada à Nuvemshop.",
-   "site": "https://www.c2cseller.com/"
+   "site": "https://www.c2cseller.com/",
+   "logo": "c2c-seller.png"
   },
   {
    "nome": "Cacaus Biocosméticos",
@@ -90,17 +99,21 @@
   {
    "nome": "Canteiro Circular",
    "diferencial": "IA que reconhece materiais no canteiro e conecta obra, diretoria e recicladores, inclusive offline.",
-   "site": "https://www.canteirocircular.com.br/"
+   "site": "https://www.canteirocircular.com.br/",
+   "logo": "canteiro-circular.png"
   },
   {
    "nome": "Capim Pimenta cosméticos LTDA",
    "diferencial": "Dermocosméticos da biodiversidade com análise facial por IA.",
-   "site": "https://capimpimenta.com/"
+   "site": "https://capimpimenta.com/",
+   "logo": "capim-pimenta-cosmeticos-ltda.png"
   },
   {
    "nome": "Cayres Transmídia: Games, Narrativas e Educação LTDA",
    "diferencial": "Base tecnológica reutilizável que barateia experiências gamificadas sob medida.",
-   "site": "https://victorcayres.com.br/"
+   "site": "https://victorcayres.com.br/",
+   "logo": "cayres-transmidia-games-narrativas-e-educacao-ltda.png",
+   "fundo": "escuro"
   },
   {
    "nome": "Chama Drone",

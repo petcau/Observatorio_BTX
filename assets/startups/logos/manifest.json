@@ -1,6 +1,6 @@
 {
   "gerado_em": "2026-11-14T21:11:51.020Z",
-  "total": 83,
+  "total": 88,
   "resultados": [
     {
       "rank": 1,
@@ -82,13 +82,13 @@
     {
       "rank": 9,
       "startup": "BRANEF TECNOLOGIA DA INFORMAÇÃO S.A.",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "009-branef-tecnologia-da-informacao-s-a-full.webp",
+      "origem_pagina": "https://www.branef.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://www.branef.com.br",
-      "observacao": "https://www.branef.com.br/: fetch failed"
+      "observacao": ""
     },
     {
       "rank": 10,
@@ -99,6 +99,17 @@
       "origem_imagem": "https://www.prefirodelivery.com.br/assets/images/logo-prefiro-delivery.svg",
       "metodo": "imagem marcada como logo no site",
       "pitch_deck": "https://www.prefirodelivery.com.br",
+      "observacao": ""
+    },
+    {
+      "rank": 11,
+      "startup": "+ SOLIDÁRIO EDUCAÇÃO e TECNOLOGIAS ESG",
+      "status": "baixada",
+      "arquivo": "011-solidario-educacao-e-tecnologias-esg-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -247,13 +258,13 @@
     {
       "rank": 28,
       "startup": "Capim Pimenta cosméticos LTDA",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
+      "status": "baixada",
+      "arquivo": "028-capim-pimenta-cosmeticos-ltda-full.png",
       "origem_pagina": "https://capimpimenta.com/",
-      "origem_imagem": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=180,h=180,fit=crop,f=png/ALpOGvrR02InKV39/apresentaassapso-clanica-de-esta-c-tica-sofisticada-cinza-e-paassego-.zip---1-YNqPP90153Fo3317.jpeg",
-      "metodo": "ícone institucional do site",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1I3vZ-w8N_Iq8OvyGKok0w5P5ChQ5TJiM/view?usp=drivesdk",
-      "observacao": "a imagem encontrada é uma fotografia, não a logo da Capim Pimenta"
+      "observacao": ""
     },
     {
       "rank": 29,
@@ -324,13 +335,13 @@
     {
       "rank": 35,
       "startup": "Canteiro Circular",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "035-canteiro-circular-full.png",
+      "origem_pagina": "https://www.canteirocircular.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/drive/folders/1u8UvNQlwzTH-WVKB-XYE8AJBAILiDwtY?usp=sharing",
-      "observacao": "https://www.canteirocircular.com.br/: nenhuma imagem identificada explicitamente como logo"
+      "observacao": ""
     },
     {
       "rank": 36,
@@ -357,13 +368,13 @@
     {
       "rank": 40,
       "startup": "4AM",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "040-4am-full.png",
+      "origem_pagina": "https://4amengineering.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://etepindustria-my.sharepoint.com/:b:/g/personal/admetep_etepindustria_onmicrosoft_com/IQDYLAO3xjKASpHdurD8SOBXAZKEuHY0289EVtyekqjrBe4?e=lbxQmB",
-      "observacao": "https://4amengineering.com.br/: fetch failed"
+      "observacao": ""
     },
     {
       "rank": 41,
@@ -423,13 +434,13 @@
     {
       "rank": 48,
       "startup": "C2C Seller",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
+      "status": "baixada",
+      "arquivo": "048-c2c-seller-full.png",
       "origem_pagina": "https://www.c2cseller.com/",
-      "origem_imagem": "https://www.c2cseller.com/03.png",
-      "metodo": "imagem marcada como logo no site",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://www.c2cseller.com/",
-      "observacao": "a imagem encontrada é uma ilustração de etapa, não a logo da C2C Seller"
+      "observacao": ""
     },
     {
       "rank": 49,
@@ -443,6 +454,17 @@
       "observacao": ""
     },
     {
+      "rank": 50,
+      "startup": "Appimmovi",
+      "status": "baixada",
+      "arquivo": "050-appimmovi-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 51,
       "startup": "OPUS - Building Intelligence Ecosystem",
       "status": "não encontrada",
@@ -452,6 +474,17 @@
       "metodo": "",
       "pitch_deck": "https://drive.google.com/file/d/1529nisfw6lbycM4T0pzLQR2FkC7gTW9A/view?usp=sharing",
       "observacao": "https://opusecosystem.com.br/: This operation was aborted"
+    },
+    {
+      "rank": 52,
+      "startup": "Bora Planejar",
+      "status": "baixada",
+      "arquivo": "052-bora-planejar-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
     },
     {
       "rank": 53,
@@ -489,13 +522,24 @@
     {
       "rank": 57,
       "startup": "Cayres Transmídia: Games, Narrativas e Educação LTDA",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "057-cayres-transmidia-games-narrativas-e-educacao-ltda-full.png",
+      "origem_pagina": "https://victorcayres.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://docs.google.com/presentation/d/1tSz1a3w4U7wIqZB6DhjwOEt8SPZupKdW/edit?usp=sharing&ouid=102640361983108597797&rtpof=true&sd=true",
-      "observacao": "https://victorcayres.com.br/: fetch failed"
+      "observacao": ""
+    },
+    {
+      "rank": 58,
+      "startup": "AMBI9",
+      "status": "baixada",
+      "arquivo": "058-ambi9-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
     },
     {
       "rank": 59,
@@ -729,6 +773,17 @@
       "observacao": ""
     },
     {
+      "rank": 90,
+      "startup": "Aê Comunicação",
+      "status": "baixada",
+      "arquivo": "090-ae-comunicacao-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 91,
       "startup": "HOWL MARKETING E VENDAS LTDA",
       "status": "não encontrada",
@@ -742,13 +797,13 @@
     {
       "rank": 92,
       "startup": "Amorídico - Escola de Negócios Jurídicos",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "092-amoridico-escola-de-negocios-juridicos-full.jpg",
+      "origem_pagina": "https://www.instagram.com/amoridico/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1qst6oMo9YZUOy__JsK--vONrbHwXYH8E/view?usp=drive_link",
-      "observacao": "https://www.instagram.com/amoridico/: nenhuma imagem identificada explicitamente como logo | https://www.instagram.com/: nenhuma imagem identificada explicitamente como logo"
+      "observacao": ""
     },
     {
       "rank": 94,
