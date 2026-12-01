@@ -27,7 +27,8 @@ const LOGOS_PUBLICOS = path.join(RAIZ, "assets", "startups", "publico");
 const FUNDOS = {
   gravae: "escuro",
   "instituto-sdw": "verde",
-  "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro"
+  "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro",
+  "yaba-aromas-de-encanto-ancestral": "escuro"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas

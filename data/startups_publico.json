@@ -640,7 +640,9 @@
   {
    "nome": "YABÁ AROMAS DE ENCANTO ANCESTRAL",
    "diferencial": "Aromas de plantas nativas do semiárido baiano, obtidos por biotransformação e síntese verde.",
-   "site": "https://www.instagram.com/aromasyaba/"
+   "site": "https://www.instagram.com/aromasyaba/",
+   "logo": "yaba-aromas-de-encanto-ancestral.png",
+   "fundo": "escuro"
   }
  ]
 }
