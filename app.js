@@ -853,6 +853,52 @@
     return `https://servicosweb.cnpq.br/wspessoa/servletrecuperafoto?tipo=1&id=${encodeURIComponent(researcher.lattes10Id)}`;
   }
 
+  // Sem foto, o CNPq não dá erro: devolve um boneco azul de 95×99 px.
+  // As dimensões chegam no começo do arquivo, então não é preciso esperar a foto inteira.
+  const NO_PHOTO_SIZE = { width: 95, height: 99 };
+  const PHOTO_CHECK_TIMEOUT = 8_000;
+
+  // "ok" (tem foto), "sem-foto" (boneco ou sem código) ou "falha" (erro ou demora)
+  function checkPhoto(researcher) {
+    const url = lattesPhotoURL(researcher);
+    if (!url) return Promise.resolve("sem-foto");
+    return new Promise((resolve) => {
+      const image = new Image();
+      const started = Date.now();
+      let timer = null;
+      const finish = (result) => {
+        window.clearInterval(timer);
+        image.onload = null;
+        image.onerror = null;
+        if (result === "falha") image.src = ""; // não continua baixando à toa
+        resolve(result);
+      };
+      const checkSize = () => {
+        const { naturalWidth: width, naturalHeight: height } = image;
+        if (width && height) finish(width === NO_PHOTO_SIZE.width && height === NO_PHOTO_SIZE.height ? "sem-foto" : "ok");
+        else if (Date.now() - started > PHOTO_CHECK_TIMEOUT) finish("falha");
+      };
+      image.onload = checkSize;
+      image.onerror = () => finish("falha");
+      timer = window.setInterval(checkSize, 100);
+      image.src = url;
+    });
+  }
+
+  // Sorteio só com quem tem foto (a fila do telão não passa por aqui).
+  // Devolve null se o CNPq não responder: melhor não trocar do que mostrar alguém sem foto.
+  async function chooseRandomWithPhoto(excludedId = null) {
+    let failures = 0;
+    for (let tries = 0; tries < 30 && failures < 3; tries += 1) {
+      const candidate = chooseRandomResearcher(excludedId);
+      if (!candidate) return null;
+      const result = await checkPhoto(candidate);
+      if (result === "ok") return candidate;
+      if (result === "falha") failures += 1;
+    }
+    return null;
+  }
+
   function textFitClass(value, mediumAt = 40, longAt = 90) {
     const text = displayOrFallback(value);
     const length = text.length;
@@ -981,6 +1027,7 @@
   async function showNextOnTelao() {
     if (!lastFromQueue) {
       const request = profileRequest;
+      const discovery = discoveryRequest;
       const requestedId = await nextTelaoRequest();
       const requested = requestedId && researchers.find((item) => String(item.id) === String(requestedId));
       if (requested) {
@@ -988,7 +1035,7 @@
         showResearcher(requested, true);
         return;
       }
-      if (request !== profileRequest) return; // alguém trocou o perfil enquanto a fila era consultada
+      if (request !== profileRequest || discovery !== discoveryRequest) return; // alguém trocou o perfil enquanto a fila era consultada
     }
     discoverResearcher(currentProfileId, true);
   }
@@ -1125,6 +1172,7 @@
 
   function showResearcher(selected, isAutomatic = false) {
     clearAutoRotationTimer();
+    discoveryRequest += 1; // cancela um sorteio que ainda esteja procurando foto
     const overlay = document.querySelector("#randomizing");
     overlay?.classList.add("is-visible");
     overlay?.setAttribute("aria-hidden", "false");
@@ -1172,17 +1220,27 @@
   }
 
   let profileRequest = 0;
+  let discoveryRequest = 0; // sorteio mais recente; os anteriores são descartados
   async function renderProfile(targetResearcher = null, updateHistory = false) {
     const request = ++profileRequest;
     const root = document.querySelector("#profile-content");
     const status = document.querySelector("#profile-status");
-    const selected = targetResearcher
-      || (params.get("descubra") ? chooseRandomResearcher() : researchers.find((item) => String(item.id) === params.get("id")))
-      || chooseRandomResearcher();
+    let selected = targetResearcher
+      || (params.get("descubra") ? null : researchers.find((item) => String(item.id) === params.get("id")));
+    if (!selected) {
+      selected = await chooseRandomWithPhoto();
+      if (request !== profileRequest) return; // outro perfil foi pedido durante o sorteio
+    }
 
     if (!selected) {
-      root.innerHTML = '<div class="empty-state"><h2>Perfil não encontrado</h2></div>';
-      if (status) status.textContent = "Perfil não encontrado.";
+      root.innerHTML = `<div class="empty-state">
+        <h2>Não foi possível carregar um perfil com foto</h2>
+        <p>Verifique a conexão e tente de novo.</p>
+        <button class="touch-button touch-button--primary" type="button" data-discover>Tentar de novo</button>
+      </div>`;
+      root.querySelector("[data-discover]").addEventListener("click", () => discoverResearcher());
+      if (status) status.textContent = "Não foi possível carregar um perfil com foto.";
+      scheduleAutoRotation(); // tenta de novo na próxima troca
       return;
     }
 
@@ -1347,19 +1405,31 @@
     </section>`;
   }
 
-  function discoverResearcher(currentId = null, isAutomatic = false) {
+  async function discoverResearcher(currentId = null, isAutomatic = false) {
     clearAutoRotationTimer();
     lastFromQueue = false;
-    const selected = chooseRandomResearcher(currentId);
+    const request = ++discoveryRequest;
+    const overlay = document.querySelector("#randomizing");
+    const toggleOverlay = (visible) => {
+      overlay?.classList.toggle("is-visible", visible);
+      overlay?.setAttribute("aria-hidden", String(!visible));
+    };
+
+    // no toque, o aviso aparece já; na troca automática, o perfil atual fica na tela até achar uma foto
+    if (!isAutomatic) toggleOverlay(true);
+    const selected = await chooseRandomWithPhoto(currentId);
+    if (request !== discoveryRequest) return; // outro sorteio ou pedido da fila assumiu
+    if (isAutomatic && !autoRotationEnabled) return; // desligaram a troca durante a busca
     if (!selected) {
+      toggleOverlay(false);
+      if (!isAutomatic) showToast("Não foi possível carregar outro perfil. Tente de novo.", "warning");
       scheduleAutoRotation();
       return;
     }
-    const overlay = document.querySelector("#randomizing");
-    overlay?.classList.add("is-visible");
-    overlay?.setAttribute("aria-hidden", "false");
+    toggleOverlay(true);
 
     window.setTimeout(async () => {
+      if (request !== discoveryRequest) return;
       await renderProfile(selected, true);
       overlay?.classList.remove("is-visible");
       overlay?.setAttribute("aria-hidden", "true");
