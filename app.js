@@ -323,6 +323,11 @@
       heart: '<path d="M16 28S5 21.5 5 12.5A6.5 6.5 0 0 1 16 8a6.5 6.5 0 0 1 11 4.5C27 21.5 16 28 16 28Z"/>',
       bookmark: '<path d="M9 4h14v25l-7-4-7 4V4Z"/>',
       spark: '<path d="M16 2v6m0 16v6M2 16h6m16 0h6M6 6l4 4m12 12 4 4M26 6l-4 4M10 22l-4 4"/><circle cx="16" cy="16" r="5"/>',
+      people: '<circle cx="11" cy="11" r="4"/><path d="M3 26c0-6 3-9 8-9s8 3 8 9"/><circle cx="22" cy="12" r="3.5"/><path d="M22 18c4 0 7 3 7 8"/>',
+      microscope: '<path d="m13 4 6 2-4 12-6-2 4-12Z"/><path d="M19 11a9 9 0 0 1 1 16M6 28h20M8 22h9"/>',
+      clipboard: '<path d="M11 6H7v23h18V6h-4"/><path d="M11 3h10v6H11V3Zm1 13h8m-8 6h8"/>',
+      medal: '<circle cx="16" cy="20" r="8"/><path d="M12 13 7 3h6l3 6 3-6h6l-5 10M16 16v8"/>',
+      star: '<path d="m16 4 3.7 7.6 8.3 1.2-6 5.9 1.4 8.3-7.4-3.9L8.6 27 10 18.7 4 12.8l8.3-1.2L16 4Z"/>',
       megaphone: '<path d="M4 18v-5h5l12-6v17L9 18H4Zm5 0l2 8h4l-2-7"/>'
     };
     return `<svg viewBox="0 0 32 32" aria-hidden="true">${paths[name] || paths.spark}</svg>`;
@@ -973,11 +978,36 @@
   }
 
   // Biografia em tópicos; quem não tem tópicos continua com o texto corrido
-  function bioMarkup(researcher, text) {
+  // Ícone de cada tópico da biografia: vale o assunto que aparece primeiro no texto (sem acentos).
+  // Se dois começarem no mesmo lugar, vale o de cima.
+  const TOPIC_ICONS = [
+    ["clipboard", /\b(?:(?:coorden|desenvolv|particip|execut|atu)\w* (?:(?:de|em|no|nos) )?)?projetos?\b/],
+    ["people", /\b(?:grupos?|redes?|lider\w*|coorden\w*|dirig\w*|diretor\w*|presid\w*|chef\w*|vice|gestora?|integra|integrante|membr[oa])\b/],
+    ["degree", /\b(?:pos-?doc\w*|pos-?doutor\w*|doutor\w*|mestr[ea]\w*|gradua\w*|pos-?gradua\w*|licenciad\w*|licenciatura|bachar\w*|especialista|especializacao|mba|formad[oa]|formacao|ensino medio|tecnic[oa] em)\b/],
+    ["institution", /\b(?:professora?|docente|leciona\w*|ensina|universidade|instituto|faculdade|servidora?)\b/],
+    ["microscope", /\b(?:pesquis\w*|investiga\w*|estuda|estudos|iniciacao cientifica)\b/],
+    ["medal", /\b(?:premi\w*|bolsa|bolsas|bolsista|patentes?|medalha|reconhecid[oa])\b/]
+  ];
+
+  function topicIcon(topic) {
+    const text = topic.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+    let best = "star";
+    let first = Infinity;
+    TOPIC_ICONS.forEach(([icon, words]) => {
+      const at = text.search(words);
+      if (at >= 0 && at < first) [best, first] = [icon, at];
+    });
+    return best;
+  }
+
+  // timeline: linha do tempo com ícones (perfil em paisagem); sem isso, lista simples (ficha em pé)
+  function bioMarkup(researcher, text, timeline = false) {
     const topics = [...researcher.topicos].reverse(); // na tela, do último tópico para o primeiro
     if (!topics.length) return `<p>${escapeHTML(displayPublicText(text))}</p>`;
-    const items = topics.map((topic) => `<li>${escapeHTML(displayPublicText(topic))}</li>`).join("");
-    return `<ul class="bio-topics${topics.length > 7 ? " is-dense" : ""}">${items}</ul>`;
+    const items = topics.map((topic) => (timeline
+      ? `<li><span class="bio-timeline__icon" aria-hidden="true">${iconSVG(topicIcon(topic))}</span><span>${escapeHTML(displayPublicText(topic))}</span></li>`
+      : `<li>${escapeHTML(displayPublicText(topic))}</li>`)).join("");
+    return `<ul class="bio-topics${timeline ? " bio-timeline" : ""}${topics.length > 7 ? " is-dense" : ""}">${items}</ul>`;
   }
 
   function pauloInfoCard(name, value, label, icon, options = {}) {
@@ -1614,7 +1644,7 @@
         <h2 class="profile-land__titulo-bio">Biografia</h2>
         <div class="profile-land__info">
           <div class="profile-land__bio">
-            ${bioMarkup(selected, abstract)}
+            ${bioMarkup(selected, abstract, true)}
           </div>
           <section class="research-startups" data-research-startups hidden></section>
           ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
