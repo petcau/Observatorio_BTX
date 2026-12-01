@@ -1557,9 +1557,9 @@
   // Perfil em paisagem: nome e instituição sempre em uma linha. Se não couber, a letra diminui
   // só o necessário (--fit, usado no CSS). Refaz a conta quando a tela muda de tamanho.
   function fitProfileLines(root) {
-    const side = root.querySelector(".profile-land__side");
-    if (!side) return;
-    const lines = side.querySelectorAll(".profile-land__name, .profile-land__caption strong");
+    const panel = root.querySelector(".profile-land__panel");
+    if (!panel) return;
+    const lines = panel.querySelectorAll(".profile-land__name, .profile-land__caption strong");
     const fit = () => lines.forEach((line) => {
       line.style.removeProperty("--fit");
       if (line.scrollWidth > line.clientWidth) {
@@ -1567,7 +1567,7 @@
       }
     });
     fit();
-    new ResizeObserver(fit).observe(side);
+    new ResizeObserver(fit).observe(panel);
   }
 
   // Layout do perfil para tela deitada: informações à esquerda, foto à direita em toda a altura.
@@ -1588,34 +1588,37 @@
       selected.cidade !== "Cidade não informada" ? selected.cidade : ""
     ];
 
-    // Esquerda: nome, foto com as produções ao lado, legenda e quadros. Direita: biografia e startups.
+    // Tudo no mesmo painel. Esquerda: nome, foto com as produções ao lado, legenda e quadros.
+    // Direita, ao lado das produções: biografia e startups.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
-      <div class="profile-land__side">
+      <div class="profile-land__panel">
         <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
-        <div class="profile-land__media${metricCards ? " has-metrics" : ""}">
-          <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
-            <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
-            ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
-            ${loveButtonMarkup(selected)}
-          </figure>
-          ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
+        <div class="profile-land__main">
+          <div class="profile-land__media${metricCards ? " has-metrics" : ""}">
+            <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
+              <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
+              ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
+              ${loveButtonMarkup(selected)}
+            </figure>
+            ${metricCards ? `<div class="profile-land__metrics">${metricCards}</div>` : ""}
+          </div>
+          ${caption.some(Boolean) ? `<p class="profile-land__caption">
+            ${caption[0] ? `<strong>${escapeHTML(caption[0])}</strong>` : ""}
+            ${caption[1] ? `<span>${escapeHTML(caption[1])}</span>` : ""}
+          </p>` : ""}
+          <div class="profile-land__facts">
+            ${fact("flask", "Área de atuação", selected.area)}
+            ${fact("degree", "Grau de formação", selected.graduacao)}
+          </div>
         </div>
-        ${caption.some(Boolean) ? `<p class="profile-land__caption">
-          ${caption[0] ? `<strong>${escapeHTML(caption[0])}</strong>` : ""}
-          ${caption[1] ? `<span>${escapeHTML(caption[1])}</span>` : ""}
-        </p>` : ""}
-        <div class="profile-land__facts">
-          ${fact("flask", "Área de atuação", selected.area)}
-          ${fact("degree", "Grau de formação", selected.graduacao)}
-        </div>
-      </div>
-      <div class="profile-land__info">
         <h2 class="profile-land__titulo-bio">Biografia</h2>
-        <div class="profile-land__bio">
-          ${bioMarkup(selected, abstract)}
+        <div class="profile-land__info">
+          <div class="profile-land__bio">
+            ${bioMarkup(selected, abstract)}
+          </div>
+          <section class="research-startups" data-research-startups hidden></section>
+          ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
         </div>
-        <section class="research-startups" data-research-startups hidden></section>
-        ${highlight ? `<p class="profile-land__highlight"><strong>Destaque</strong> ${escapeHTML(displayPublicText(highlight))}</p>` : ""}
       </div>
     </section>`;
   }
