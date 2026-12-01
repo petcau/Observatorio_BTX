@@ -18,8 +18,12 @@
   const slug = (name) => normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
   const profileURL = (item) => `startup.html?s=${encodeURIComponent(item.id)}`;
 
-  const initials = (name) => name.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).slice(0, 2)
-    .map((word) => word[0]).join("").toLocaleUpperCase("pt-BR");
+  // Sem logo, o nome aparece no lugar dela. A letra diminui (de 1 até 0) conforme
+  // a maior palavra e o tamanho do nome, para caber sem cortar.
+  function nameScale(name) {
+    const longestWord = Math.max(...name.split(/\s+/).map((word) => word.length));
+    return Math.min(1, 8 / longestWord, Math.sqrt(11 / name.length)).toFixed(3);
+  }
 
   // "https://www.exemplo.com.br/inicio" → "exemplo.com.br"
   function siteLabel(site) {
@@ -36,11 +40,11 @@
     const logoClass = logo ? (fundo && !color ? ` startup-card__logo--${escapeHTML(fundo)}` : "") : " is-empty";
     return `<div class="startup-card__logo${logoClass}${className ? ` ${className}` : ""}"${color ? ` style="background:${color}"` : ""}>
       ${logo ? `<img src="${LOGO_PATH}${encodeURIComponent(logo)}" alt="Logo ${escapeHTML(nome)}" loading="lazy" decoding="async" />` : ""}
-      <span aria-hidden="true">${escapeHTML(initials(nome))}</span>
+      <span aria-hidden="true" style="--name-scale:${nameScale(nome)}">${escapeHTML(nome)}</span>
     </div>`;
   }
 
-  // logo que não carrega: mostra as iniciais
+  // logo que não carrega: mostra o nome
   function bindLogoFallbacks(container) {
     container.querySelectorAll(".startup-card__logo img").forEach((image) => {
       image.addEventListener("error", () => {

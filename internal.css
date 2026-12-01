@@ -2849,8 +2849,17 @@ body.internal-page .numbers-hero__lead {
 .startup-card__logo span { display: none; }
 .startup-card__logo--escuro { background: #000; }
 .startup-card__logo--verde { background: #156665; }
-.startup-card__logo.is-empty { color: #fff; background: linear-gradient(120deg, #1d0838, #6b2394 70%, #f76b07 140%); }
-.startup-card__logo.is-empty span { display: block; font-size: 2.2rem; font-weight: 900; letter-spacing: .04em; }
+.startup-card__logo.is-empty { --name-max: 2rem; container-type: inline-size; color: #fff; background: linear-gradient(120deg, #1d0838, #6b2394 70%, #f76b07 140%); }
+.startup-card__logo.is-empty span {
+  display: block;
+  max-width: 100%;
+  font-size: calc(min(17cqw, var(--name-max)) * var(--name-scale, 1));
+  font-weight: 900;
+  line-height: 1.12;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
 .startup-card h3 { margin: 0; color: var(--btx-night); font-size: 1.12rem; line-height: 1.2; overflow-wrap: anywhere; }
 .startup-card p { margin: 0; color: var(--ink-soft); font-size: .95rem; line-height: 1.42; }
 .startup-card__link {
@@ -2911,7 +2920,7 @@ body.internal-page .numbers-hero__lead {
   border-radius: 12px;
 }
 .startup-profile__logo:not(.is-empty, .startup-card__logo--escuro, .startup-card__logo--verde) { background: #fff; }
-.startup-profile__logo.is-empty span { font-size: clamp(4rem, 9vw, 8rem); }
+.startup-profile__logo.is-empty { --name-max: 6rem; }
 .startup-profile__site {
   position: relative;
   z-index: 1;
@@ -2963,7 +2972,7 @@ body.internal-page .numbers-hero__lead {
 }
 .startup-mini:hover, .startup-mini:focus-visible { border-color: #6b2394; box-shadow: 0 12px 26px rgba(37, 15, 66, .12); }
 .startup-mini .startup-card__logo { height: 84px; padding: 10px; }
-.startup-mini .startup-card__logo.is-empty span { font-size: 1.5rem; }
+.startup-mini .startup-card__logo.is-empty { --name-max: 1.4rem; }
 .startup-mini strong { overflow-wrap: anywhere; }
 .startup-profile__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .startup-profile__controls .touch-button { justify-content: center; gap: 8px; text-align: center; text-decoration: none; }
@@ -2979,6 +2988,7 @@ body.internal-page .numbers-hero__lead {
   .startup-profile__others { grid-template-columns: 1fr; }
   .startup-mini { flex-direction: row; align-items: center; }
   .startup-mini .startup-card__logo { flex: none; width: 110px; height: 64px; }
+  .startup-mini .startup-card__logo.is-empty { --name-max: 1rem; }
   .startup-profile__controls { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
