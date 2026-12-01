@@ -1,5 +1,5 @@
 // Páginas "Startups Baianas" (startups.html) e perfil da startup (startup.html?s=nome-da-startup).
-// No painel dos pesquisadores (perfil.html), só fornece as startups para o app.js (window.BTXStartups).
+// No painel (perfil.html) e na busca (cientistas.html), só fornece as startups para o app.js (window.BTXStartups).
 // Lê só o arquivo público (data/ferramentas/gerar_startups_publico.js);
 // nunca o startups.csv, que tem dados internos.
 (() => {
@@ -164,6 +164,29 @@
     </article>`;
   }
 
+  // ===== Busca junto com os cientistas (cientistas.html) =====
+  let loading = null;
+
+  // Carrega uma vez só, mesmo com várias letras digitadas em seguida; se falhar, tenta na próxima busca
+  function ensureLoaded() {
+    loading ||= loadStartups().catch((error) => {
+      loading = null;
+      throw error;
+    });
+    return loading;
+  }
+
+  async function searchStartups(text) {
+    await ensureLoaded();
+    const term = normalize(text.trim());
+    return startups.filter((item) => item.searchable.includes(term));
+  }
+
+  function renderCards(grid, items) {
+    grid.innerHTML = items.map(cardMarkup).join("");
+    bindLogoFallbacks(grid);
+  }
+
   // ===== Painel dos pesquisadores (perfil.html) =====
   const DECK_KEY = "btxBaralhoStartups";
   let deck = [];
@@ -221,5 +244,5 @@
   const { page } = document.body.dataset;
   if (page === "startup") initializeProfile();
   else if (page === "startups") initializeList();
-  else window.BTXStartups = { draw: drawStartup, render: renderInPanel };
+  else window.BTXStartups = { draw: drawStartup, render: renderInPanel, search: searchStartups, renderCards };
 })();

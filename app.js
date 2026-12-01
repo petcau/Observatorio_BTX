@@ -533,6 +533,46 @@
       });
     };
 
+    // A mesma busca também procura nas startups (a seção só aparece quando há texto digitado)
+    const STARTUP_LIMIT = 6;
+    const startupSection = document.querySelector("#startup-results");
+    const startupGrid = document.querySelector("#startup-results-grid");
+    const startupCount = document.querySelector("#startup-results-count");
+    const startupMore = document.querySelector("#startup-results-more");
+    let startupSearch = 0;
+
+    const searchStartups = async () => {
+      const request = ++startupSearch;
+      const text = search.value.trim();
+      if (!text) {
+        startupSection.hidden = true;
+        return;
+      }
+      let found = null;
+      try {
+        found = await window.BTXStartups.search(text);
+      } catch (error) {
+        console.error("Não foi possível buscar as startups:", error);
+      }
+      if (request !== startupSearch) return; // o texto mudou durante a busca
+
+      const total = found?.length || 0;
+      if (!found) startupCount.textContent = "Não foi possível carregar as startups";
+      else if (!total) startupCount.textContent = "Nenhuma startup encontrada";
+      else startupCount.textContent = `${total} ${total === 1 ? "startup encontrada" : "startups encontradas"}`;
+
+      if (total) window.BTXStartups.renderCards(startupGrid, found.slice(0, STARTUP_LIMIT));
+      else startupGrid.innerHTML = "";
+      startupMore.hidden = total <= STARTUP_LIMIT;
+      startupMore.textContent = `Ver todas as ${total} startups`;
+      startupMore.onclick = () => {
+        window.BTXStartups.renderCards(startupGrid, found);
+        startupMore.hidden = true;
+        startupGrid.querySelectorAll(".startup-card__open")[STARTUP_LIMIT]?.focus({ preventScroll: true });
+      };
+      startupSection.hidden = false;
+    };
+
     const applyFilters = (shouldScroll = false) => {
       const term = search.value.trim().toLocaleLowerCase("pt-BR");
       const selectedGroup = groups.find((group) => group.sigla === selectedInstitution);
@@ -572,14 +612,17 @@
 
     search.addEventListener("input", () => {
       applyFilters();
+      searchStartups();
     });
     document.querySelector("#clear-filters").addEventListener("click", () => {
       search.value = "";
       selectedInstitution = "";
       window.history.replaceState({}, "", "cientistas.html");
       applyFilters();
+      searchStartups();
     });
     applyFilters();
+    searchStartups(); // texto digitado antes de a base terminar de carregar
   }
 
   const themeDescriptions = {

@@ -3109,3 +3109,9 @@ html .startup-profile__side.btx-frame { position: relative; }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__logo { height: auto; min-height: 140px; }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { min-height: 0; gap: clamp(12px, 2vh, 24px); }
 }
+
+/* Startups encontradas na busca de cientistas */
+.startup-results { margin-bottom: 40px; }
+.startup-results .startup-grid { padding-bottom: 0; }
+.startup-results__more { margin-top: 18px; }
+.startup-results__more[hidden] { display: none; }

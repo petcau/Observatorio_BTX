@@ -6,9 +6,10 @@
     <meta name="theme-color" content="#024a60" />
     <link rel="icon" href="data:," />
     <title>Encontre cientistas • Ciência na Bahia</title>
-    <link rel="stylesheet" href="internal.css?v=20261110-btx26-b5" />
+    <link rel="stylesheet" href="internal.css?v=20261201-busca" />
     <script src="orientation.js?v=20261109-btx25"></script>
-    <script src="app.js?v=20261130-base" defer></script>
+    <script src="startups.js?v=20261201-busca" defer></script>
+    <script src="app.js?v=20261201-busca" defer></script>
   </head>
   <body class="internal-page" data-page="cientistas">
     <main class="internal-shell">
@@ -42,6 +43,12 @@
           </div>
           <div class="institution-grid" id="institution-grid"></div>
         </div>
+      </section>
+
+      <section class="startup-results" id="startup-results" aria-labelledby="startup-results-title" hidden>
+        <div class="results-heading"><h2 id="startup-results-title">Startups</h2><p id="startup-results-count" aria-live="polite"></p></div>
+        <div class="startup-grid" id="startup-results-grid"></div>
+        <button class="touch-button startup-results__more" id="startup-results-more" type="button" hidden></button>
       </section>
 
       <section aria-labelledby="results-title">
