@@ -1557,14 +1557,20 @@
   function landscapeProfileMarkup(selected, { abstract, highlight, photo, institution, visibleMetrics }) {
     const fact = (icon, label, value) => `<div class="profile-land__fact">
         <span class="profile-land__fact-icon" aria-hidden="true">${iconSVG(icon)}</span>
-        <span>${label ? `<small>${escapeHTML(label)}</small>` : ""}<strong>${escapeHTML(displayOrFallback(value))}</strong></span>
+        <span><small>${escapeHTML(label)}</small><strong>${escapeHTML(displayOrFallback(value))}</strong></span>
       </div>`;
     const metricCards = visibleMetrics.map((metric) => `<div class="profile-land__metric">
         <span>${iconSVG(metric.icon)} ${escapeHTML(metric.label)}</span>
         <strong>${escapeHTML(metric.value)}</strong>
       </div>`).join("");
 
-    // Esquerda: nome, foto e quadros. Direita: biografia e produções.
+    // legenda da foto: instituição e cidade (o que não foi informado fica de fora)
+    const caption = [
+      selected.instituicao !== "Instituição não informada" ? institution : publicSigla(selected),
+      selected.cidade !== "Cidade não informada" ? selected.cidade : ""
+    ];
+
+    // Esquerda: nome, foto com legenda e quadros. Direita: biografia e produções.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
       <div class="profile-land__side">
         <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
@@ -1573,11 +1579,13 @@
           ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
           ${loveButtonMarkup(selected)}
         </figure>
+        ${caption.some(Boolean) ? `<p class="profile-land__caption">
+          ${caption[0] ? `<strong>${escapeHTML(caption[0])}</strong>` : ""}
+          ${caption[1] ? `<span>${escapeHTML(caption[1])}</span>` : ""}
+        </p>` : ""}
         <div class="profile-land__facts">
           ${fact("flask", "Área de atuação", selected.area)}
           ${fact("degree", "Grau de formação", selected.graduacao)}
-          ${fact("institution", "", institution)}
-          ${fact("location", "Cidade de atuação", selected.cidade)}
         </div>
       </div>
       <div class="profile-land__info">

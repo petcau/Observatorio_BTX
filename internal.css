@@ -2567,6 +2567,20 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
     width: 100%;
   }
   html[data-layout="landscape"] .profile-land__side .profile-land__name { font-size: clamp(1.5rem, 1.4vw + 1.4vh, 2.8rem); }
+  /* legenda da foto: instituição e cidade */
+  html[data-layout="landscape"] .profile-land__caption {
+    position: relative; /* por cima da sombra da foto */
+    flex: none;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: #ffffff;
+    font-size: clamp(1rem, 1.8vh, 1.4rem);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+  html[data-layout="landscape"] .profile-land__caption span { color: #ffc39d; font-size: .9em; font-weight: 700; }
   html[data-layout="landscape"] .profile-land__side .profile-land__facts { flex: none; }
   html[data-layout="landscape"] .profile-land__side .profile-land__fact { padding-block: clamp(6px, 1vh, 12px); }
   html[data-layout="landscape"] .profile-land__side .profile-land__fact strong { font-size: clamp(.8rem, 1.4vh, 1rem); }
