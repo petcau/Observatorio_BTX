@@ -17,6 +17,7 @@
 
 const fs = require("fs");
 const path = require("path");
+const { juntarAbreviaturas, terminaEmAbreviatura } = require("./ferramentas/abreviaturas");
 
 const PASTA = __dirname;
 const ENTRADA = path.join(PASTA, "pesquisadores.csv");
@@ -841,16 +842,37 @@ function juntarTopicos(lista) {
   return lista.map((t) => `• ${t}`).join("\n");
 }
 
+// Corta entre palavras, com "…", sem terminar em abreviatura ("Prof.", "Dr.")
+function cortarEntrePalavras(texto, limite) {
+  let trecho = texto.slice(0, limite - 1);
+  do {
+    trecho = trecho.slice(0, Math.max(0, trecho.lastIndexOf(" "))).trim();
+  } while (terminaEmAbreviatura(trecho));
+  return `${trecho.replace(/[,;:]+$/, "")}…`;
+}
+
 function frasesEmTopicos(texto, limite) {
-  const frases = String(texto || "").replace(/\s+/g, " ").trim()
-    .split(/(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/)
-    .map((f) => f.replace(/[.;]+$/, "").trim())
-    .filter(Boolean);
+  const partes = String(texto || "").replace(/\s+/g, " ").trim()
+    .split(/(?<=[.;!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9])/);
+  // "Prof. Dr. Fulano" é uma frase só: o ponto da abreviatura não separa tópicos
+  const limpar = (f) => f.replace(/[.;]+$/, "").trim();
+  const inteiras = juntarAbreviaturas(partes);
+  const frases = inteiras.map(limpar).filter(Boolean);
+  const originais = new Set(partes);
+  const unidas = new Set(inteiras.filter((f) => !originais.has(f)).map(limpar));
   const escolhidas = [];
   for (const f of frases) {
     const teste = juntarTopicos([...escolhidas, f]);
     if (teste.length > limite) {
-      if (!escolhidas.length) escolhidas.push(cortarNoFimDeFrase(f, limite - 2));
+      if (!escolhidas.length) {
+        let corte = cortarNoFimDeFrase(f, limite - 2);
+        if (terminaEmAbreviatura(corte)) corte = cortarEntrePalavras(f, limite - 2);
+        escolhidas.push(corte);
+      } else if (unidas.has(f)) {
+        // a frase ficou maior por causa da abreviatura: mostra a parte que couber, em vez de perdê-la
+        const espaco = limite - juntarTopicos(escolhidas).length - "\n• ".length;
+        if (espaco >= 60) escolhidas.push(cortarEntrePalavras(f, espaco));
+      }
       break;
     }
     escolhidas.push(f);

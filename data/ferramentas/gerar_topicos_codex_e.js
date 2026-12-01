@@ -8,6 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const { spawnSync } = require("child_process");
+const { juntarAbreviaturas } = require("./abreviaturas");
 
 const DATA = path.resolve(__dirname, "..");
 const BASE = path.join(DATA, "pesquisadores.json");
@@ -81,9 +82,10 @@ function separar(texto, nome) {
   const nomeEscapado = String(nome || "").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   let origem = limpa(texto).replace(/&#10;|&#13;|<br\s*\/?\s*>/gi, ". ");
   if (nomeEscapado) origem = origem.replace(new RegExp(nomeEscapado, "gi"), "").replace(/^\s*[,;-]\s*/, "");
-  const base = origem
+  const partes = origem
     .replace(/([.!?])(?=[A-ZÁÉÍÓÚÂÊÔÃÕÇ])/g, "$1 ")
-    .split(/(?<=[.!?])\s+/)
+    .split(/(?<=[.!?])\s+/);
+  const base = juntarAbreviaturas(partes)
     .flatMap((p) => p.length > 230 ? p.split(/;\s+|,\s+(?=(?:atuando|com ênfase|onde|tendo|além|bem como)\b)/i) : [p])
     .map(enxuga)
     .filter((p) => p.length > 2 && !/^(?:contato|e-mail|email|lattes|orcid)\b/i.test(p));
