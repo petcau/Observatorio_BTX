@@ -2136,16 +2136,20 @@ body.internal-page .top-row--internal + .numbers-hero {
   }
 }
 
-/* Botão "Amei" menor no perfil em paisagem */
+/* Botão "Amei" menor no perfil em paisagem: só o coração e o número (sem nenhum Amei, só o coração) */
 @media (min-width: 900px) {
   .profile-land__photo .paulo-template__love-button {
+    min-width: 38px;
     min-height: 38px;
-    padding: 0 14px;
+    padding: 0 10px;
     gap: 6px;
     font-size: clamp(.8rem, 1.2vh, .92rem);
     box-shadow: 0 6px 14px rgba(7, 103, 126, .18);
   }
-  .profile-land__photo .paulo-template__love-button svg { width: 16px; height: 16px; }
+  .profile-land__photo .paulo-template__love-button svg { width: 18px; height: 18px; }
+  .profile-land__photo .paulo-template__love-button span,
+  .profile-land__photo .paulo-template__love-button strong:empty { display: none; }
+  .profile-land__photo .paulo-template__love-button strong { font-size: 1em; }
 }
 
 /* Indicadores em destaque no perfil em paisagem */
