@@ -74,7 +74,7 @@ for (const [startup, { area, pesquisadores: ids }] of Object.entries(lista)) {
     .slice(0, LIMITE);
   for (const id of startups[startup]) {
     const linha = base.get(id);
-    pesquisadores[id] = { nome: linha[coluna.nome], local: linha[coluna.sigla] || linha[coluna.cidade] || "" };
+    pesquisadores[id] = { nome: linha[coluna.nome], foto: linha[coluna.lattes_10_id] || "" }; // foto: código no CNPq
   }
 }
 

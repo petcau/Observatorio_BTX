@@ -7,6 +7,7 @@
 
   const DATA_URL = "data/startups_publico.json";
   const LINKS_URL = "data/startups_pesquisadores.json"; // gerado por data/ferramentas/gerar_vinculos_startups.js
+  const PHOTO_URL = "https://servicosweb.cnpq.br/wspessoa/servletrecuperafoto?tipo=1&id="; // a mesma do app.js
   const LOGO_PATH = "assets/startups/publico/";
   let startups = [];
   let links = null; // pesquisadores com aproximação na pesquisa: { startups, pesquisadores }
@@ -110,14 +111,87 @@
       .map((id) => ({ id, ...links.pesquisadores[id] }))
       .filter((person) => person.nome);
     if (!people.length) return "";
-    return `<div class="startup-profile__research">
-          <h2>Pesquisadores com Aproximação na pesquisa</h2>
-          <ul class="research-list">
-            ${people.map((person) => `<li><a href="perfil.html?id=${encodeURIComponent(person.id)}" data-researcher="${escapeHTML(person.id)}">
-              <strong>${escapeHTML(person.nome)}</strong>${person.local ? `<small>${escapeHTML(person.local)}</small>` : ""}
+    return `<div class="startup-profile__research research-carousel" role="group" aria-labelledby="research-title">
+          <div class="research-carousel__head">
+            <h2 id="research-title">Pesquisadores com Aproximação na pesquisa</h2>
+            <div class="research-carousel__nav">
+              <button type="button" data-carousel="-1" aria-label="Pesquisadores anteriores"><span aria-hidden="true">‹</span></button>
+              <button type="button" data-carousel="1" aria-label="Próximos pesquisadores"><span aria-hidden="true">›</span></button>
+            </div>
+          </div>
+          <ul class="research-carousel__track">
+            ${people.map((person) => `<li><a href="perfil.html?id=${encodeURIComponent(person.id)}" title="${escapeHTML(person.nome)}" draggable="false" data-researcher="${escapeHTML(person.id)}">
+              <span class="research-carousel__photo">
+                <span aria-hidden="true">${escapeHTML(personInitials(person.nome))}</span>
+                ${person.foto ? `<img src="${PHOTO_URL}${encodeURIComponent(person.foto)}" alt="" decoding="async" draggable="false" />` : ""}
+              </span>
+              <strong>${escapeHTML(person.nome)}</strong>
             </a></li>`).join("")}
           </ul>
         </div>`;
+  }
+
+  const personInitials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join("").toLocaleUpperCase("pt-BR");
+
+  // Carrossel: avança sozinho, um por vez, e volta ao começo. Para com o mouse em cima ou
+  // com o foco do teclado e espera um pouco depois de um toque.
+  const CAROUSEL_DELAY = 3_000;
+  const CAROUSEL_PAUSE = 8_000;
+  let carouselTimer = null;
+
+  function bindCarousel(root) {
+    window.clearInterval(carouselTimer);
+    const carousel = root.querySelector(".research-carousel");
+    if (!carousel) return;
+    const track = carousel.querySelector(".research-carousel__track");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // As iniciais ficam até a foto chegar. Sem foto, o CNPq devolve um boneco de 95×99 px.
+    track.querySelectorAll("img").forEach((image) => {
+      image.addEventListener("load", () => {
+        if (image.naturalWidth === 95 && image.naturalHeight === 99) image.remove();
+        else image.classList.add("is-loaded");
+      }, { once: true });
+      image.addEventListener("error", () => image.remove(), { once: true });
+    });
+
+    // durante a animação, conta a partir do destino, para nenhum toque na seta se perder
+    let target = 0;
+    let movingUntil = 0;
+    const move = (direction) => {
+      const [first, second] = track.children;
+      if (!second) return;
+      const step = second.offsetLeft - first.offsetLeft;
+      const end = track.scrollWidth - track.clientWidth;
+      const from = Date.now() < movingUntil ? target : track.scrollLeft;
+      if (direction > 0 && from >= end - 4) target = 0;
+      else if (direction < 0 && from <= 4) target = end;
+      else target = Math.max(0, Math.min(end, (Math.round(from / step) + direction) * step));
+      movingUntil = Date.now() + 700;
+      track.scrollTo({ left: target, behavior: reducedMotion ? "instant" : "smooth" });
+    };
+
+    let pausedUntil = 0;
+    track.addEventListener("pointerdown", () => { movingUntil = 0; }); // arrastou: vale a posição real
+    const pause = () => { pausedUntil = Date.now() + CAROUSEL_PAUSE; };
+    ["pointerdown", "touchmove", "wheel", "keydown"].forEach((type) => carousel.addEventListener(type, pause, { passive: true }));
+    carousel.querySelectorAll("[data-carousel]").forEach((button) => button.addEventListener("click", () => {
+      pause();
+      move(Number(button.dataset.carousel));
+    }));
+
+    // se todos já aparecem (tela larga ou poucos nomes), as setas somem
+    new ResizeObserver(() => {
+      carousel.classList.toggle("is-static", track.scrollWidth <= track.clientWidth + 4);
+    }).observe(track);
+
+    if (reducedMotion) return;
+    const canHover = window.matchMedia("(hover: hover)").matches;
+    const timer = window.setInterval(() => {
+      if (!track.isConnected) window.clearInterval(timer); // o painel já mostra outro perfil
+      else if (Date.now() >= pausedUntil && !(canHover && carousel.matches(":hover")) && !carousel.querySelector(":focus-visible")) move(1);
+    }, CAROUSEL_DELAY);
+    carouselTimer = timer;
   }
 
   // Startups em que o pesquisador aparece, em ordem alfabética
@@ -204,6 +278,7 @@
           <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>`);
     addTelaoButton(root, item);
     bindLogoFallbacks(root);
+    bindCarousel(root);
   }
 
   // Só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
@@ -301,6 +376,7 @@
           <button class="touch-button touch-button--primary" type="button" data-discover>Conheça outro talento</button>`, " startup-profile--panel");
     addTelaoButton(root, item);
     bindLogoFallbacks(root);
+    bindCarousel(root);
     root.querySelectorAll(".startup-mini").forEach((link, index) => link.addEventListener("click", (event) => {
       event.preventDefault();
       onStartup(others[index]);
