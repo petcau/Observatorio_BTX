@@ -2557,9 +2557,11 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
     --line-gap: clamp(8px, 1.4vh, 16px);
     grid-column: 1 / -1;
     grid-row: 1;
+    justify-self: center;
+    width: 86.5%; /* só o necessário para a foto, as produções e as caixas da biografia */
     min-height: 0;
     display: grid;
-    grid-template-columns: minmax(340px, 45%) minmax(0, 1fr);
+    grid-template-columns: minmax(340px, 52.5%) minmax(0, 1fr);
     grid-template-rows: auto minmax(0, 1fr);
     gap: var(--line-gap) clamp(14px, 1.4vw, 24px);
   }
@@ -2584,8 +2586,6 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
   html[data-layout="landscape"] .profile-land__info .profile-land__bio { flex: 1 1000 auto; background: #ffffff; } /* 1000: encolhe antes das startups */
   /* com tópicos, cada um tem a própria caixa branca; sem tópicos, o texto fica no quadro branco */
   html[data-layout="landscape"] .profile-land__info .profile-land__bio:has(.bio-timeline) {
-    align-self: flex-start;
-    width: min(100%, 100% * 2 / 3 + 36px); /* caixas com 2/3 da largura livre; 36px: ajuste do ícone, folga e barra */
     padding: 0 8px 0 0; /* folga entre as caixas e a barra de rolagem */
     scrollbar-gutter: stable; /* mesma largura com ou sem a barra */
     background: none;
@@ -3425,4 +3425,17 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   .bio-timeline.bio-timeline { --icon: 32px; }
   .bio-timeline.bio-timeline li { padding-block: 4px; gap: 10px; line-height: 1.2; }
   .bio-timeline.bio-timeline .bio-timeline__text { padding: 4px 12px; border-radius: 10px; }
+}
+
+/* Painel do pesquisador no centro do site (e não só do espaço ao lado do QR code).
+   Desloca metade da faixa do QR; se a tela for estreita, para 16px antes dela.
+   6.75% = sobra de cada lado do painel, que tem 86.5% da largura. */
+@media (min-width: 901px) and (pointer: fine), (min-width: 1367px) {
+  html.finder-open[data-layout="landscape"]:not(.is-handheld) body[data-page="perfil"] :is(.profile-land__panel, .paulo-profile__controls) {
+    position: relative;
+    left: min(
+      var(--finder-panel) / 2,
+      6.75% + clamp(10px, 3.4vw, 48px) - 16px + max(0px, (100vw - 1600px) / 2)
+    );
+  }
 }
