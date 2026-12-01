@@ -74,6 +74,7 @@
     startups = payload.startups.map((item) => ({
       ...item,
       id: slug(item.nome),
+      queueId: `startup-${slug(item.nome)}`.slice(0, 64), // código na fila do telão (o banco aceita até 64 letras)
       searchable: normalize(`${item.nome} ${item.diferencial}`)
     }));
   }
@@ -137,6 +138,11 @@
     root.innerHTML = profileMarkup(item, others, `
           <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
           <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>`);
+    // só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
+    root.insertAdjacentHTML("afterbegin", `<div class="mobile-actions mobile-actions--single">
+      <button class="telao-button" type="button" data-telao><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2v6m0 16v6M2 16h6m16 0h6M6 6l4 4m12 12 4 4M26 6l-4 4M10 22l-4 4"/><circle cx="16" cy="16" r="5"/></svg> <span>Mostrar no Telão da BTX</span></button>
+    </div>`);
+    root.querySelector("[data-telao]").addEventListener("click", (event) => window.BTXTelao?.request(item.queueId, event.currentTarget));
     bindLogoFallbacks(root);
   }
 
@@ -190,11 +196,13 @@
   // ===== Painel dos pesquisadores (perfil.html) =====
   const DECK_KEY = "btxBaralhoStartups";
   let deck = [];
+  let deckRead = false;
 
   // Próxima startup sorteada, sem repetir até passar por todas (a sequência fica salva no navegador)
   async function drawStartup() {
-    if (!startups.length) {
-      await loadStartups();
+    await ensureLoaded();
+    if (!deckRead) {
+      deckRead = true;
       try {
         const saved = JSON.parse(localStorage.getItem(DECK_KEY) || "[]");
         if (Array.isArray(saved)) deck = saved;
@@ -244,5 +252,14 @@
   const { page } = document.body.dataset;
   if (page === "startup") initializeProfile();
   else if (page === "startups") initializeList();
-  else window.BTXStartups = { draw: drawStartup, render: renderInPanel, search: searchStartups, renderCards };
+  else {
+    window.BTXStartups = {
+      load: ensureLoaded,
+      fromQueue: (queueId) => startups.find((item) => item.queueId === queueId),
+      draw: drawStartup,
+      render: renderInPanel,
+      search: searchStartups,
+      renderCards
+    };
+  }
 })();

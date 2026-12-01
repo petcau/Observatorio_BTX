@@ -1076,29 +1076,37 @@
   }
 
   async function showNextAutomatically() {
+    const profile = profileRequest;
+    const discovery = discoveryRequest;
+    // falso: alguém trocou o perfil ou desligou a troca durante a espera
+    const isCurrent = () => profile === profileRequest && discovery === discoveryRequest && autoRotationEnabled;
+
     if (!startupOnScreen) {
-      const request = profileRequest;
-      const discovery = discoveryRequest;
+      if (await showNextFromQueue(true, isCurrent)) return;
+      if (!isCurrent()) return;
       const startup = await drawStartup();
-      if (request !== profileRequest || discovery !== discoveryRequest || !autoRotationEnabled) return;
+      if (!isCurrent()) return;
       if (startup) {
-        showStartup(startup, true);
+        showStartup(startup, true, true);
         return;
       }
     }
-    if (IS_TELAO) showNextOnTelao();
-    else discoverResearcher(currentProfileId, true);
+    if (!lastFromQueue && await showNextFromQueue(false, isCurrent)) return;
+    if (!isCurrent()) return;
+    discoverResearcher(currentProfileId, true);
   }
 
-  function showStartup(startup, isAutomatic = false) {
+  function showStartup(startup, isAutomatic = false, isDrawn = false) {
     clearAutoRotationTimer();
-    lastFromQueue = false; // a startup já separa um pedido da fila do outro
+    lastFromQueue = false; // a startup já separa um pesquisador da fila do outro
     const request = ++discoveryRequest;
     toggleOverlay(true, "Encontrando uma startup baiana...");
     window.setTimeout(() => {
       if (request !== discoveryRequest) return;
       renderStartup(startup);
       toggleOverlay(false);
+      // telão: startup sorteada também conta na regra "só repete depois de 3 outros"
+      if (isDrawn && IS_TELAO) telaoRpc("registrar_exibicao", { p_researcher_id: startup.queueId }).catch(() => {});
       if (!isAutomatic) document.querySelector("#startup-name")?.focus?.({ preventScroll: true });
     }, reducedMotion ? 80 : 520);
   }
@@ -1137,25 +1145,39 @@
     overlay.setAttribute("aria-hidden", String(!visible));
   }
 
-  // Telão: a fila nunca interrompe quem está na tela. Na vez do pesquisador, a fila vem primeiro:
-  // atual → startup → 1º da fila → startup → 2º da fila → …
-  // Sem as startups, há um sorteado entre um pedido e outro.
-  let lastFromQueue = false; // o perfil na tela veio da fila
+  // Telão: a fila nunca interrompe quem está na tela e respeita a ordem de chegada.
+  // O 1º da fila aparece quando é a vez do tipo dele (pesquisador ou startup);
+  // se for a vez do outro tipo, entra um sorteado e o pedido fica para a próxima troca.
+  // Sem as startups, há um pesquisador sorteado entre um pedido e outro.
+  let lastFromQueue = false; // o pesquisador na tela veio da fila
 
-  async function showNextOnTelao() {
-    if (!lastFromQueue) {
-      const request = profileRequest;
-      const discovery = discoveryRequest;
-      const requestedId = await nextTelaoRequest();
-      const requested = requestedId && researchers.find((item) => String(item.id) === String(requestedId));
-      if (requested) {
-        lastFromQueue = true;
-        showResearcher(requested, true);
-        return;
-      }
-      if (request !== profileRequest || discovery !== discoveryRequest) return; // alguém trocou o perfil enquanto a fila era consultada
+  const isStartupRequest = (id) => String(id).startsWith("startup-");
+
+  // true: um pedido do tipo da vez foi para a tela
+  async function showNextFromQueue(wantStartup, isCurrent) {
+    if (!IS_TELAO) return false;
+    try {
+      const [first] = await loadTelaoQueue();
+      if (!first || isStartupRequest(first.researcher_id) !== wantStartup) return false;
+      if (wantStartup) await window.BTXStartups.load(); // se falhar, o pedido continua na fila
+    } catch {
+      return false;
     }
-    discoverResearcher(currentProfileId, true);
+    if (!isCurrent()) return false;
+
+    // daqui em diante o pedido já saiu da fila: aparece mesmo que alguém toque na tela
+    const id = await nextTelaoRequest();
+    if (!id) return false;
+    if (isStartupRequest(id)) {
+      const startup = window.BTXStartups?.fromQueue(id);
+      if (startup) showStartup(startup, true);
+      return Boolean(startup);
+    }
+    const researcher = researchers.find((item) => String(item.id) === String(id));
+    if (!researcher) return false;
+    lastFromQueue = true;
+    showResearcher(researcher, true);
+    return true;
   }
 
   function scheduleAutoRotation() {
@@ -1202,7 +1224,8 @@
   async function telaoRest(path) {
     const response = await fetch(`${TELAO_REST}/${path}`, {
       headers: { apikey: TELAO_KEY, Accept: "application/json" },
-      cache: "no-store"
+      cache: "no-store",
+      signal: AbortSignal.timeout?.(10_000)
     });
     if (!response.ok) throw new Error(`Fila indisponível (${response.status})`);
     return response.json();
@@ -1266,11 +1289,12 @@
     toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3000);
   }
 
-  async function requestTelao(researcher, button) {
+  // id: código do pesquisador ou da startup ("startup-…")
+  async function requestTelao(id, button) {
     if (button.disabled) return;
     button.disabled = true; // evita toque duplo enquanto envia; o texto do botão não muda
     try {
-      const result = await telaoRpc("pedir_telao", { p_researcher_id: String(researcher.id) });
+      const result = await telaoRpc("pedir_telao", { p_researcher_id: String(id) });
       const messages = {
         ok: ["Enviado! Este perfil entrou na fila do telão da BTX.", "success"],
         ja_na_fila: ["Este perfil já está na fila do telão. Aguarde!", "info"],
@@ -1286,6 +1310,8 @@
       button.disabled = false;
     }
   }
+
+  window.BTXTelao = { request: requestTelao }; // usado pelo perfil da startup (startups.js)
 
   function showResearcher(selected, isAutomatic = false) {
     clearAutoRotationTimer();
@@ -1430,7 +1456,7 @@
     </article>`;
 
     root.querySelector("[data-discover]").addEventListener("click", () => discoverResearcher(currentProfileId));
-    root.querySelector("[data-telao]")?.addEventListener("click", (event) => requestTelao(selected, event.currentTarget));
+    root.querySelector("[data-telao]")?.addEventListener("click", (event) => requestTelao(selected.id, event.currentTarget));
     root.querySelector("[data-link-theme]")?.addEventListener("click", () => navigate(`tematicas.html?tematica=${encodeURIComponent(selected.tematica)}`));
     // Há um botão "Amei" na ficha (retrato) e outro no layout de paisagem: os dois ficam sincronizados.
     const loveButtons = [...root.querySelectorAll("[data-love]")];
@@ -1531,12 +1557,17 @@
     if (request !== discoveryRequest) return; // outro sorteio ou pedido da fila assumiu
     if (isAutomatic && !autoRotationEnabled) return; // desligaram a troca durante a busca
     if (!selected) {
-      // CNPq fora do ar: o painel continua trocando, só com startups
-      const startup = isAutomatic ? await drawStartup() : null;
-      if (request !== discoveryRequest) return;
-      if (startup && autoRotationEnabled) {
-        showStartup(startup, true);
-        return;
+      // CNPq fora do ar: o painel continua trocando, com startups (primeiro as da fila)
+      if (isAutomatic) {
+        const isCurrent = () => request === discoveryRequest && autoRotationEnabled;
+        if (await showNextFromQueue(true, isCurrent)) return;
+        if (!isCurrent()) return;
+        const startup = await drawStartup();
+        if (!isCurrent()) return;
+        if (startup) {
+          showStartup(startup, true, true);
+          return;
+        }
       }
       toggleOverlay(false);
       if (!isAutomatic) showToast("Não foi possível carregar outro perfil. Tente de novo.", "warning");
@@ -1600,6 +1631,7 @@
       const id = typeof entry === "object" && entry
         ? entry.researcher_id ?? entry.pesquisador_id ?? entry.id_pesquisador ?? entry.p_researcher_id ?? entry.id
         : entry;
+      if (isStartupRequest(id)) return window.BTXStartups?.fromQueue(id)?.nome || "Startup";
       const match = researchers.find((researcher) => String(researcher.id) === String(id));
       return match?.nome || entry?.nome || entry?.name || `Pesquisador ${index + 1}`;
     };
@@ -1609,6 +1641,9 @@
       busy = true;
       try {
         const entries = await loadTelaoQueue();
+        if (entries.some((entry) => isStartupRequest(entry?.researcher_id))) {
+          try { await window.BTXStartups.load(); } catch { /* sem os dados, aparece só "Startup" */ }
+        }
         list.replaceChildren(...entries.map((entry, index) => {
           const item = document.createElement("li");
           const name = document.createElement("span");

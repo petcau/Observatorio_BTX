@@ -3115,3 +3115,6 @@ html .startup-profile__side.btx-frame { position: relative; }
 .startup-results .startup-grid { padding-bottom: 0; }
 .startup-results__more { margin-top: 18px; }
 .startup-results__more[hidden] { display: none; }
+
+/* Celular: no perfil da startup, a barra de ações só tem o botão do telão */
+html.is-handheld .mobile-actions--single { grid-template-columns: 1fr; margin: 12px 0 0; }
