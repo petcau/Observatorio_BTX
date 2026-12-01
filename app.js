@@ -195,6 +195,7 @@
       resumo: "Informação biográfica não disponível na base.", // resumo e abstractAI vêm de loadDetails
       abstractAI: null,
       topicos: [], // biografia em tópicos, também de loadDetails
+      temBiografia: false, // também de loadDetails
       artigos: toNumber(pick(record, "artigos")),
       livros: toNumber(pick(record, "livros")),
       capitulos: toNumber(pick(record, "capitulos")),
@@ -247,7 +248,7 @@
     const prefix = id.slice(0, 2).toLowerCase();
     const part = /^[0-9a-f]{2}$/.test(prefix) ? prefix : "xx";
     try {
-      const response = await fetch(`${DETAILS_URL}/${part}.json`, { cache: "no-cache" });
+      const response = await fetch(`${DETAILS_URL}/${part}.json`, { cache: "no-cache", signal: AbortSignal.timeout?.(10_000) });
       if (!response.ok) throw new Error(`Falha ao carregar os detalhes (${response.status})`);
       const details = (await response.json())[id] || {};
       researcher.resumo = decodeEntities(details.biografia) || researcher.resumo;
@@ -256,6 +257,9 @@
         .split(/(?:^|\n)\s*•\s*/)
         .map((topic) => (decodeEntities(topic) || "").replace(/\s+/g, " ").trim())
         .filter(Boolean);
+      // o texto que aparece no perfil precisa ter letras ("." ou "0000" não é biografia)
+      const shownBio = researcher.topicos.join(" ") || researcher.abstractAI || details.biografia;
+      researcher.temBiografia = /\p{L}/u.test(validText(shownBio) || "");
       researcher.tema = decodeEntities(details.tema_ia);
       researcher.detailsLoaded = true;
     } catch (error) {
@@ -928,13 +932,19 @@
     });
   }
 
-  // Sorteio só com quem tem foto (a fila do telão não passa por aqui).
-  // Devolve null se o CNPq não responder: melhor não trocar do que mostrar alguém sem foto.
-  async function chooseRandomWithPhoto(excludedId = null) {
+  // Sorteio só com quem tem biografia e foto (a fila do telão não passa por aqui).
+  // Devolve null se a base ou o CNPq não responder: melhor não trocar do que mostrar um perfil incompleto.
+  async function chooseRandomComplete(excludedId = null) {
     let failures = 0;
     for (let tries = 0; tries < 30 && failures < 3; tries += 1) {
       const candidate = chooseRandomResearcher(excludedId);
       if (!candidate) return null;
+      await loadDetails(candidate); // se carregar, já fica pronto para mostrar
+      if (!candidate.detailsLoaded) {
+        failures += 1;
+        continue;
+      }
+      if (!candidate.temBiografia) continue;
       const result = await checkPhoto(candidate);
       if (result === "ok") return candidate;
       if (result === "falha") failures += 1;
@@ -1330,7 +1340,7 @@
 
   function showResearcher(selected, isAutomatic = false) {
     clearAutoRotationTimer();
-    discoveryRequest += 1; // cancela um sorteio que ainda esteja procurando foto
+    discoveryRequest += 1; // cancela um sorteio que ainda esteja procurando um perfil
     toggleOverlay(true);
     window.setTimeout(async () => {
       await renderProfile(selected, true);
@@ -1383,18 +1393,18 @@
     let selected = targetResearcher
       || (params.get("descubra") ? null : researchers.find((item) => String(item.id) === params.get("id")));
     if (!selected) {
-      selected = await chooseRandomWithPhoto();
+      selected = await chooseRandomComplete();
       if (request !== profileRequest) return; // outro perfil foi pedido durante o sorteio
     }
 
     if (!selected) {
       root.innerHTML = `<div class="empty-state">
-        <h2>Não foi possível carregar um perfil com foto</h2>
+        <h2>Não foi possível carregar um perfil</h2>
         <p>Verifique a conexão e tente de novo.</p>
         <button class="touch-button touch-button--primary" type="button" data-discover>Tentar de novo</button>
       </div>`;
       root.querySelector("[data-discover]").addEventListener("click", () => discoverResearcher());
-      if (status) status.textContent = "Não foi possível carregar um perfil com foto.";
+      if (status) status.textContent = "Não foi possível carregar um perfil.";
       scheduleAutoRotation(); // tenta de novo na próxima troca
       return;
     }
@@ -1566,9 +1576,9 @@
     lastFromQueue = false;
     const request = ++discoveryRequest;
 
-    // no toque, o aviso aparece já; na troca automática, o perfil atual fica na tela até achar uma foto
+    // no toque, o aviso aparece já; na troca automática, o perfil atual fica na tela até achar o próximo
     if (!isAutomatic) toggleOverlay(true);
-    const selected = await chooseRandomWithPhoto(currentId);
+    const selected = await chooseRandomComplete(currentId);
     if (request !== discoveryRequest) return; // outro sorteio ou pedido da fila assumiu
     if (isAutomatic && !autoRotationEnabled) return; // desligaram a troca durante a busca
     if (!selected) {
