@@ -1323,13 +1323,11 @@
     // Esquerda: nome, foto e quadros. Direita: biografia e produções.
     return `<section class="profile-land" aria-label="Perfil de ${escapeHTML(selected.nome)}">
       <div class="profile-land__side">
-        <div class="profile-land__head">
-          <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
-          ${loveButtonMarkup(selected)}
-        </div>
+        <h1 class="profile-land__name">${escapeHTML(selected.nome)}</h1>
         <figure class="profile-land__photo${photo ? "" : " is-empty"}" data-land-photo>
           <span class="profile-land__initials" aria-hidden="true">${escapeHTML(initials(selected.nome))}</span>
           ${photo ? `<img src="${escapeHTML(photo)}" alt="Foto de ${escapeHTML(selected.nome)}" decoding="async" />` : ""}
+          ${loveButtonMarkup(selected)}
         </figure>
         <div class="profile-land__facts">
           ${fact("flask", "Área de atuação", selected.area)}
