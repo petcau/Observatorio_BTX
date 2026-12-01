@@ -489,13 +489,13 @@
     {
       "rank": 53,
       "startup": "Quero Ser Interprete",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
-      "origem_pagina": "https://queroserinterprete.com.br/loja_virtual/index.php",
-      "origem_imagem": "https://queroserinterprete.com.br/imagens/logo.png?v=1715737549",
-      "metodo": "imagem marcada como logo no site",
+      "status": "baixada",
+      "arquivo": "053-quero-ser-interprete-full.png",
+      "origem_pagina": "https://queroserinterprete.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://docs.google.com/presentation/d/1SH_hCcqRb23OU2lLYEOVCWz1Ncom5HA6/edit?usp=drivesdk&ouid=101468746109095882993&rtpof=true&sd=true",
-      "observacao": "a imagem encontrada é um banner, não uma logo isolada"
+      "observacao": ""
     },
     {
       "rank": 55,
