@@ -4,7 +4,8 @@
   {
    "nome": "+ SOLIDÁRIO EDUCAÇÃO e TECNOLOGIAS ESG",
    "diferencial": "Modelo híbrido: marketplace de bolsas com receita recorrente por 36 meses por aluno.",
-   "logo": "solidario-educacao-e-tecnologias-esg.jpg"
+   "logo": "solidario-educacao-e-tecnologias-esg.jpg",
+   "fundo": "escuro"
   },
   {
    "nome": "4AM",
@@ -100,7 +101,8 @@
    "nome": "Canteiro Circular",
    "diferencial": "IA que reconhece materiais no canteiro e conecta obra, diretoria e recicladores, inclusive offline.",
    "site": "https://www.canteirocircular.com.br/",
-   "logo": "canteiro-circular.png"
+   "logo": "canteiro-circular.png",
+   "fundo": "escuro"
   },
   {
    "nome": "Capim Pimenta cosméticos LTDA",
@@ -181,7 +183,8 @@
    "nome": "Eletroid",
    "diferencial": "Integra equipamentos de várias marcas numa plataforma em nuvem, com hardware de baixo custo.",
    "site": "https://eletroid.com.br/",
-   "logo": "eletroid.jpg"
+   "logo": "eletroid.jpg",
+   "fundo": "escuro"
   },
   {
    "nome": "EndoAfetos",
@@ -351,7 +354,8 @@
    "nome": "Maker Lab 3D",
    "diferencial": "Pacote completo para espaços maker em escolas, com produtos próprios e plataforma gamificada.",
    "site": "https://www.makerlab3d.com.br/",
-   "logo": "maker-lab-3d.png"
+   "logo": "maker-lab-3d.png",
+   "fundo": "escuro"
   },
   {
    "nome": "Malaika Academia Audiovisual",
@@ -509,7 +513,8 @@
    "nome": "Quero Ser Interprete",
    "diferencial": "Onze anos no mercado de Libras, +1.000 intérpretes formados e +400 aprovações em proficiência.",
    "site": "https://queroserinterprete.com.br/",
-   "logo": "quero-ser-interprete.png"
+   "logo": "quero-ser-interprete.png",
+   "fundo": "escuro"
   },
   {
    "nome": "QuGEM",
@@ -611,7 +616,8 @@
    "nome": "Upver",
    "diferencial": "Rede social que mede credibilidade por acertos de previsão, não por popularidade.",
    "site": "https://upver.app/",
-   "logo": "upver.png"
+   "logo": "upver.png",
+   "fundo": "escuro"
   },
   {
    "nome": "UZE Collection Center",

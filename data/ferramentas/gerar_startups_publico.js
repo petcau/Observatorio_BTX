@@ -29,7 +29,13 @@ const FUNDOS = {
   "instituto-sdw": "verde",
   "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro",
   "yaba-aromas-de-encanto-ancestral": "escuro",
-  "uze-collection-center": "escuro"
+  "uze-collection-center": "escuro",
+  "solidario-educacao-e-tecnologias-esg": "escuro",
+  "canteiro-circular": "escuro",
+  "eletroid": "escuro",
+  "maker-lab-3d": "escuro",
+  "quero-ser-interprete": "escuro",
+  "upver": "escuro"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas
