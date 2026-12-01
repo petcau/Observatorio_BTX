@@ -23,19 +23,20 @@ const LOGOS = path.join(RAIZ, "assets", "startups", "logos");
 const SAIDA = path.join(RAIZ, "data", "startups_publico.json");
 const LOGOS_PUBLICOS = path.join(RAIZ, "assets", "startups", "publico");
 
-// Logos claros que precisam de fundo colorido (pelo nome do arquivo público, sem extensão)
+// Logos que precisam de fundo colorido (pelo nome do arquivo público, sem extensão):
+// "escuro" (preto), "verde" ou a cor do fundo da própria imagem, para o retângulo não aparecer
 const FUNDOS = {
   gravae: "escuro",
   "instituto-sdw": "verde",
   "cayres-transmidia-games-narrativas-e-educacao-ltda": "escuro",
   "yaba-aromas-de-encanto-ancestral": "escuro",
   "uze-collection-center": "escuro",
-  "solidario-educacao-e-tecnologias-esg": "escuro",
-  "canteiro-circular": "escuro",
+  "solidario-educacao-e-tecnologias-esg": "#001c32",
+  "canteiro-circular": "#030806",
   "eletroid": "escuro",
-  "maker-lab-3d": "escuro",
-  "quero-ser-interprete": "escuro",
-  "upver": "escuro"
+  "maker-lab-3d": "#f0d24a",
+  "quero-ser-interprete": "#010e21",
+  "upver": "#0b1220"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas

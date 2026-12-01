@@ -31,8 +31,10 @@
   }
 
   function logoMarkup({ nome, logo, fundo }, className = "") {
-    const logoClass = logo ? (fundo ? ` startup-card__logo--${escapeHTML(fundo)}` : "") : " is-empty";
-    return `<div class="startup-card__logo${logoClass}${className ? ` ${className}` : ""}">
+    // fundo: "escuro", "verde" ou a cor do fundo da própria imagem (ex.: "#001c32")
+    const color = logo && /^#[0-9a-f]{6}$/i.test(fundo || "") ? fundo : "";
+    const logoClass = logo ? (fundo && !color ? ` startup-card__logo--${escapeHTML(fundo)}` : "") : " is-empty";
+    return `<div class="startup-card__logo${logoClass}${className ? ` ${className}` : ""}"${color ? ` style="background:${color}"` : ""}>
       ${logo ? `<img src="${LOGO_PATH}${encodeURIComponent(logo)}" alt="Logo ${escapeHTML(nome)}" loading="lazy" decoding="async" />` : ""}
       <span aria-hidden="true">${escapeHTML(initials(nome))}</span>
     </div>`;
@@ -43,6 +45,7 @@
     container.querySelectorAll(".startup-card__logo img").forEach((image) => {
       image.addEventListener("error", () => {
         image.parentElement.classList.remove("startup-card__logo--escuro", "startup-card__logo--verde");
+        image.parentElement.style.removeProperty("background");
         image.parentElement.classList.add("is-empty");
         image.remove();
       }, { once: true });
