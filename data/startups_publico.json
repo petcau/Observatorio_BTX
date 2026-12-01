@@ -16,7 +16,8 @@
   {
    "nome": "Aê Comunicação",
    "diferencial": "Comunicação terceirizada para empreendedoras, sem precisar acompanhar cada etapa.",
-   "logo": "ae-comunicacao.jpg"
+   "logo": "ae-comunicacao.jpg",
+   "fundo": "#aa529e"
   },
   {
    "nome": "Ágilitt",
@@ -457,7 +458,8 @@
    "nome": "Participe.ai - Plataforma que conecta soluções sustentáveis e tecnologia",
    "diferencial": "Conecta toda a cadeia do excedente alimentar, da doação à venda, com rastreabilidade.",
    "site": "https://www.participeai.com.br/",
-   "logo": "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia.jpg"
+   "logo": "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia.jpg",
+   "fundo": "#0b6655"
   },
   {
    "nome": "PlenÀsSoluções",
@@ -471,7 +473,8 @@
    "nome": "praticonfe",
    "diferencial": "Gestão, nota fiscal e mais de 80 marketplaces integrados para pequenos negócios.",
    "site": "https://praticonfe.com.br/",
-   "logo": "praticonfe.png"
+   "logo": "praticonfe.png",
+   "fundo": "#004de7"
   },
   {
    "nome": "Prefiro Delivery",
@@ -539,7 +542,8 @@
    "nome": "Room Connect",
    "diferencial": "PMS e channel manager num só sistema, voltado a pequenos operadores de temporada.",
    "site": "https://roomconnect.io/",
-   "logo": "room-connect.png"
+   "logo": "room-connect.png",
+   "fundo": "escuro"
   },
   {
    "nome": "RS TEK",

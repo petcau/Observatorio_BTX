@@ -36,7 +36,11 @@ const FUNDOS = {
   "eletroid": "escuro",
   "maker-lab-3d": "#f0d24a",
   "quero-ser-interprete": "#010e21",
-  "upver": "#0b1220"
+  "upver": "#0b1220",
+  "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia": "#0b6655",
+  "praticonfe": "#004de7",
+  "room-connect": "escuro",
+  "ae-comunicacao": "#aa529e"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas
