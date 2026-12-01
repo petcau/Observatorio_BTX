@@ -2558,6 +2558,7 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
     grid-column: 1 / -1;
     grid-row: 1;
     justify-self: center;
+    margin-top: clamp(14px, 2vh, 22px); /* descola da barra do topo; a altura do painel desconta esse espaço */
     width: 86.5%; /* só o necessário para a foto, as produções e as caixas da biografia */
     min-height: 0;
     display: grid;
