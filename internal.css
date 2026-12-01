@@ -2551,7 +2551,7 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
 }
 
 /* ===== Perfil em paisagem: um painel só. Esquerda = nome + foto e produções + quadros; direita = biografia =====
-   1ª linha: nome e título "Biografia". 2ª linha: foto, produções e biografia começam na mesma altura. */
+   Na esquerda, o nome fica em cima da foto; a biografia usa toda a altura da direita. */
 @media (min-width: 900px) {
   html[data-layout="landscape"] .profile-land__panel {
     --line-gap: clamp(8px, 1.4vh, 16px);
@@ -2573,16 +2573,25 @@ html.is-handheld .telao-button:disabled { opacity: .85; }
     gap: var(--line-gap);
   }
   html[data-layout="landscape"] .profile-land__name { grid-column: 1; grid-row: 1; min-width: 0; }
-  html[data-layout="landscape"] .profile-land__titulo-bio { grid-column: 2; grid-row: 1; align-self: end; margin: 0; color: #ffffff; text-align: left; }
   html[data-layout="landscape"] .profile-land__info {
     position: relative; /* por cima do enfeite do canto */
     z-index: 1;
     grid-column: 2;
-    grid-row: 2;
+    grid-row: 1 / -1;
     min-width: 0;
     padding: 0;
   }
   html[data-layout="landscape"] .profile-land__info .profile-land__bio { flex: 1 1000 auto; background: #ffffff; } /* 1000: encolhe antes das startups */
+  /* com tópicos, cada um tem a própria caixa branca; sem tópicos, o texto fica no quadro branco */
+  html[data-layout="landscape"] .profile-land__info .profile-land__bio:has(.bio-timeline) {
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, .5) transparent;
+  }
   html[data-layout="landscape"] .profile-land__info .research-startups h2 { color: #ffffff; }
   html[data-layout="landscape"] .profile-land__info .profile-land__highlight { background: #f3eefa; border-left-color: var(--btx-orange); }
   /* foto quadrada (1x1), do maior tamanho que couber, com as produções ao lado */
@@ -3373,13 +3382,21 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   width: 0;
   height: auto;
   background: none;
-  border-left: 2px dotted #9a8bb0;
+  border-left: 2px dotted #cbb8e6;
   border-radius: 0;
   box-shadow: none;
 }
 .bio-timeline.bio-timeline li:first-child::before { top: 50%; }
 .bio-timeline.bio-timeline li:last-child::before { bottom: 50%; }
 .bio-timeline.bio-timeline li:only-child::before { display: none; }
+.bio-timeline__text {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 7px 14px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+.bio-timeline.is-dense .bio-timeline__text { padding-block: 4px; }
 .bio-timeline__icon {
   position: relative; /* por cima da linha */
   flex: none;
@@ -3403,5 +3420,6 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
 }
 @media (max-height: 700px) {
   .bio-timeline.bio-timeline { --icon: 32px; }
-  .bio-timeline.bio-timeline li { padding-block: 3px; gap: 12px; }
+  .bio-timeline.bio-timeline li { padding-block: 2px; gap: 10px; line-height: 1.2; }
+  .bio-timeline.bio-timeline .bio-timeline__text { padding: 4px 12px; border-radius: 10px; }
 }

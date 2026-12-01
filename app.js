@@ -984,7 +984,7 @@
     ["clipboard", /\b(?:(?:coorden|desenvolv|particip|execut|atu)\w* (?:(?:de|em|no|nos) )?)?projetos?\b/],
     ["people", /\b(?:grupos?|redes?|lider\w*|coorden\w*|dirig\w*|diretor\w*|presid\w*|chef\w*|vice|gestora?|integra|integrante|membr[oa])\b/],
     ["degree", /\b(?:pos-?doc\w*|pos-?doutor\w*|doutor\w*|mestr[ea]\w*|gradua\w*|pos-?gradua\w*|licenciad\w*|licenciatura|bachar\w*|especialista|especializacao|mba|formad[oa]|formacao|ensino medio|tecnic[oa] em)\b/],
-    ["institution", /\b(?:professora?|docente|leciona\w*|ensina|universidade|instituto|faculdade|servidora?)\b/],
+    ["institution", /\b(?:professora?|docente|lecion\w*|ensina|universidade|instituto|faculdade|servidora?)\b/],
     ["microscope", /\b(?:pesquis\w*|investiga\w*|estuda|estudos|iniciacao cientifica)\b/],
     ["medal", /\b(?:premi\w*|bolsa|bolsas|bolsista|patentes?|medalha|reconhecid[oa])\b/]
   ];
@@ -1005,7 +1005,7 @@
     const topics = [...researcher.topicos].reverse(); // na tela, do último tópico para o primeiro
     if (!topics.length) return `<p>${escapeHTML(displayPublicText(text))}</p>`;
     const items = topics.map((topic) => (timeline
-      ? `<li><span class="bio-timeline__icon" aria-hidden="true">${iconSVG(topicIcon(topic))}</span><span>${escapeHTML(displayPublicText(topic))}</span></li>`
+      ? `<li><span class="bio-timeline__icon" aria-hidden="true">${iconSVG(topicIcon(topic))}</span><span class="bio-timeline__text">${escapeHTML(displayPublicText(topic))}</span></li>`
       : `<li>${escapeHTML(displayPublicText(topic))}</li>`)).join("");
     return `<ul class="bio-topics${timeline ? " bio-timeline" : ""}${topics.length > 7 ? " is-dense" : ""}">${items}</ul>`;
   }
@@ -1641,9 +1641,8 @@
             ${fact("degree", "Grau de formação", selected.graduacao)}
           </div>
         </div>
-        <h2 class="profile-land__titulo-bio">Biografia</h2>
         <div class="profile-land__info">
-          <div class="profile-land__bio">
+          <div class="profile-land__bio" role="region" aria-label="Biografia" tabindex="0">
             ${bioMarkup(selected, abstract, true)}
           </div>
           <section class="research-startups" data-research-startups hidden></section>
