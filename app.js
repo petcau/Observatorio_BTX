@@ -578,7 +578,7 @@
       const selectedGroup = groups.find((group) => group.sigla === selectedInstitution);
       listingTitle.textContent = selectedGroup
         ? `Cientistas da ${displayOrFallback(selectedGroup.sigla)}`
-        : "Encontre cientistas";
+        : "Encontre Cientistas e Startups";
 
       const filtered = researchers.filter((item) => {
         // texto de busca montado uma vez só por pessoa (a base tem dezenas de milhares de registros)
