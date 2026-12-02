@@ -3064,16 +3064,18 @@ body.internal-page .numbers-hero__lead {
   box-shadow: 0 12px 30px rgba(37, 15, 66, .06);
 }
 /* faixa com o nome da startup, colada em cima do quadro Diferencial */
-.startup-profile__about-box { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+/* altura só do texto (não estica para ocupar a coluna) */
+.startup-profile__about-box { flex: 0 0 auto; min-height: 0; display: flex; flex-direction: column; }
 .startup-profile__about-box .startup-profile__about { border-top: 0; border-radius: 0 0 14px 14px; }
 .startup-profile__band {
   margin: 0;
   padding: clamp(8px, 1.2vh, 14px) clamp(18px, 2vw, 32px);
   color: #fff;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, .7vw + 1vh, 1.6rem);
+  font-size: clamp(1.7rem, 1.4vw + 1.8vh, 3rem);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: 1.1;
+  letter-spacing: 0;
   background: #6b2394;
   border-left: 5px solid var(--btx-orange);
   border-radius: 14px 14px 0 0;
@@ -3081,7 +3083,10 @@ body.internal-page .numbers-hero__lead {
 .startup-profile__band.startup-profile__band { max-width: none; }
 .startup-profile__band:focus { outline: none; }
 /* quadro da esquerda: só a logo, em formato quadrado, com 80% da largura da coluna */
-.startup-profile .startup-profile__side { width: 80%; align-self: start; aspect-ratio: 1 / 1; }
+.startup-profile .startup-profile__side { width: 80%; aspect-ratio: 1 / 1; }
+.startup-profile__side-box { min-width: 0; align-self: start; }
+/* "Startup" acima do quadro, no estilo dos títulos da direita */
+.startup-profile__side-title { margin: 0 0 10px; color: var(--btx-night); font-family: var(--font-display); font-size: clamp(1.1rem, 2vh, 1.45rem); font-weight: 700; }
 .startup-profile .startup-profile__side .startup-profile__logo { flex: 1 1 auto; height: auto; min-height: 0; }
 .startup-profile__about h2 { color: #6b2394; letter-spacing: .04em; text-transform: uppercase; }
 .startup-profile__about p { margin: 0; color: var(--btx-night); font-size: clamp(1.3rem, 1.2vw + 1.2vh, 2.2rem); font-weight: 650; line-height: 1.32; }

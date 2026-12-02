@@ -282,9 +282,12 @@
 
   function profileMarkup(item, others, controls, className = "") {
     return `<article class="startup-profile${className}" aria-labelledby="startup-name">
+      <div class="startup-profile__side-box">
+      <p class="startup-profile__side-title">Startup</p>
       <section class="startup-profile__side btx-frame"><div class="btx-frame__inner">
         ${logoMarkup(item, "startup-profile__logo")}
       </div>${BTX_FRAME_DECOR}</section>
+      </div>
       <section class="startup-profile__info">
         <div class="startup-profile__about-box">
           <h1 id="startup-name" class="startup-profile__band" tabindex="-1">${escapeHTML(item.nome)}</h1>
