@@ -1318,16 +1318,15 @@
   }
 
   // ===== Telão oficial =====
-  // Só o computador aberto com ?telao=1 pega pedidos da fila (fica salvo; ?telao=0 desliga).
+  // Só o computador com o modo telão ativo pega pedidos da fila. Ele é ligado pelo botão do rodapé,
+  // com senha (orientation.js), e fica salvo no navegador; ?telao=0 desliga.
   // Assim várias abas/computadores com troca automática não disputam os pedidos.
   const IS_TELAO = (() => {
-    const flag = new URLSearchParams(window.location.search).get("telao");
     try {
-      if (flag === "1") localStorage.setItem("btxTelaoOficial", "1");
-      if (flag === "0") localStorage.removeItem("btxTelaoOficial");
+      if (new URLSearchParams(window.location.search).get("telao") === "0") localStorage.removeItem("btxTelaoOficial");
       return localStorage.getItem("btxTelaoOficial") === "1";
     } catch {
-      return flag === "1";
+      return false;
     }
   })();
 

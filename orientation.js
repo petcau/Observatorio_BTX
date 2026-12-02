@@ -77,18 +77,22 @@
   window.addEventListener("load", updateTopbarHeight);
   apply();
 
-  // Telão oficial (?telao=1, fica salvo; ?telao=0 desliga — a mesma regra do app.js).
-  // No computador, o rodapé tem o botão "Modo Telão Ativo/Inativo", que liga e desliga.
+  // Telão oficial: ligado pelo botão "Modo Telão Inativo" do rodapé, com senha; fica salvo no navegador.
+  // ?telao=0 (ou o botão "Modo Telão Ativo") desliga. ?telao=1 sozinho não liga mais.
+  const TELAO_KEY = "btxTelaoOficial";
+  const TELAO_PASSWORD_SHA256 = "499bc7df9d8873c1c38e6898177c343b2a34d2eb43178a9eb4efcb993366c8cd"; // resumo da senha (a senha não fica no código)
   const isTelao = (() => {
-    const flag = new URLSearchParams(window.location.search).get("telao");
     try {
-      if (flag === "1") localStorage.setItem("btxTelaoOficial", "1"); // grava também nas páginas sem o app.js
-      if (flag === "0") localStorage.removeItem("btxTelaoOficial");
-      return localStorage.getItem("btxTelaoOficial") === "1";
+      if (new URLSearchParams(window.location.search).get("telao") === "0") localStorage.removeItem(TELAO_KEY);
+      return localStorage.getItem(TELAO_KEY) === "1";
     } catch {
-      return flag === "1";
+      return false;
     }
   })();
+  async function checkTelaoPassword(text) {
+    const bytes = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, "0")).join("") === TELAO_PASSWORD_SHA256;
+  }
   root.classList.toggle("is-telao", isTelao);
   // a barra do QR code (Descubra) só aparece no telão ativo
   if (!isTelao) root.classList.remove("finder-open");
@@ -101,10 +105,26 @@
     button.textContent = isTelao ? "Modo Telão Ativo" : "Modo Telão Inativo";
     button.setAttribute("aria-pressed", String(isTelao));
     button.title = isTelao ? "Desligar o modo telão neste computador" : "Ligar o modo telão neste computador";
-    // recarrega com ?telao=1 ou ?telao=0: o app.js grava a escolha e passa (ou deixa) de pegar a fila do telão
-    button.addEventListener("click", () => {
+    // liga (com senha) ou desliga e recarrega: o app.js passa (ou deixa) de pegar a fila do telão
+    button.addEventListener("click", async () => {
+      try {
+        if (isTelao) {
+          localStorage.removeItem(TELAO_KEY);
+        } else {
+          const text = window.prompt("Senha para ativar o modo telão:");
+          if (text === null) return;
+          if (!(await checkTelaoPassword(text.trim()))) {
+            window.alert("Senha incorreta. O modo telão continua inativo.");
+            return;
+          }
+          localStorage.setItem(TELAO_KEY, "1");
+        }
+      } catch {
+        window.alert("Não foi possível mudar o modo telão neste navegador.");
+        return;
+      }
       const url = new URL(window.location.href);
-      url.searchParams.set("telao", isTelao ? "0" : "1");
+      url.searchParams.delete("telao");
       window.location.replace(url);
     });
     // depois do botão de tela e, no Descubra, da chave de troca automática (que fica colada nele)
