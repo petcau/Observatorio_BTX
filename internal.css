@@ -3586,7 +3586,12 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   .numbers-footer__logos:empty { display: none; }
   /* Cientistas: instituições escondidas; o título abre e fecha a faixa */
   .institution-picker .results-heading { cursor: pointer; }
-  .institution-picker:not(.is-open) .institution-grid { display: none; }
+  .institution-picker:not(.is-open) :is(.institution-grid, .filter-extra) { display: none; }
+  .institution-picker .institution-toggle { white-space: nowrap; }
+  .institution-picker .institution-toggle__more { display: inline; }
+  .institution-picker #institution-count { display: none; }
+  .filter-extra { flex-direction: column; gap: 14px; }
+  .filter-chip { min-height: 40px; padding: 0 12px; font-size: .88rem; }
   .institution-picker .institution-toggle svg { display: inline-block; }
   .institution-picker.is-open .institution-toggle svg { transform: rotate(180deg); }
   /* Cientistas: botão Pesquisar (desce até os resultados) */
@@ -3708,3 +3713,14 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box 
 
 /* botão Pesquisar (Cientistas): só no celular */
 .search-go { display: none; }
+
+/* Cientistas: filtros de formação e bolsa produtividade (abaixo das instituições) */
+.institution-toggle__more { display: none; }
+.filter-extra { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px 36px; }
+.filter-group { min-width: 0; }
+.filter-group h3 { margin: 0 0 8px; color: var(--btx-night); font-family: var(--font-display); font-size: 1.05rem; }
+.filter-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.filter-chip { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; }
+.filter-chip span { color: var(--ink-soft); font-size: .82em; font-weight: 700; }
+.filter-chip.is-active { color: #fff; background: var(--btx-night); border-color: var(--btx-night); }
+.filter-chip.is-active span { color: rgba(255, 255, 255, .75); }

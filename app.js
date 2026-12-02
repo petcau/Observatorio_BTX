@@ -9,7 +9,7 @@
     "sexo", "lattes_id", "lattes_10_id", "orcid", "formacao_ia", "graduacao",
     "tematica_ia", "cidade", "artigos", "livros", "capitulos", "patentes",
     "softwares", "marcas", "indice_h", "citacoes", "indice_i10", "trabalhos",
-    "openalex", "classificacao"
+    "openalex", "classificacao", "bolsa_produtividade"
   ];
   const PAULO_TEMPLATE_IMAGE = "assets/perfil-template-btx.png";
   // no celular a ficha não mostra o brasão do Estado
@@ -205,7 +205,8 @@
       indiceI10: toNumber(pick(record, "indice_i10")),
       trabalhos: toNumber(pick(record, "trabalhos")),
       openalex: pick(record, "openalex"),
-      classificacao: pick(record, "classificacao")
+      classificacao: pick(record, "classificacao"),
+      bolsa: pick(record, "bolsa_produtividade") // bolsa de produtividade do CNPq, ex.: "PQ 1A"
     };
   }
 
@@ -478,10 +479,18 @@
     // "EXTERNA" não aparece como cartão de instituição (os cientistas continuam em "Todas")
     const groups = institutionGroups().filter((group) => String(group.sigla || "").toUpperCase() !== "EXTERNA");
     let selectedInstitution = params.get("instituicao") || "";
+    // Filtros de formação (um por vez) e bolsa produtividade (liga/desliga)
+    const FORMATIONS = ["Pós-Doutorado", "Doutorado", "Mestrado", "Especialização", "Graduação"];
+    let selectedFormation = FORMATIONS.includes(params.get("formacao")) ? params.get("formacao") : "";
+    let onlyGrant = params.get("bolsa") === "1";
+    const formationChips = document.querySelector("#formation-chips");
+    const grantChips = document.querySelector("#grant-chips");
 
     const updateListingURL = () => {
       const nextParams = new URLSearchParams();
       if (selectedInstitution) nextParams.set("instituicao", selectedInstitution);
+      if (selectedFormation) nextParams.set("formacao", selectedFormation);
+      if (onlyGrant) nextParams.set("bolsa", "1");
       const query = nextParams.toString();
       window.history.replaceState({}, "", query ? `cientistas.html?${query}` : "cientistas.html");
     };
@@ -541,6 +550,27 @@
       });
     };
 
+    const formationCounts = researchers.reduce((map, item) => map.set(item.graduacao, (map.get(item.graduacao) || 0) + 1), new Map());
+    const grantCount = researchers.filter((item) => item.bolsa).length;
+    const chip = (label, count, active, data) => `<button class="chip filter-chip${active ? " is-active" : ""}" type="button" aria-pressed="${active}" ${data}>${escapeHTML(label)} <span>${formatNumber(count)}</span></button>`;
+    const renderExtraFilters = () => {
+      if (formationChips) {
+        formationChips.innerHTML = chip("Todas", researchers.length, !selectedFormation, 'data-formation=""')
+          + FORMATIONS.filter((f) => formationCounts.get(f)).map((f) => chip(f, formationCounts.get(f), selectedFormation === f, `data-formation="${escapeHTML(f)}"`)).join("");
+        formationChips.querySelectorAll("[data-formation]").forEach((button) => button.addEventListener("click", () => {
+          selectedFormation = button.dataset.formation;
+          applyFilters();
+        }));
+      }
+      if (grantChips) {
+        grantChips.innerHTML = chip("Com bolsa produtividade", grantCount, onlyGrant, "data-grant");
+        grantChips.querySelector("[data-grant]").addEventListener("click", () => {
+          onlyGrant = !onlyGrant;
+          applyFilters();
+        });
+      }
+    };
+
     // A mesma busca também procura nas startups (a seção só aparece quando há texto digitado)
     const STARTUP_LIMIT = 6;
     const startupSection = document.querySelector("#startup-results");
@@ -596,7 +626,9 @@
           .toLocaleLowerCase("pt-BR");
         // o link de Território usa o nome completo; os cartões usam a sigla
         const institutionMatch = !selectedInstitution || item.sigla === selectedInstitution || item.instituicao === selectedInstitution;
-        return item.searchable.includes(term) && institutionMatch;
+        return item.searchable.includes(term) && institutionMatch
+          && (!selectedFormation || item.graduacao === selectedFormation)
+          && (!onlyGrant || Boolean(item.bolsa));
       });
 
       updateListingURL();
@@ -613,6 +645,7 @@
       // Sem IntersectionObserver (navegador antigo): mostra tudo de uma vez
       if (!("IntersectionObserver" in window)) while (shownCount < filteredList.length) appendNextBatch();
       renderInstitutions();
+      renderExtraFilters();
       if (shouldScroll) {
         document.querySelector("#results-title")?.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
       }
@@ -636,6 +669,8 @@
     document.querySelector("#clear-filters").addEventListener("click", () => {
       search.value = "";
       selectedInstitution = "";
+      selectedFormation = "";
+      onlyGrant = false;
       window.history.replaceState({}, "", "cientistas.html");
       applyFilters();
       searchStartups();

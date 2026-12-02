@@ -1042,6 +1042,30 @@ function preencherFormacao(registros) {
 }
 
 // ---------------------------------------------------------------------------
+// ETAPA — marcarBolsaProdutividade  →  grava bolsa_produtividade
+// Bolsistas de produtividade do CNPq na base do SIMCC (dados_simcc_completo.json, campo subsidy),
+// ligados pelo lattes_id. Valor: modalidade e nível, ex.: "PQ 1A" (Produtividade em Pesquisa)
+// ou "DT 2" (Desenvolvimento Tecnológico e Extensão Inovadora). Quem não tem fica em branco.
+// ---------------------------------------------------------------------------
+function marcarBolsaProdutividade(registros) {
+  const arquivo = path.join(PASTA, "dados_simcc_completo.json");
+  const bolsas = new Map();
+  if (fs.existsSync(arquivo)) {
+    for (const a of JSON.parse(fs.readFileSync(arquivo, "utf8")).data || []) {
+      const s = (a.subsidy || []).find((b) => /^(PQ|DT)$/.test(String(b.modality_code || "").trim()));
+      if (s) bolsas.set(String(a.lattes_id), `${s.modality_code.trim()} ${String(s.category_level_code || "").trim()}`.trim());
+    }
+  }
+  const conta = { PQ: 0, DT: 0 };
+  for (const r of registros) {
+    r.bolsa_produtividade = bolsas.get(String(r.lattes_id)) || "";
+    if (r.bolsa_produtividade) conta[r.bolsa_produtividade.slice(0, 2)] += 1;
+  }
+  console.log(`    bolsistas de produtividade: PQ ${conta.PQ} | DT ${conta.DT} (de ${bolsas.size} na base do SIMCC)`);
+  return registros;
+}
+
+// ---------------------------------------------------------------------------
 // ETAPAS de transformação (executadas em ordem depois de carregar)
 // Cada etapa recebe a lista de registros e devolve a lista (pode ser async).
 // ---------------------------------------------------------------------------
@@ -1058,6 +1082,7 @@ const ETAPAS = [
   resumirBiografia,        // 8. abstract_ai: resumo da biografia (≤ 900 caracteres) feito pela IA no chat
   resumirTopicos,          // 9. biografia_topicos: resumo em tópicos (≤ 600 caracteres) feito pela IA no chat
   preencherFormacao,       // 10. formacao_ia: copia graduacao; em E, E+ e em branco, usa a biografia se a formação for maior
+  marcarBolsaProdutividade, // 11. bolsa_produtividade: PQ ou DT do CNPq (base do SIMCC), ex.: "PQ 1A"
 ];
 
 // Descrição de cada etapa (aparece na aba Pipeline de data/dados.html)
@@ -1073,6 +1098,7 @@ const DESCRICOES = {
   resumirBiografia: { titulo: "Resumo (abstract_ai)", tipo: "transformacao", texto: "Resumo da biografia com até 900 caracteres. Biografias curtas usam o texto original; as longas usam o resumo feito pela IA no chat (cache em data/cache/abstract_ai.json) ou, enquanto não houver, a biografia cortada no fim de uma frase." },
   resumirTopicos: { titulo: "Tópicos (biografia_topicos)", tipo: "transformacao", texto: "Resumo da biografia em tópicos, na ordem em que aparecem no texto, com até 600 caracteres. Usa os tópicos feitos pela IA no chat (cache em data/cache/biografia_topicos.json) ou, enquanto não houver, as frases da biografia como tópicos até o limite. Regras de escrita em data/regras/biografia_topicos.md." },
   preencherFormacao: { titulo: "Formação (formacao_ia)", tipo: "transformacao", texto: "Copia graduacao para formacao_ia. Nas classificações E e E+ (e quando graduacao está em branco), usa a maior formação concluída citada na biografia, se for maior que a da fonte. Cursos em andamento e títulos de outras pessoas não contam, e a formação nunca é rebaixada." },
+  marcarBolsaProdutividade: { titulo: "Bolsa Produtividade (bolsa_produtividade)", tipo: "transformacao", texto: "Marca os bolsistas de produtividade do CNPq (PQ e DT) da base do SIMCC, ligando pelo lattes_id. Grava a modalidade e o nível (ex.: PQ 1A); quem não tem fica em branco." },
   inferirTematica: { titulo: "Temática (tematica_ia)", tipo: "transformacao", texto: "Classifica nas 57 temáticas: bolsistas antigos mantêm a sua; os demais pelo curso citado ou pelas palavras-chave da biografia. Regras editáveis em data/regras/tematicas.json." },
   inferirSexoBiografia3: { titulo: "Sexo pela biografia 3", tipo: "transformacao", texto: "Pares escolhidos pela equipe (aluno, graduando, médico, professor, mestre, pesquisador, monitor, secretário, estagiário, voluntário). Só um gênero presente → esse gênero." }
 };
