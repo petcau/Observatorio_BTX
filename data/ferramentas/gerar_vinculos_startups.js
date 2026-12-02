@@ -9,7 +9,8 @@
  * A aderência (diferencial da startup x biografia) foi avaliada na montagem da lista.
  * Aqui são conferidas as outras regras: mesma área da startup, classes de A+ a D e biografia.
  * Quem deixar de cumprir uma regra sai da lista, com aviso. A ordem é de A+ até D; no
- * empate, vale a ordem da lista revisada. São no máximo 10 por startup.
+ * empate, vale a ordem da lista revisada. São no máximo 10 por startup, e cada
+ * pesquisador aparece em no máximo 2 startups.
  *
  * Como rodar (na pasta do projeto, depois de atualizar a base ou a lista):
  *   node data/ferramentas/gerar_vinculos_startups.js
@@ -24,6 +25,7 @@ const DADOS = path.join(__dirname, "..");
 const SAIDA = path.join(DADOS, "startups_pesquisadores.json");
 const CLASSES = ["A+", "A", "B+", "B", "C+", "C", "D+", "D"];
 const LIMITE = 10;
+const LIMITE_PESQUISADOR = 2; // startups por pesquisador
 
 const lerJSON = (...partes) => JSON.parse(fs.readFileSync(path.join(DADOS, ...partes), "utf8"));
 
@@ -77,6 +79,11 @@ for (const [startup, { area, pesquisadores: ids }] of Object.entries(lista)) {
     pesquisadores[id] = { nome: linha[coluna.nome], foto: linha[coluna.lattes_10_id] || "" }; // foto: código no CNPq
   }
 }
+
+const uso = {};
+for (const ids of Object.values(startups)) for (const id of ids) uso[id] = (uso[id] || 0) + 1;
+const demais = Object.keys(uso).filter((id) => uso[id] > LIMITE_PESQUISADOR);
+if (demais.length) throw new Error(`pesquisador em mais de ${LIMITE_PESQUISADOR} startups: ${demais.map((id) => `${base.get(id)[coluna.nome]} (${uso[id]})`).join(", ")}`);
 
 fs.writeFileSync(SAIDA, `${JSON.stringify({ startups, pesquisadores })}\n`);
 const totais = Object.values(startups).map((ids) => ids.length);
