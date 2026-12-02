@@ -3285,9 +3285,9 @@ html .startup-profile__side.btx-frame { position: relative; }
 /* Startup no painel dos pesquisadores: mesma altura e colunas do perfil do pesquisador */
 @media (min-width: 900px) {
   html[data-layout="landscape"] .startup-profile--panel {
-    height: calc(100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px));
-    min-height: 540px;
-    grid-template-rows: minmax(0, 1fr);
+    height: auto; /* acompanha o conteúdo, sem espaço vazio embaixo */
+    min-height: 0;
+    grid-template-rows: auto;
     column-gap: clamp(20px, 3vw, 48px);
     padding: clamp(8px, 1.4vh, 16px) 0;
   }
@@ -3484,10 +3484,10 @@ html:not(.is-handheld) .startup-profile--panel {
   margin-bottom: calc(var(--fold-gap) + 88px); /* espaço dos botões, que ficam fora da altura do painel */
   align-content: start;
 }
-html[data-layout="landscape"]:not(.is-handheld) .startup-profile--panel { align-content: normal; }
+html[data-layout="landscape"]:not(.is-handheld) .startup-profile--panel { min-height: 0; align-content: normal; }
 html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   position: absolute;
-  top: calc(100% + var(--fold-gap));
+  top: max(100% + var(--fold-gap), 100svh - var(--topbar-bottom, 140px));
   left: 0;
   right: 0;
   grid-template-columns: repeat(2, minmax(0, 340px));
