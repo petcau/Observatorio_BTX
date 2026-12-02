@@ -1,4 +1,4 @@
-// Páginas "Startups Baianas" (startups.html) e perfil da startup (startup.html?s=nome-da-startup).
+// Página "Startups Baianas" (startups.html) e startups no painel do Descubra (perfil.html?startup=nome-da-startup).
 // No painel (perfil.html) e na busca (cientistas.html), só fornece as startups para o app.js (window.BTXStartups).
 // Lê só o arquivo público (data/ferramentas/gerar_startups_publico.js);
 // nunca o startups.csv, que tem dados internos.
@@ -19,7 +19,8 @@
   // busca sem diferenciar maiúsculas nem acentos
   const normalize = (value) => String(value || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const slug = (name) => normalize(name).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  const profileURL = (item) => `startup.html?s=${encodeURIComponent(item.id)}`;
+  // a startup abre no painel do Descubra (startup.html só redireciona para lá)
+  const profileURL = (item) => `perfil.html?startup=${encodeURIComponent(item.id)}`;
 
   // Sem logo, o nome aparece no lugar dela. A letra diminui (de 1 até 0) conforme
   // a maior palavra e o tamanho do nome, para caber sem cortar.
@@ -260,27 +261,6 @@
     return pool.slice(0, size);
   }
 
-  function renderProfile(root) {
-    const id = new URLSearchParams(window.location.search).get("s");
-    const item = startups.find((startup) => startup.id === id);
-    if (!item) {
-      document.title = "Startup não encontrada • Ciência na Bahia";
-      root.innerHTML = `<div class="empty-state"><h1>Startup não encontrada</h1>
-        <p><a class="touch-button" href="startups.html">Ver todas as startups</a></p></div>`;
-      return;
-    }
-
-    document.title = `${item.nome} • Startups Baianas`;
-    const [next, ...others] = pickRandom(item, 4);
-    root.innerHTML = profileMarkup(item, others, `
-          <a class="touch-button" href="startups.html"><span aria-hidden="true">←</span> Todas as startups</a>
-          <a class="touch-button touch-button--primary" href="${profileURL(next)}">Conheça outra startup <span aria-hidden="true">→</span></a>`);
-    addTelaoButton(root, item);
-    bindLogoFallbacks(root);
-    bindCarousel(root);
-    bindLogoSize(root);
-  }
-
   // Só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
   function addTelaoButton(root, item) {
     root.insertAdjacentHTML("afterbegin", `<div class="mobile-actions mobile-actions--single">
@@ -392,25 +372,13 @@
     root.querySelector("[data-discover]").addEventListener("click", onResearcher);
   }
 
-  async function initializeProfile() {
-    const root = document.querySelector("#startup-content");
-    try {
-      await Promise.all([loadStartups(), loadLinks()]);
-      renderProfile(root);
-      window.scrollTo(0, 0);
-    } catch (error) {
-      console.error("Não foi possível carregar a startup:", error);
-      root.innerHTML = errorMarkup;
-    }
-  }
-
   const { page } = document.body.dataset;
-  if (page === "startup") initializeProfile();
-  else if (page === "startups") initializeList();
+  if (page === "startups") initializeList();
   else {
     window.BTXStartups = {
       load: loadForPanel,
       fromQueue: (queueId) => startups.find((item) => item.queueId === queueId),
+      byId: (id) => startups.find((item) => item.id === id),
       draw: drawStartup,
       render: renderInPanel,
       search: searchStartups,

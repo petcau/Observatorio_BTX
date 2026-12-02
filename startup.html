@@ -5,11 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#024a60" />
     <link rel="icon" href="data:," />
+    <!-- a startup agora abre no painel do Descubra -->
+    <script>
+      (() => {
+        const id = new URLSearchParams(location.search).get("s");
+        location.replace("perfil.html" + (id ? "?startup=" + encodeURIComponent(id) : "?descubra=1"));
+      })();
+    </script>
     <title>Startup • Ciência na Bahia</title>
     <link rel="stylesheet" href="internal.css?v=20261202-telao2" />
     <script src="orientation.js?v=20261202-telao"></script>
-    <script src="app.js?v=20261202-telao" defer></script>
-    <script src="startups.js?v=20261201-altlogo" defer></script>
+    <script src="app.js?v=20261202-descubra" defer></script>
+    <script src="startups.js?v=20261202-descubra" defer></script>
   </head>
   <body class="internal-page" data-page="startup">
     <main class="internal-shell">

@@ -1820,8 +1820,20 @@
       footer.querySelector("[data-screen-mode]")?.insertAdjacentHTML("afterend", autoRotationControlMarkup());
       footer.querySelector("[data-auto-rotate]")?.addEventListener("change", (event) => setAutoRotation(event.currentTarget.checked));
     }
-    initializeDataPage(() => {
-      renderProfile();
+    initializeDataPage(async () => {
+      // perfil.html?startup=nome-da-startup: abre a startup no painel do Descubra
+      const startupId = params.get("startup");
+      let startup = null;
+      if (startupId) {
+        try {
+          await window.BTXStartups.load();
+          startup = window.BTXStartups.byId(startupId);
+        } catch (error) {
+          console.error("Não foi possível carregar a startup:", error);
+        }
+      }
+      if (startup) showStartup(startup);
+      else renderProfile();
       initializeFinderQueue();
     });
   }
