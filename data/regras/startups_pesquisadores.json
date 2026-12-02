@@ -1,17 +1,15 @@
 {
- "_como_usar": "Pesquisadores com aproximação na pesquisa de cada startup (mesma área, classes de A+ a D e aderência entre o diferencial e a biografia, avaliada por IA em 2026-12-01; cada pesquisador em no máximo 2 startups). Ao mudar a lista, rode: node data/ferramentas/gerar_vinculos_startups.js",
+ "_como_usar": "Pesquisadores com aproximação na pesquisa de cada startup (mesma área, classes de A+ a D e aderência entre o diferencial e a biografia, avaliada por IA em 2026-12-01; cada pesquisador em no máximo 2 startups; só quem tem foto no CNPq, conferida em 2026-12-01). Ao mudar a lista, rode: node data/ferramentas/gerar_vinculos_startups.js",
  "startups": {
   "solidario-educacao-e-tecnologias-esg": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "fb423113-7474-4be5-a367-cc89e43b2c32",
     "543af955-ea30-4883-ae97-411f73061c2b",
-    "f80302f2-1f39-40c5-bb44-85a1c84cb843",
-    "62de2c0f-8f96-41da-b4b5-c2616ca3accc",
     "df969514-e261-4fb6-a597-fa8c949ffbed",
     "512fa04a-f864-4b35-b1d8-e93ab957ec90",
     "4a5463bb-8f1a-425a-ac7a-ed51cb84983a",
     "9396a448-6e85-4cc5-a8d5-97a4dd6adbf8",
-    "eec2125f-eea9-498b-84da-552156bb64d3",
-    "be9b9219-9273-42e9-893a-801c57fb4527"
+    "be9b9219-9273-42e9-893a-801c57fb4527",
+    "04bc5e1d-f100-4c96-a8c8-abf7b84ed98c"
   ] },
   "4am": { "area": "ENGENHARIAS", "pesquisadores": [
     "09f51a00-bbdc-4e34-a363-5d4c62920545",
@@ -21,9 +19,7 @@
     "5a37618d-2684-4436-97a0-8ad0d623a6da",
     "a88ea6b6-3e02-42b7-ab38-3f3154a22855",
     "99d7bad5-997c-4057-806e-644a46813519",
-    "d14ccb22-8136-43b8-a77f-95b7e0e261d9",
-    "18913f84-3edb-4c0d-a32e-7c60383dc976",
-    "44291eb5-4156-4831-a849-230535dbe9b0"
+    "d14ccb22-8136-43b8-a77f-95b7e0e261d9"
   ] },
   "ae-comunicacao": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "410f03f0-03f4-4b74-b472-335c27efd145",
@@ -41,8 +37,7 @@
     "e5c3b55f-b101-4024-b1b7-25c28715b691",
     "6fd6c913-69ac-45b8-8262-941d7aba9a6b",
     "2f9abcd9-f51f-4cde-bcb5-f172749de421",
-    "8f716f3c-73f7-4452-9dce-0737e09ee7bd",
-    "f2501ad8-7a64-4a18-bf40-229243cc1c54"
+    "8f716f3c-73f7-4452-9dce-0737e09ee7bd"
   ] },
   "aimotech-game-studio": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "e75cadeb-053c-493a-91fc-edde6a7ab2ce",
@@ -75,8 +70,8 @@
     "147ba3b7-3386-4505-afe8-20fc3bfbb768",
     "b05b42ea-14c2-4b52-9269-36d9d4215b5a",
     "cc7964b4-d926-49b6-8cc7-03fd109e4c1b",
-    "060fd20b-b6a3-402c-b2e3-3490abbdf888",
-    "f2ab822c-9807-48bd-a838-940473e1b845"
+    "f2ab822c-9807-48bd-a838-940473e1b845",
+    "6b094875-b8bd-4fd1-b522-900ee233819d"
   ] },
   "amoridico-escola-de-negocios-juridicos": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "130e1a4b-6f24-4fb5-b164-336e06cfe0a8",
@@ -93,24 +88,24 @@
     "eedde4e6-08c6-4951-9389-9f69d632a3fb",
     "6a2fa83c-77f5-4693-ac60-a02563c45198",
     "7389ad70-5e17-4d5b-8fab-835fbf06a0e6",
-    "3cc9b4d7-104d-454b-b7d1-8a8bb8f158b0",
     "1420f154-7285-428f-af7e-41d0aa1a1f0b",
     "54080dfd-4b4a-478d-b780-09e2a4912d64",
     "8a481350-eda1-4cdf-bb33-5a7fec4f1b2f",
-    "3e816063-9c1e-40ec-beb4-afe4d7be3bae",
-    "95c4e4e5-4a52-44e0-b929-8e2014102e62"
+    "627035e2-2bf0-4a9d-ab62-34f2dedf8ad1",
+    "69c3dee5-623b-4fd5-93f5-07ec589627c3",
+    "c329eebb-cb4d-42de-b8a3-5cd5988ee9bb"
   ] },
   "appimmovi": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "4cdffa4c-0b45-451e-84e1-dc266aaf4934",
-    "1995f352-d3b9-4cc3-b07c-f06fa6e0458b",
     "7937bcfd-b8a9-4277-b021-c84fdba06b4c",
     "25cf6135-af79-4f67-b478-9dcebfad5f48",
     "d33e2884-8685-451b-a8a8-6c12f3f5e036",
     "4cc49a8a-f5b6-4d64-8d61-4c770e9887ee",
-    "e0940813-333e-41cc-abbc-6b1874c28070",
     "a8f10c7c-75df-4426-92ca-433c5bf06c88",
     "02e29b7c-b22b-460d-b941-ccabed7df70e",
-    "3f5f66a1-6c0b-47e9-816c-6a3d52e8042d"
+    "3f5f66a1-6c0b-47e9-816c-6a3d52e8042d",
+    "0e85b910-cbe3-4a3d-ae9f-70e99837f53d",
+    "d1badf9d-58c5-44cf-814e-f3fc3d6f1dec"
   ] },
   "areja": { "area": "ENGENHARIAS", "pesquisadores": [
     "fda49f27-b661-4d3e-9b9c-e8a7abc1bd5f",
@@ -140,7 +135,6 @@
     "dd6b8b3d-c5d5-4529-987a-d8ebdae440fb",
     "6bf5cebb-9ffd-4ba0-9be6-7c33585b9499",
     "19efacd2-a30d-493d-8d75-3755e2eee730",
-    "5657ba2d-6a4a-4984-8412-29474e03b8b3",
     "b5f984e2-4c4c-4ef5-b1d2-60fbda638048",
     "ff807c89-f937-4d42-ac94-5bffba926d0f",
     "532a50c2-9cfd-4018-84b2-f4d5e0598b52",
@@ -150,33 +144,30 @@
   ] },
   "branef-tecnologia-da-informacao-s-a": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "371e9d8b-9d5e-4c1c-9c0a-7099551b7901",
-    "2c1c4cbf-e79f-49a7-9e64-ac736d16ffc5",
     "59ef2984-ae89-40ea-9398-6ecbe755dfc5",
     "9e831c4c-ab24-4368-8c29-6751d3912e02",
     "89f518cc-2f63-46ba-a109-b315e2bb84ba",
     "017afe60-7407-4bfd-8d57-711c615d2b93",
-    "b48fdfac-ad5b-496c-9fc6-e7ccb2cdfe16",
     "abd01d8b-eb66-4c4d-ba8c-e55731393352",
     "a89f3f3f-8be5-499a-a5d1-0efffc675ebb",
-    "2712c829-5701-4ce1-942f-4c2ea762ff23"
+    "2712c829-5701-4ce1-942f-4c2ea762ff23",
+    "583e86fd-88a8-45dc-a68a-bc16241facf6"
   ] },
   "bratecon": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "ab8abce7-a5e5-47e2-86e2-9cca793f9a4e",
     "76a92e12-1c01-42fb-b54c-93ceb34ab892",
     "e8ae8a08-8462-4004-8d46-99df05915efc",
     "8a5ab047-e746-4116-b797-7a2bd448bbaa",
-    "cc93d47b-ce7a-4948-a02a-3d0f77e7b6f9",
-    "7f528aa2-c25f-496c-98b0-2baee81c6802",
     "5c7ee9fc-3d50-499f-ad41-8c6a570e91b6",
     "29dafb4c-c6bc-48e0-89eb-877872913b82",
     "b9a3ff14-2564-43b4-bc91-0a599efe50fa",
-    "b0d1d633-335b-4d07-a7b6-f376321c9116"
+    "b0d1d633-335b-4d07-a7b6-f376321c9116",
+    "696df963-880f-4199-8228-3f61f3d18c2e"
   ] },
   "c2c-seller": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "dd75f684-44bb-410a-bb7e-090fa4221b5b",
     "471b8170-c5fb-4b4d-80fe-e0c65944ece4",
     "02958667-464f-4d25-8f52-d0bd965f1151",
-    "b1086b86-dec2-4ab7-983b-35d9baa32c0e",
     "38a1f032-7a17-4d7c-a183-9665dcdf5d41"
   ] },
   "cacaus-biocosmeticos": { "area": "CIENCIAS BIOLOGICAS", "pesquisadores": [
@@ -184,15 +175,14 @@
     "56151ace-ae50-477a-a7d5-16f9e2e14f3d",
     "d29b58b7-fb21-4ce0-ad2e-015f6e928d0f",
     "8feb48a8-6a1d-487c-aac3-98bf735ef1e3",
-    "2353bab7-98d1-45c6-813e-f90cdad091cf",
     "00a2c9ac-0cbe-4e79-9d94-f104729ea536",
     "bc8d4461-2209-411d-9d6b-238cb4e0e7d5",
     "04f29bdc-1963-47b3-bc2d-26ea40057f7d",
     "5ca9403c-00ce-4ba3-8bed-5ff89c58ba8e",
-    "d93586b7-80f8-48e6-880e-6fd65a843768"
+    "d93586b7-80f8-48e6-880e-6fd65a843768",
+    "3925fb8d-af7e-4944-9a4b-6f9d87c91c6a"
   ] },
   "canteiro-circular": { "area": "ENGENHARIAS", "pesquisadores": [
-    "43cf3640-f181-499d-a56c-066f3867e74e",
     "37caee0e-cc76-4c21-8f44-9615408b9b12",
     "147ba3b7-3386-4505-afe8-20fc3bfbb768",
     "abdd1ad5-6f2a-4636-910e-e65094f6f62e",
@@ -204,7 +194,6 @@
     "10e8d28b-881e-49c9-8274-26ad10f04820",
     "7f0a257f-b16d-4fc8-9bae-59bd374b002a",
     "7d7df069-dfe9-4af1-9bf5-d59605e21970",
-    "f940dbbf-b8d9-426b-87c0-f1448b4b3a2a",
     "1a00d8c4-b5e6-45b8-b578-16f5e1784861",
     "a786a998-7c16-43cf-943a-48a4c43e1f29",
     "740de8e8-5736-4f38-9cf8-df2827d0dc4f",
@@ -227,21 +216,18 @@
     "7f453634-b9f6-42eb-a528-585573b5b7e7",
     "d284fe04-0fbf-4dee-9c1c-3b9abe7f6476",
     "c4568294-467b-40fc-9567-fcdeee6fa57a",
-    "525e04f7-3161-4c28-9bb1-5585b33f8290",
-    "91058abd-d4e2-49e4-b500-a3d348dcde50",
     "b56d695b-38dc-492a-a6b4-f38a087eac74",
     "534da3cf-23d7-4aa6-897e-dc8ff5655231",
     "7819c452-d289-4541-ab53-e500a6e412c6",
-    "fcea8bda-a831-451e-b865-b237b420dad1"
+    "fcea8bda-a831-451e-b865-b237b420dad1",
+    "81ff24ff-9e44-4ff3-9141-3ec0647ef472"
   ] },
   "citi-tour-rural": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
-    "8bdeb66f-50b4-4cac-907f-4561fcd69f98",
     "3079fe0b-a2be-4ea3-95a2-0e02823b6ff5",
     "dcba452b-3af5-4f80-a9ba-8cbbfc2cbfad",
     "149235fa-c827-434b-9d55-3271cff8b57f",
     "29bb2478-1b1e-4fb9-a8f9-a71203b3ce41",
     "26362c0f-483b-4cba-be10-8ae736491c0b",
-    "8de63cc8-9085-4459-94b3-79aadb14e149",
     "86aad144-32b8-4ca8-9c6c-9cdc52bc00f4",
     "ab015f4f-071a-4a94-88b1-d837c17513eb"
   ] },
@@ -264,14 +250,12 @@
     "583e86fd-88a8-45dc-a68a-bc16241facf6"
   ] },
   "conduzzir": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
-    "f4e129bc-7559-49cc-89f6-a0842d689dc0",
     "39082925-73bb-4018-bb60-95f95c94fac8",
     "b624ed95-f39a-4589-a636-1933f6b0ab0f",
     "6b9eac60-da75-4427-8368-56c031d79a81",
     "a701c2cc-a6e4-4f03-8f59-824b82510655"
   ] },
   "connectplant": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
-    "e571fba7-327e-4251-99b8-e735a8a7359e",
     "51849e9d-dea5-4dc8-80dc-8b97a701540d",
     "5a462a85-cd13-47a7-bc26-b10f757c15a9",
     "5ccad1e4-c1f3-45f2-9301-75aed7905891",
@@ -280,13 +264,12 @@
     "9d0fa12c-b82d-437a-b948-9675868b2894",
     "7845eb10-a3e6-4792-a3f3-5d8fe18e2bca",
     "7c506c0a-3776-4d9d-97e2-620ba536e094",
-    "1f07b9e0-c684-4c74-ba0c-5fd66591ed2f"
+    "1f07b9e0-c684-4c74-ba0c-5fd66591ed2f",
+    "b421f5b5-7ec0-4729-baf1-aa829b0a7753"
   ] },
   "delta-tecnologia-e-sistemas": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "2b233d57-eabf-4e7b-9904-53f1f4155e10",
-    "a0a17cf2-bcce-490d-b0b8-16bbc250e78b",
     "f1ffd9cf-eb27-4c80-8573-dac0b615f0e9",
-    "a7506553-ca07-42e6-ac97-2c763a6d8e9b",
     "79bf9020-a48f-4a66-a07b-cd95d4817883",
     "7fd461b4-8045-4792-9a04-2afc304218bb",
     "8a0562e7-c05d-4cb7-a8d4-a3ee02243e65"
@@ -294,14 +277,14 @@
   "dgtaxplus": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "6907ece2-c3ec-4c07-aacf-a0cb4f3c3740",
     "ff5ae36f-3977-4bd0-82a7-bfc3ba947e96",
-    "8685cd07-2cb7-46fd-8f4b-1dca04175b5a",
     "3de92a9c-6241-4446-8446-77d48174bada",
-    "0620ed30-bc62-4ee5-9592-b1d3f8bec126",
     "6f03a8ff-c2c4-4229-87d9-ac8989a3e5ec",
     "b0f3093a-84eb-4f44-bebd-b1a08d4d3dd9",
     "c0e7a068-14e2-4362-91b1-9191bcd8b778",
     "076bb14c-6343-47b4-8045-4844266c7fdd",
-    "5cc2423a-c7cc-422c-b8b7-0b27bed1ca28"
+    "5cc2423a-c7cc-422c-b8b7-0b27bed1ca28",
+    "9ae53964-4cc2-40c2-b514-2604c1ede3bb",
+    "7cf5899a-bfe4-4c51-9f74-f6dc80751ab1"
   ] },
   "dom-nutri-produtos-alimenticios-ltada": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
     "4fee6226-142d-4de4-a876-75fefbb5fa67",
@@ -318,14 +301,13 @@
   "dre-metrics": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "dd70daac-ac1b-4971-9d09-05574c4a00ad",
     "f2172d20-8125-4ce7-89fd-bb78e326a17d",
-    "19b2d62a-4103-428e-99a3-fbab04ec3e71",
     "eb1a08a5-058d-46e1-b593-cd19b074c3c4",
     "239a3048-22b3-412e-adb6-039b004f6bcb",
     "1842c190-58e1-4087-b4f2-70c7902da6ed",
     "69cb7220-c249-42d6-a86b-3a78f2bd1177",
     "372cf8f7-d828-4f6d-b830-1048255186c6",
     "f6d9f7a3-2dab-43b8-adf2-ee8df705a19c",
-    "db477824-ea8f-4134-8a2f-d1e9d33ec8db"
+    "c2519e0c-93f4-4ae0-a559-3d01ed058aed"
   ] },
   "dumar": { "area": "ENGENHARIAS", "pesquisadores": [
     "c82e13a1-9d41-4c5f-a4f6-76f49f72dfe5",
@@ -337,14 +319,12 @@
     "43d162b4-7419-4769-8fd4-88251b07db40"
   ] },
   "dyna-tecnologia": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
-    "8f649ee8-1050-4089-9968-37d23ae4db99",
     "a25b1d1f-bad2-44b5-b2f5-dda7cfac17ec",
     "2b233d57-eabf-4e7b-9904-53f1f4155e10",
     "f90c97a7-adc9-49c1-bf89-8adfd0e60d12",
     "f129b2e0-480f-411f-9090-1e54c8104460",
     "b6bbf4b4-6cfc-42ce-b705-b42b8916d88e",
     "407e9786-4142-4b49-b569-ce33e2b2cc2c",
-    "a7506553-ca07-42e6-ac97-2c763a6d8e9b",
     "56652420-0741-41e2-813f-dbb2e587485b"
   ] },
   "eletroid": { "area": "ENGENHARIAS", "pesquisadores": [
@@ -352,24 +332,24 @@
     "daa3885b-bd6a-4507-b1a2-903215495add",
     "5c06baf8-9455-496c-bf69-6f4e4450ad6e",
     "b7029f8c-12cc-4e0c-9882-da5bb4ff6889",
-    "1888f38e-b673-4cfe-b883-74b21921a215",
     "9b17fa7a-43f8-497d-85dc-ae8fd3673573",
     "dd55559f-2202-4e9f-b25b-5b4c804a5a41",
     "3e937048-7357-4a94-bc72-5f7b98f27748",
     "2aa61ff7-0d20-4093-a4bf-3c68312b8498",
-    "a07a5393-9245-4751-840b-b8c5c0f7faf3"
+    "a07a5393-9245-4751-840b-b8c5c0f7faf3",
+    "11e8b29e-d49e-4658-8cf0-9675035e83eb"
   ] },
   "endoafetos": { "area": "CIENCIAS DA SAUDE", "pesquisadores": [
     "7b5941cb-9184-4981-935a-ddd8b86d7992",
-    "de7afe3c-ad62-4763-b33f-b4b2542fd1ee",
     "786937e5-f205-489f-8b87-64bbb604fd4a",
     "564b2e7c-18bf-42f6-a67a-839f58d9e6ef",
     "1a630a21-41a7-4622-9a1c-93e6508d6902",
     "396621d6-e355-459f-ba50-372ca63a1672",
-    "81f2d75d-9ec3-41f2-adc5-fcff11753017",
     "a1143165-12e2-4edf-9a6e-93f3608cfb39",
-    "a059b825-5219-42e9-a2ff-cc86005bd70a",
-    "0f4669b8-9a15-4ceb-aca7-b507f1184cf0"
+    "0f4669b8-9a15-4ceb-aca7-b507f1184cf0",
+    "a95c72b4-90a3-42c1-bdbf-1890bd24a43e",
+    "d6a83385-1fb1-40fe-a865-626e46c49208",
+    "0a6946ad-529c-4189-ad69-238f570dd830"
   ] },
   "er-ia": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "5fcd4273-d03f-432c-b5d8-9df04f374134",
@@ -387,7 +367,6 @@
     "868ca295-dd39-491b-b001-eea378dc8ed9",
     "f1addcad-9ac4-4ac1-94b5-931b40e764ff",
     "e2c8b3ba-bac6-4f38-9fb4-023d18be17ff",
-    "0d50e645-ceb4-49f4-902b-13c5a03da536",
     "e507b0b3-dc0a-4049-84b9-b35d4540c13f",
     "7ddb85f6-3eab-41cd-b02a-036258173e38",
     "d88009a1-868a-4864-be41-d5ac3b23346f",
@@ -405,14 +384,14 @@
   "flowecho": { "area": "ENGENHARIAS", "pesquisadores": [
     "0595c82f-e41f-40a9-9bf2-db804efc2ac0",
     "51005a00-4d95-41fd-adff-cb1b2ace0e72",
-    "ad42b050-a78c-472f-ba06-fb119968b260",
     "02418a4c-1ef3-4884-aed2-aef3aa24e1e3",
     "64474951-88fa-43a8-957a-f64b8b0cf9ca",
     "8e311e51-8a0f-428f-a6a0-53fccc4e5476",
     "abb4d34f-5f4b-457a-a4e3-6eb0e0b5255d",
     "354a8f0c-ba6e-4198-b95a-0729a98548f6",
     "d4654577-91d8-47b6-8785-95637c6f576f",
-    "86f7e94a-daf0-470c-9bd5-c2938bf4c0b7"
+    "86f7e94a-daf0-470c-9bd5-c2938bf4c0b7",
+    "2880e9bb-d29f-45d5-90eb-8d3b0a66c8ab"
   ] },
   "flyserv-drones": { "area": "ENGENHARIAS", "pesquisadores": [
     "cd960d11-ced8-4faf-807a-382dad5e9bf4",
@@ -424,7 +403,7 @@
     "d724405f-e042-4496-bc04-8b59801d118d",
     "c9aa910d-6f09-4786-a6a7-364b5d87aa9f",
     "e7cfd379-66d4-400b-853f-f8c5e92cf667",
-    "32917faf-c61b-4877-be03-1fd06d524060"
+    "12a8ca2c-dd6a-4d51-a39e-9aa391ff1cec"
   ] },
   "forgalenic": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "fee74625-92be-4e27-a867-4bbcf09873af",
@@ -478,12 +457,10 @@
     "3aa7e0b3-7093-4605-8a69-0e0bc7d5b972",
     "b3e3cd21-9da8-40de-b7d1-ed683c5842c8",
     "4c6ea173-dd3e-4930-9146-c14b47c8d682",
-    "0b6632cd-582a-4a72-acc0-e3d501abf969",
-    "63c0d510-9098-4607-97b4-59faadcf67b7"
+    "0b6632cd-582a-4a72-acc0-e3d501abf969"
   ] },
   "gravae": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "55170822-e740-4300-8e53-d2f86a369e30",
-    "b6fdc743-d20a-497b-9581-06f979d92483",
     "ecc2dbd8-3334-402d-bb78-b1895bcb01aa",
     "0e662e9f-bb9e-49f6-aac9-c13adc4459b7",
     "19d3b633-415f-4092-b41a-2e718a901bf8",
@@ -491,7 +468,8 @@
     "61b037e4-e54f-404e-90e5-7ad95ee48a99",
     "776d0396-2e55-4bac-abdb-3c233189d49d",
     "5014086e-672f-4d6c-b766-c02179fdbcdd",
-    "c5813e45-5bb1-43c7-8373-bd4bc9872ff6"
+    "288a5273-1ccb-4f3c-b532-623da66d3b23",
+    "e1d45f02-19d2-4ad7-afce-9e7c211d51bd"
   ] },
   "greenchat": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "ab8abce7-a5e5-47e2-86e2-9cca793f9a4e",
@@ -501,7 +479,6 @@
     "9d6f026e-26e8-47b0-8bc7-6686f991a69b",
     "827ae7f6-f8cf-4434-aa5d-6a26a511f6e1",
     "dca4d533-2646-42d9-bada-4f0358f59734",
-    "229ee227-4178-486a-9ee4-094d3346e1c7",
     "b0d1d633-335b-4d07-a7b6-f376321c9116"
   ] },
   "guidar-sense": { "area": "ENGENHARIAS", "pesquisadores": [
@@ -512,20 +489,19 @@
     "df6f9732-c812-4788-bacb-510d08b5368c",
     "bbc488dd-afec-4265-a53e-0d6c0019876c",
     "a50b9e44-a099-4b45-9a78-11b45c766fed",
-    "9255305c-51ff-45cc-b3aa-8fe33cdf9cb1",
-    "1ff929d7-6b0e-4b3b-a228-a2a30fb378dd"
+    "9255305c-51ff-45cc-b3aa-8fe33cdf9cb1"
   ] },
   "hao-edu": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "543af955-ea30-4883-ae97-411f73061c2b",
     "db8ed39d-1952-422b-83ff-7fce7cda6318",
-    "38a76f7b-902d-42fc-8f80-b36561574a35",
     "233fa78d-f235-4a44-9153-35b717ae95c8",
     "5ca8c95c-d8cb-4685-b5c7-8fd72380da70",
     "df969514-e261-4fb6-a597-fa8c949ffbed",
     "4a5463bb-8f1a-425a-ac7a-ed51cb84983a",
     "5acdfb8a-0c30-48d3-8707-42190fa69046",
     "8bf9e776-8c28-4463-99be-967bdccd1909",
-    "be9b9219-9273-42e9-893a-801c57fb4527"
+    "be9b9219-9273-42e9-893a-801c57fb4527",
+    "3d1a9884-f1db-40d0-9fa4-7eccf8d62363"
   ] },
   "howl-marketing-e-vendas-ltda": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "94c6369a-fcba-4722-8bab-80c1b81ec918",
@@ -542,14 +518,11 @@
   "ib-inteligencia-baiana-inova-simples": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
     "c4f52145-de7a-457e-8da2-d404b3cff209",
     "bceffb74-6c9c-4a46-a15f-46ad9dcc5bed",
-    "501bcdfb-08fc-4c74-a977-0983b7bdc012",
     "7c579544-27d8-491f-9ed1-49124130700e",
-    "169ef245-1fcf-45ae-8745-34caa36b07ee",
     "ac9408c6-6717-4488-8038-606001348882",
     "674c22f5-5d39-403e-8b63-2d995a5f1ab1",
     "6ff269bd-fa98-44fd-959d-6524a7f771d8",
-    "a2ef2ccd-bcd8-4a00-8ef0-077bf77b8611",
-    "8de63cc8-9085-4459-94b3-79aadb14e149"
+    "a2ef2ccd-bcd8-4a00-8ef0-077bf77b8611"
   ] },
   "imersao-azul": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "56be23a9-6064-4fa5-9c5e-10d5ee9cba0c",
@@ -560,8 +533,7 @@
     "328c643e-9b87-4ad6-8736-d5d8bd04d2f3",
     "e8e9d341-7bae-4eac-8ee1-3fe15a5020b6",
     "2894da4f-0c2c-4c33-bcd2-deefa44fd072",
-    "7fec9457-ad3f-4a2a-a9aa-4294957edaf4",
-    "3face0c6-a8a6-49cf-9a0f-08f718acb7e9"
+    "7fec9457-ad3f-4a2a-a9aa-4294957edaf4"
   ] },
   "impactae": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "17a3e1eb-7028-4c30-a5c6-fcef0b333a2c",
@@ -591,7 +563,6 @@
     "6c229c01-4531-4f2d-a008-5e0a8ac4ece6",
     "7a13e7f5-46ee-4170-b16d-ba6b389b9f0e",
     "fe1b376f-28de-49f3-9da2-f23c45bf5dd8",
-    "1888f38e-b673-4cfe-b883-74b21921a215",
     "1d270787-f010-4c67-8dca-405d5c4c1570",
     "3e937048-7357-4a94-bc72-5f7b98f27748",
     "2aa61ff7-0d20-4093-a4bf-3c68312b8498",
@@ -600,14 +571,14 @@
   "instituto-sdw": { "area": "ENGENHARIAS", "pesquisadores": [
     "97e3c0d2-cff6-48f1-ab86-d1b24d628c3b",
     "e707a770-7561-449c-8775-d5b702f92b78",
-    "4d291df1-8e04-43bd-85af-51cfad5d438d",
     "86ca3fe4-dd55-4aa4-83df-355ee27a3ec1",
     "bc6ed929-b464-4d8b-98ac-03c4887a36a2",
     "f1ee1372-3929-43ec-9098-7e64cc4d738b",
     "0e3acb0d-a508-4aca-baba-b1dfdaa64f36",
     "05b3ce6f-514d-4828-8f61-669d29b26958",
     "779a6a1b-92af-4afa-b208-9f06db3b2107",
-    "bd4cbdd2-551c-41ed-97d6-9c51d73be57e"
+    "bd4cbdd2-551c-41ed-97d6-9c51d73be57e",
+    "ad23a19c-12af-4502-a61c-844bedb5f22f"
   ] },
   "itech": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
     "6f3261f0-beb8-4e26-8345-f8353bb5d06d",
@@ -618,8 +589,8 @@
     "664e91be-bb2d-44f9-a1af-0d77d5d03819",
     "d284fe04-0fbf-4dee-9c1c-3b9abe7f6476",
     "d6b5f22e-8a94-4016-8673-86dd0ffe29ce",
-    "91058abd-d4e2-49e4-b500-a3d348dcde50",
-    "b56d695b-38dc-492a-a6b4-f38a087eac74"
+    "b56d695b-38dc-492a-a6b4-f38a087eac74",
+    "7819c452-d289-4541-ab53-e500a6e412c6"
   ] },
   "k-tech": { "area": "ENGENHARIAS", "pesquisadores": [
     "26582192-d52d-41b6-bb3e-b4374d2fed96",
@@ -627,26 +598,24 @@
     "df6f9732-c812-4788-bacb-510d08b5368c",
     "bbc488dd-afec-4265-a53e-0d6c0019876c",
     "a50b9e44-a099-4b45-9a78-11b45c766fed",
-    "9255305c-51ff-45cc-b3aa-8fe33cdf9cb1",
-    "1ff929d7-6b0e-4b3b-a228-a2a30fb378dd"
+    "9255305c-51ff-45cc-b3aa-8fe33cdf9cb1"
   ] },
   "kaello": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "3aa7e0b3-7093-4605-8a69-0e0bc7d5b972",
     "6fd6c913-69ac-45b8-8262-941d7aba9a6b",
-    "c1a72d37-abc7-48a0-8505-2fa555768bde",
-    "63c0d510-9098-4607-97b4-59faadcf67b7"
+    "c1a72d37-abc7-48a0-8505-2fa555768bde"
   ] },
   "kontulari-tecnologia-ltda": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "ff5ae36f-3977-4bd0-82a7-bfc3ba947e96",
     "af6a8381-a0fa-4ccd-b9d4-dc64737f36c2",
-    "8685cd07-2cb7-46fd-8f4b-1dca04175b5a",
     "f2172d20-8125-4ce7-89fd-bb78e326a17d",
     "3de92a9c-6241-4446-8446-77d48174bada",
-    "19b2d62a-4103-428e-99a3-fbab04ec3e71",
     "dd70daac-ac1b-4971-9d09-05574c4a00ad",
     "c3b048a6-4216-48cc-9180-544139e730f3",
     "7e60a314-466a-4417-a8d0-d4eab8902505",
-    "7cf5899a-bfe4-4c51-9f74-f6dc80751ab1"
+    "7cf5899a-bfe4-4c51-9f74-f6dc80751ab1",
+    "78da6339-419c-4d3c-bde2-dcf286f8841d",
+    "9ae53964-4cc2-40c2-b514-2604c1ede3bb"
   ] },
   "lead-ia": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "c2b347ac-f783-4210-9bbd-516fc454d055",
@@ -689,31 +658,28 @@
     "43599945-1c36-4719-9da2-08de4e618b0f",
     "97e3c0d2-cff6-48f1-ab86-d1b24d628c3b",
     "e07ec4fb-6171-4a55-ae28-aa266df9949a",
-    "38249351-a2d4-4869-90bc-05322e6099c7",
     "3bb83fdb-8ef8-4a85-8801-aa70faae792b",
     "09814ac7-4d53-4d52-9a28-85ab4a72b45a",
     "38f6373c-4adf-4f77-b358-695d3eebb278",
     "4dce59c3-f3a9-4c9f-99c3-5db32a1ca665",
-    "ced62ca5-4fdf-421f-a483-3350fa792160"
+    "ced62ca5-4fdf-421f-a483-3350fa792160",
+    "25da5bb7-d00c-4cd4-b8bf-18f857be66cb"
   ] },
   "made-in-rudado": { "area": "CIENCIAS BIOLOGICAS", "pesquisadores": [
     "10e8d28b-881e-49c9-8274-26ad10f04820",
     "9a2072c1-eff9-4988-8c7c-4c281c1f8571",
     "9eb416e8-49a5-4e3f-98e0-b9ca8e368679",
     "7f0a257f-b16d-4fc8-9bae-59bd374b002a",
-    "f940dbbf-b8d9-426b-87c0-f1448b4b3a2a",
     "a786a998-7c16-43cf-943a-48a4c43e1f29",
     "26e92f9f-88dc-4d15-948c-559cedefeb37",
     "8c4aa577-ab55-4a9a-a048-b2093646adb5",
-    "1db3d309-b736-40a6-a8fa-93210d864c11",
-    "e8134db3-e50c-4cc6-9421-e050e81041a6"
+    "e8134db3-e50c-4cc6-9421-e050e81041a6",
+    "a6692111-baf9-4c3f-a915-d68631d1bdf9"
   ] },
   "maker-lab-3d": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "daaf29a3-7b1a-4622-9150-c322c54489ba",
-    "5657ba2d-6a4a-4984-8412-29474e03b8b3",
     "3eb3b7e3-8b40-49f6-8059-9cd2161b76e2",
     "708ddf3f-99ea-428d-9a39-2272937cfc35",
-    "8120b461-ff96-4815-a1ab-5b5e7e21fedc",
     "375ad6c7-685a-4123-9621-0d25218d3aae",
     "a4e31c5b-bb97-411b-9a70-502bf8a4b105"
   ] },
@@ -724,22 +690,19 @@
     "4ad47784-6d8c-4012-8c80-f622f3e49df3",
     "ec2a3922-d802-478a-814f-1aa558359c06",
     "8972684f-98ba-4fd2-95b2-be117397982a",
-    "179a037b-e2d2-4281-b018-24184f78faba",
     "42ab0527-eea6-4628-82a1-1182f13ca326",
     "17caba8b-fd17-4109-accf-16b8ce8c47e2",
-    "37049706-ee03-4878-b1ae-36563ea243f5"
+    "37049706-ee03-4878-b1ae-36563ea243f5",
+    "3142d6ac-b797-4607-b9dc-a85cf1167893"
   ] },
   "marargila": { "area": "CIENCIAS BIOLOGICAS", "pesquisadores": [
     "73857bcc-bd32-4f65-be2f-96ffda6018d3",
     "93413e27-799e-429c-b092-aab49d18ad32",
-    "275c71fc-29a4-4f3c-8ef0-0eb58500f147",
     "9eb416e8-49a5-4e3f-98e0-b9ca8e368679",
     "9783af33-5135-43b5-be54-5ed510fdd8e0",
     "a6692111-baf9-4c3f-a915-d68631d1bdf9",
     "db9df418-b8f3-4355-8298-a86189a2c176",
-    "8c4aa577-ab55-4a9a-a048-b2093646adb5",
-    "1db3d309-b736-40a6-a8fa-93210d864c11",
-    "c1fccf2d-9100-4279-b6f0-35eb97d74c7a"
+    "8c4aa577-ab55-4a9a-a048-b2093646adb5"
   ] },
   "meper-inova-simples-i-s": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "715d389e-fab7-4695-8476-38c4985230ee",
@@ -747,14 +710,11 @@
     "0a6c6971-c2ec-40cb-82f9-d6403f265345",
     "3c1be203-902a-47af-b04e-45bc5df140e5",
     "f1ffd9cf-eb27-4c80-8573-dac0b615f0e9",
-    "8120b461-ff96-4815-a1ab-5b5e7e21fedc",
     "1c08adf4-1611-41d4-baa6-3ead0f499e61",
-    "6fd08ab4-3eff-4377-9ffe-386462ef9cbc",
-    "fd508dbb-7888-4881-9f63-6ef7139e15c7"
+    "6fd08ab4-3eff-4377-9ffe-386462ef9cbc"
   ] },
   "milieco-moda-que-transforma": { "area": "ENGENHARIAS", "pesquisadores": [
     "cf432050-49b9-494a-8134-5e8bb185183f",
-    "40a4544a-efb1-4f25-b714-5b6e4effa1e9",
     "af85e741-a6d2-4d0e-9b00-42d51874b2b8",
     "09814ac7-4d53-4d52-9a28-85ab4a72b45a",
     "38f6373c-4adf-4f77-b358-695d3eebb278",
@@ -767,7 +727,6 @@
     "a00069d7-8e08-45ef-9b07-78fa6c7715e3",
     "b6b8eee5-e6cf-4d1c-a0ef-695be0cce1fc",
     "7389ad70-5e17-4d5b-8fab-835fbf06a0e6",
-    "64367aeb-c6f6-4f38-9597-15cb1d1b221d",
     "dd4ef681-745f-4092-b530-649e9bce4638",
     "722728ff-4c79-4766-a9c0-fe352b55931d",
     "d21e9f8a-559c-4f1b-b159-31c777dde10b",
@@ -783,7 +742,6 @@
     "dc963783-ac37-4d5d-9a0d-72cff4f5b006",
     "a511c80b-45d3-4590-99e4-700a9100d7a5",
     "5a7bc1b6-7599-4ae1-9ad0-2c9db716507a",
-    "969b1374-f803-446e-a6c1-cb0b22ab18c4",
     "f33e9d15-fac5-4176-9696-aa6bcb40b071"
   ] },
   "moradia-legal-geosmart-fiscal-govtech": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
@@ -792,7 +750,6 @@
     "e5452e9b-92aa-4f04-8402-69e26781b27e",
     "7937bcfd-b8a9-4277-b021-c84fdba06b4c",
     "a58ee06d-99de-44bc-95e1-bbbb1ca98ca9",
-    "f0ebae0b-6a1f-4fae-98aa-c49888c788b9",
     "d1badf9d-58c5-44cf-814e-f3fc3d6f1dec",
     "3f5f66a1-6c0b-47e9-816c-6a3d52e8042d",
     "bbac6054-fa01-4d06-a2a2-ba873dddfe08"
@@ -835,11 +792,11 @@
     "37caee0e-cc76-4c21-8f44-9615408b9b12",
     "89f518cc-2f63-46ba-a109-b315e2bb84ba",
     "3bb83fdb-8ef8-4a85-8801-aa70faae792b",
-    "2d036c52-a29e-4e9e-a130-8efe70bcfddc",
     "59d0b899-6894-4d84-ac11-066994bbc71f",
     "779a6a1b-92af-4afa-b208-9f06db3b2107",
     "4dce59c3-f3a9-4c9f-99c3-5db32a1ca665",
-    "25da5bb7-d00c-4cd4-b8bf-18f857be66cb"
+    "25da5bb7-d00c-4cd4-b8bf-18f857be66cb",
+    "4fdea7a8-aafe-477d-8be8-895a2e8042ee"
   ] },
   "nib-nucleo-de-inovacao-bim": { "area": "ENGENHARIAS", "pesquisadores": [
     "ebffac7f-4458-4227-8918-3082c8e25635",
@@ -859,15 +816,13 @@
     "8f716f3c-73f7-4452-9dce-0737e09ee7bd",
     "88f33b6a-068d-4258-8d03-7846d66c7f5c",
     "085b0d9b-48f9-43fd-a1d5-f43d0d5f66ff",
-    "2f9abcd9-f51f-4cde-bcb5-f172749de421",
-    "45e28a6e-5d95-493e-a87d-10d037b602a0"
+    "2f9abcd9-f51f-4cde-bcb5-f172749de421"
   ] },
   "ocean-ride": { "area": "ENGENHARIAS", "pesquisadores": [
     "1343b6b7-60b2-47dd-a8fe-18c867b8cd8f",
     "e707a770-7561-449c-8775-d5b702f92b78",
     "7fd502de-8f3c-4324-a5aa-a6f2e8782b91",
     "8f620f81-48de-4ace-9b0c-753cd0c3e017",
-    "12e16003-4bdc-405b-baa0-05f7b5211dd3",
     "abdd1ad5-6f2a-4636-910e-e65094f6f62e",
     "8af2d1f2-5aae-4f30-a2a9-b6d894b47c39",
     "20122174-663f-4b2c-bbeb-7a873e5a44b8",
@@ -877,7 +832,6 @@
   "officeless": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "91e8cfa1-19d1-4ff1-a7e9-a81ab10fe588",
     "05bac23c-c192-4e40-bc92-f24ed7923f7b",
-    "2ccd0f59-4c87-4ec9-a9cc-a37d407f6515",
     "2c4d88f4-f55d-4cea-aac0-dde2bffa8507",
     "b7e10e98-ea16-43a3-8fb8-7d282eb66b22",
     "34752637-f5b3-477c-9f82-97546b9d921f",
@@ -912,8 +866,7 @@
     "4945d3c0-c79b-47b9-b20d-8d5915c223bc",
     "9edcd1b7-d8fa-4a59-bcbf-0428340d81d5",
     "7c26edf3-93f1-4767-838f-d65b6913d9ed",
-    "372cf8f7-d828-4f6d-b830-1048255186c6",
-    "f2501ad8-7a64-4a18-bf40-229243cc1c54"
+    "372cf8f7-d828-4f6d-b830-1048255186c6"
   ] },
   "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia": { "area": "ENGENHARIAS", "pesquisadores": [
     "2eb26999-81d0-4fb8-b2ca-a722bff46cfa",
@@ -928,13 +881,13 @@
     "7e257d55-92e0-46c3-b9f4-15301de009ec",
     "b2c06a85-d068-4adf-9e10-2b9b0da9e5f7",
     "2c634c76-5bf1-4708-92ec-f061efa547f2",
-    "eaa79b2c-22e7-40d0-8a5d-c570b0e05c8b",
     "b767f268-f506-4e3b-89e4-523ecf5702f1",
     "9b915276-e7d8-4cfc-a143-d8fdea60ad5e",
     "ad55e2b1-3912-48d4-a633-c65acb4ff3a7",
     "45ae839b-4c45-4fa5-8394-af962d2fc308",
     "92a191d1-f646-499a-bf19-80fc8de3c619",
-    "42e149b8-df7d-4dcf-868d-220ccb75ffcb"
+    "42e149b8-df7d-4dcf-868d-220ccb75ffcb",
+    "77c22755-0b20-4967-9b76-4b848f9a666e"
   ] },
   "points": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "69d4649f-2974-48c2-8cf7-47f3a8d47bd2",
@@ -946,7 +899,7 @@
     "5c71e1f1-8399-4b99-a668-e49a88574b5e",
     "77aac8dc-201f-46b4-924e-4cddeca80d81",
     "fdfbcfac-55b8-4075-9bba-9f59ece0b4d0",
-    "7ad41194-2d73-4702-9040-a1e0f265cf5b"
+    "c461b2fa-4f30-44ca-8638-98670a61d29d"
   ] },
   "praticonfe": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "ebd6a51c-e7c2-456b-8b71-eed8954035fd",
@@ -975,20 +928,16 @@
     "ae2cba60-db84-429b-9b78-17725abaa842"
   ] },
   "previta": { "area": "CIENCIAS DA SAUDE", "pesquisadores": [
-    "a2b1c289-e3b2-4580-ad2f-3e6cb4ac3d53",
     "02dfcab4-4594-4905-a8f6-24c3fef823ac",
     "41162d60-4699-499a-b5a3-c184b3117469",
-    "d3bf5584-1f9f-416e-b961-2226bd4c213a",
     "93074b17-4c49-49e3-9448-3ec4d296ce3f",
     "82339f0e-f25d-4563-9cff-e9732586b394",
     "44d0d279-b6c3-4e3f-bfe8-570c99866c4b",
     "071382a0-06ee-409c-902e-fc19515afe91",
-    "79f0d561-e3d2-4315-8a97-15f248d7437f",
-    "e0dfb818-cfc0-406d-b87b-a1650e25a078"
+    "79f0d561-e3d2-4315-8a97-15f248d7437f"
   ] },
   "prolytiq": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "1419142f-b294-4269-9b3a-76f6356bf014",
-    "0a41325d-ee12-4b0a-b274-4127f0582ab2",
     "30b9753e-a5df-41aa-abe8-d2e733e03314",
     "6acbadfe-eeef-486c-8658-e65b5b21b040",
     "6bc14484-c26e-4e8e-9f75-250b106e9108",
@@ -996,19 +945,20 @@
     "e498f711-543d-4569-b85a-2c48853473f8",
     "58477526-effa-45f0-a145-a260e8229671",
     "f1addcad-9ac4-4ac1-94b5-931b40e764ff",
-    "c37ae0bb-3dad-4000-905e-1eca8aab61a1"
+    "c37ae0bb-3dad-4000-905e-1eca8aab61a1",
+    "5eee2bd0-74f4-4adc-99f5-34d7ba949073"
   ] },
   "pronto-afeto": { "area": "CIENCIAS DA SAUDE", "pesquisadores": [
     "9eb4ad90-f58f-40f5-bff4-545bbc01a444",
     "8d205bf5-3409-4a47-9e23-33bbcf333996",
     "3cbc16f1-a32e-4317-8bf1-d29ebcdd5d1d",
-    "9847f945-3080-48c1-b2aa-f88448e6b812",
     "610aa324-2ea2-49ee-a94c-4121f31be2d0",
     "41eb3446-cee0-43d5-9a6b-3b426161518b",
     "bca43c36-02c1-4ea3-9bd9-6617226f6149",
     "7ff2b3b7-92b5-4c65-ba13-9437f39c1f99",
     "66f5a64b-6f45-4fe4-ade5-4de7a0085d89",
-    "483915a1-00ec-4cb2-b205-4408005a6553"
+    "483915a1-00ec-4cb2-b205-4408005a6553",
+    "0c082705-f950-401e-bbe9-65112390dc89"
   ] },
   "puba": { "area": "CIENCIAS BIOLOGICAS", "pesquisadores": [
     "d29b58b7-fb21-4ce0-ad2e-015f6e928d0f",
@@ -1016,23 +966,23 @@
     "38b49315-c8ed-4378-9213-90be4c2cec06",
     "a0ecdf3e-aac9-4f64-b251-8dc35b1ed8aa",
     "8d8beae1-550f-4de1-aaac-4cfef4607795",
-    "2353bab7-98d1-45c6-813e-f90cdad091cf",
     "5856e28a-4d8c-4aca-acc1-7a9b05d3a80f",
     "75fd7edc-d91d-4ad9-bc14-9bcf027a3f7b",
     "00a2c9ac-0cbe-4e79-9d94-f104729ea536",
-    "6482d696-b694-4df5-be2e-026b22836075"
+    "6482d696-b694-4df5-be2e-026b22836075",
+    "bc8d4461-2209-411d-9d6b-238cb4e0e7d5"
   ] },
   "qlife": { "area": "CIENCIAS DA SAUDE", "pesquisadores": [
     "9eb4ad90-f58f-40f5-bff4-545bbc01a444",
     "202d8a1f-31c8-4c4d-8f71-819fa1b30607",
-    "3ad69a59-afbf-4a75-8be4-8cdfc0f01d08",
     "8d205bf5-3409-4a47-9e23-33bbcf333996",
     "f2ea86e9-6981-4a73-a535-465b92e3547d",
     "a604067e-c369-440a-afb9-c95c1af302dc",
     "41dbec38-e807-44ce-9268-bbc6561fb51c",
     "e814a6a9-2388-4e4f-9f29-88cb3eb907e4",
     "bca43c36-02c1-4ea3-9bd9-6617226f6149",
-    "0ecc9577-f3ad-4ee2-b583-e299531000d5"
+    "0ecc9577-f3ad-4ee2-b583-e299531000d5",
+    "49471a83-850e-4ec9-a90c-d3d44d863663"
   ] },
   "quero-ser-interprete": { "area": "LINGUISTICA LETRAS E ARTES", "pesquisadores": [
     "fc1a12e1-6683-4872-880e-c7637e8970cf",
@@ -1049,14 +999,12 @@
   "qugem": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
     "3c34b2ed-7f34-4f03-b066-f816fbcc90b9",
     "55998b91-9f22-4fd1-9203-d15554696286",
-    "30dda6a8-cc93-4c31-adee-dc07a44f3dd5",
     "73a1f19c-c374-43e0-b22c-79761372b86c",
     "04707b19-58e1-46e3-8d60-0ce8768dfb1c",
     "e0927389-8f33-4b3c-8762-549f419d7c07",
     "f654b7f4-ddc6-4ac1-8326-9c6226fcc05e",
-    "49a68a6e-020a-46b0-9dd3-2522dc69c78c",
-    "0855e1a6-6169-4cb4-b53b-589606d84951",
-    "164f35c0-7a28-4d81-a94a-e2e73b392f66"
+    "164f35c0-7a28-4d81-a94a-e2e73b392f66",
+    "f1c0f4ad-87f5-4163-ad96-5fb0aac37ecb"
   ] },
   "raiz-brasil-agro": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
     "983ee64f-228b-4624-9b5a-6f81aff2879e",
@@ -1068,7 +1016,7 @@
     "dbe9bb4b-e342-438b-b911-56cd4491134d",
     "8ef08602-b3ad-45f6-9a35-839ae3d2e761",
     "68cd1dae-a521-4b1f-aaa7-71fceee96dba",
-    "5bbf7e6b-a255-4033-a9e1-b8fd3698e062"
+    "43b3052c-adc8-4885-afba-255601b6c0fe"
   ] },
   "recicla-valor": { "area": "ENGENHARIAS", "pesquisadores": [
     "45b8be09-9357-4c1e-927e-bfafccad7808",
@@ -1094,11 +1042,8 @@
   ] },
   "room-connect": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "5d74b521-d393-4574-a030-e129ad43a94a",
-    "93512055-ce61-4284-b9ca-8d72aae786bc",
     "fba30879-8847-43a4-9c32-415c79d097fa",
     "8f6908c5-f63c-48d5-97eb-bd84e7475b5f",
-    "0976233b-4f22-402e-b54f-7d00603ce4b3",
-    "c972faa1-4f23-489b-bee5-74a58133819e",
     "cab2467d-1e79-4c80-9fad-dd0a0a7a30df",
     "12b8e5f2-b474-479d-828f-b836b7bf514c",
     "78da6339-419c-4d3c-bde2-dcf286f8841d"
@@ -1107,14 +1052,10 @@
     "dd75f684-44bb-410a-bb7e-090fa4221b5b",
     "4cdffa4c-0b45-451e-84e1-dc266aaf4934",
     "25497822-3730-46f8-b189-cf76b2fff600",
-    "0e85b910-cbe3-4a3d-ae9f-70e99837f53d",
-    "b1086b86-dec2-4ab7-983b-35d9baa32c0e",
-    "c0221ef5-030f-4906-af02-7652d06351cb"
+    "0e85b910-cbe3-4a3d-ae9f-70e99837f53d"
   ] },
   "rsbuild-inovacao-corporativa": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "2631ae68-114f-4c26-9d35-9e783e177b7a",
-    "5aac2fef-7801-4f86-bf2d-6f98d8d3e947",
-    "9f5f3088-549d-4587-9ecf-afea951f6041",
     "361598f0-1e6b-4f4f-9495-b94c2878a647",
     "10edfbd4-5ac0-4eeb-8c7c-4189641f0b8f",
     "40e3ab3e-daa2-46b9-ae23-61a60a693436",
@@ -1134,7 +1075,6 @@
   "san-mielle-hidromelaria": { "area": "CIENCIAS AGRARIAS", "pesquisadores": [
     "bfeff50b-39c6-4475-90f2-3ff2b93bad61",
     "a0ecdf3e-aac9-4f64-b251-8dc35b1ed8aa",
-    "06103f5f-1bb0-47a3-95d8-d1d4e3746e0d",
     "e9d05683-7cc9-42cc-bdff-2c160aff4175",
     "b06caef4-6a7f-4ba7-8798-b51e12cb8dc9",
     "b78b5e9b-e97e-4270-961e-60b70f1b1223",
@@ -1170,7 +1110,6 @@
     "e079ac54-0949-4f1f-910e-9e8f29303e97",
     "085b0323-a4f9-4e37-ace9-91cc6da82853",
     "757f6a39-c77c-4a26-9237-571f41892c68",
-    "40a4544a-efb1-4f25-b714-5b6e4effa1e9",
     "20a36f4f-fb95-4b45-b84e-da49408ecbdb",
     "6b094875-b8bd-4fd1-b522-900ee233819d",
     "560b0f1f-6941-401f-ad3b-6fc7fe387ffa",
@@ -1184,13 +1123,11 @@
     "dd2fe840-7a24-4387-b8d0-461a1f5127f5",
     "43b3052c-adc8-4885-afba-255601b6c0fe",
     "e2486842-ab75-40d4-857e-7cb038a081f8",
-    "7819c452-d289-4541-ab53-e500a6e412c6",
     "fcea8bda-a831-451e-b865-b237b420dad1",
     "510e0657-a05c-4c2a-8371-e2448548ed06",
     "0c5610e9-6c89-4d81-8895-efb4c46757be"
   ] },
   "tap-ia-inova-simples-i-s": { "area": "CIENCIAS EXATAS E DA TERRA", "pesquisadores": [
-    "8f649ee8-1050-4089-9968-37d23ae4db99",
     "bd8def4d-2ff8-4807-bcc8-271da55fb29e",
     "2d33dfd3-01f3-4eeb-9020-c04a6c4a858b",
     "091efc4e-e251-4614-ba4c-2ecf55b16564",
@@ -1206,12 +1143,12 @@
     "37bb2d10-0ed9-41cd-9009-45eedcf375d4",
     "f0156e47-ef06-4150-9457-86658e403015",
     "04b64bc7-b67b-4bd8-9df5-1ff4713dbdab",
-    "d3bf5584-1f9f-416e-b961-2226bd4c213a",
     "886869ad-b94a-4a29-909e-4124e9a8b199",
     "82339f0e-f25d-4563-9cff-e9732586b394",
     "93074b17-4c49-49e3-9448-3ec4d296ce3f",
     "4465e003-c0eb-4510-a335-bf0be50f97b8",
-    "4ad74b7b-0434-4ab0-97e7-1fe0bf6d2d8c"
+    "4ad74b7b-0434-4ab0-97e7-1fe0bf6d2d8c",
+    "dad8eb3d-bcf1-4b60-a926-df5cf0cd7feb"
   ] },
   "trilha-i": { "area": "CIENCIAS HUMANAS", "pesquisadores": [
     "09cccbc3-f0ec-4ebc-a76d-16f4b8b25e13",
@@ -1221,7 +1158,6 @@
   ] },
   "tunero": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "471b8170-c5fb-4b4d-80fe-e0c65944ece4",
-    "e0940813-333e-41cc-abbc-6b1874c28070",
     "25497822-3730-46f8-b189-cf76b2fff600",
     "38a1f032-7a17-4d7c-a183-9665dcdf5d41"
   ] },
@@ -1242,10 +1178,10 @@
     "4df9b5c5-8bf2-4aa8-963d-bee1ab15f0e3",
     "05194ac0-2c6f-4b34-8124-cd99998d266d",
     "c9167cfd-15f2-4df3-83a0-5b7277190084",
-    "347db592-200e-4eb0-b295-bc6e895e4d7a",
     "cf54134a-1a4c-4647-a8b6-c4bb9db75ba2",
     "5014086e-672f-4d6c-b766-c02179fdbcdd",
-    "4214c0fe-80a6-46cb-a0e8-0f6e505fd0e9"
+    "4214c0fe-80a6-46cb-a0e8-0f6e505fd0e9",
+    "eac1a387-cd2a-464c-b932-c7dfdd9cfa49"
   ] },
   "uze-collection-center": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "5c78be09-1d3a-40e0-b4d1-51e8530b44de",
@@ -1266,20 +1202,18 @@
     "ac841ac3-44a6-4621-925f-931adfe587c2",
     "031b06bb-ad47-477c-af1c-c5b44dcd4a2b",
     "04970a55-9736-4543-ad73-a8c87b3e9ff4",
-    "f3605838-c676-4772-aa5c-95ae848ab913",
     "af519503-d4ab-4046-8bd6-324d103c480c",
-    "b4277824-0afa-4312-9233-6c5d92ba45fb",
-    "efa4ef44-e7bd-4ac4-85a6-ac4db037a7d0"
+    "efa4ef44-e7bd-4ac4-85a6-ac4db037a7d0",
+    "7ca00a96-ad0d-4eb5-bb33-e3f37c47dded",
+    "48198288-6f80-441b-8b7d-b46b8d27876f"
   ] },
   "vetor": { "area": "CIENCIAS SOCIAIS APLICADAS", "pesquisadores": [
     "8a593b37-46a5-4d74-9b9b-d66edf52ea7c",
-    "9f5f3088-549d-4587-9ecf-afea951f6041",
     "978650de-3bf4-477f-9718-017aab97d823",
     "4945d3c0-c79b-47b9-b20d-8d5915c223bc",
     "402bf421-fc22-4f3c-90b5-cf9bb1a862c4",
     "c3b048a6-4216-48cc-9180-544139e730f3",
     "7c26edf3-93f1-4767-838f-d65b6913d9ed",
-    "c972faa1-4f23-489b-bee5-74a58133819e",
     "7c8e08e7-13c1-4cfb-b818-4f4ad0955911",
     "5890c27d-dd2b-4e45-b224-a8b4f201263f"
   ] },
