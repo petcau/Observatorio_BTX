@@ -287,6 +287,12 @@
         ${logoMarkup(item, "startup-profile__logo")}
       </div>${BTX_FRAME_DECOR}<p class="startup-profile__side-title">Startup</p></section>
       ${item.cidade ? `<p class="startup-profile__city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="sr-only">Cidade: </span>${escapeHTML(item.cidade)}</p>` : ""}
+        <div class="startup-profile__more">
+          <h2>Conheça também</h2>
+          <div class="startup-profile__others">
+            ${others.map((other) => `<a class="startup-mini" href="${profileURL(other)}">${logoMarkup(other)}<strong>${escapeHTML(other.nome)}</strong></a>`).join("")}
+          </div>
+        </div>
       </div>
       <section class="startup-profile__info">
         <div class="startup-profile__about-box">
@@ -296,12 +302,6 @@
           </div>
         </div>
         ${researchersMarkup(item)}
-        <div class="startup-profile__more">
-          <h2>Conheça também</h2>
-          <div class="startup-profile__others">
-            ${others.map((other) => `<a class="startup-mini" href="${profileURL(other)}">${logoMarkup(other)}<strong>${escapeHTML(other.nome)}</strong></a>`).join("")}
-          </div>
-        </div>
         <div class="startup-profile__controls">${controls}
         </div>
       </section>
