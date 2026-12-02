@@ -3152,7 +3152,7 @@ body.internal-page .numbers-hero__lead {
 @media (min-width: 900px) {
   html[data-layout="landscape"] .startup-profile {
     min-height: calc(100vh - 150px);
-    grid-template-columns: minmax(288px, 32%) minmax(0, 1fr); /* coluna da logo do tamanho do quadro */
+    grid-template-columns: min(32%, var(--logo-size, 32%)) minmax(0, 1fr); /* coluna da logo do tamanho do quadro */
     padding-bottom: 46px;
   }
   /* mesma altura do bloco ao lado (nome + diferencial), medida no startups.js */
@@ -3293,7 +3293,11 @@ html .startup-profile__side.btx-frame { position: relative; }
   }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__logo { height: auto; min-height: 140px; }
   /* quadrado: a coluna da logo tem a largura do quadro (32% do painel, sem passar de 80% da altura) */
-  html[data-layout="landscape"] .startup-profile--panel { grid-template-columns: min(32%, .8 * (100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px) - 2 * clamp(8px, 1.4vh, 16px))) minmax(0, 1fr); }
+  html[data-layout="landscape"] .startup-profile--panel {
+    grid-template-columns: min(32%, .8 * (100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px) - 2 * clamp(8px, 1.4vh, 16px)), var(--logo-size, 32%)) minmax(0, 1fr);
+    width: 86.5%; /* como o painel do pesquisador */
+    margin-inline: auto;
+  }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { min-height: 0; gap: clamp(12px, 2vh, 24px); }
 }
 
@@ -3555,7 +3559,7 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
    Desloca metade da faixa do QR; se a tela for estreita, para 16px antes dela.
    6.75% = sobra de cada lado do painel, que tem 86.5% da largura. */
 @media (min-width: 901px) and (pointer: fine), (min-width: 1367px) {
-  html.finder-open[data-layout="landscape"]:not(.is-handheld) body[data-page="perfil"] :is(.profile-land__panel, .paulo-profile__controls) {
+  html.finder-open[data-layout="landscape"]:not(.is-handheld) body[data-page="perfil"] :is(.profile-land__panel, .paulo-profile__controls, .startup-profile--panel) {
     position: relative;
     left: min(
       var(--finder-panel) / 2,
