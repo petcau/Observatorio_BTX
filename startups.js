@@ -282,9 +282,12 @@
 
   function profileMarkup(item, others, controls, className = "") {
     return `<article class="startup-profile${className}" aria-labelledby="startup-name">
+      <div class="startup-profile__side-box">
       <section class="startup-profile__side btx-frame"><div class="btx-frame__inner">
         ${logoMarkup(item, "startup-profile__logo")}
       </div>${BTX_FRAME_DECOR}<p class="startup-profile__side-title">Startup</p></section>
+      ${item.cidade ? `<p class="startup-profile__city"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="sr-only">Cidade: </span>${escapeHTML(item.cidade)}</p>` : ""}
+      </div>
       <section class="startup-profile__info">
         <div class="startup-profile__about-box">
           <h1 id="startup-name" class="startup-profile__band" tabindex="-1">${escapeHTML(item.nome)}</h1>

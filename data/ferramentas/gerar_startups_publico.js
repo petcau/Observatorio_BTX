@@ -5,7 +5,7 @@
  * Entrada:  data/startups.csv + assets/startups/logos/manifest.json   (uso interno)
  * Saída:    data/startups_publico.json + assets/startups/publico/     (usados pelo site)
  *
- * Só saem os campos autorizados: nome, diferencial, site e logo.
+ * Só saem os campos autorizados: nome, diferencial, cidade, site e logo.
  * A lista sai em ordem alfabética e os logos são renomeados, para não revelar o ranking.
  *
  * Como rodar (na pasta do projeto):
@@ -89,6 +89,7 @@ fs.mkdirSync(LOGOS_PUBLICOS, { recursive: true });
 const usados = new Set();
 const startups = registros.filter((r) => r.Startup).map((r) => {
   const item = { nome: r.Startup, diferencial: r.Diferencial };
+  if (r.Cidade) item.cidade = r.Cidade;
   if (/^https?:\/\//i.test(r.Site)) item.site = r.Site;
   // confere também o nome: o ranking pode mudar entre uma versão e outra do CSV
   const logo = logos.get(r.Rank);
