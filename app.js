@@ -1841,7 +1841,7 @@
   function initializeFinderQueue() {
     const queue = document.querySelector("[data-finder-queue]");
     const list = queue?.querySelector("[data-finder-queue-list]");
-    if (!queue || !list) return;
+    if (!queue || !list || !IS_TELAO) return; // a barra do QR code só aparece no telão ativo
     let busy = false;
 
     const researcherName = (entry, index) => {

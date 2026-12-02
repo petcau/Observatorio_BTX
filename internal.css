@@ -3733,3 +3733,6 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box 
 /* a chave de troca automática (Descubra) fica entre o botão de tela e este botão */
 .site-footer > .auto-rotation-control:has(+ .telao-badge) { margin-right: 0; }
 .site-footer > .auto-rotation-control + .telao-badge { margin-left: 10px; }
+
+/* barra do QR code (Descubra): só no telão ativo (?telao=1) */
+html:not(.is-telao) .finder-drawer { display: none; }

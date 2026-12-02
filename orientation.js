@@ -90,6 +90,8 @@
     }
   })();
   root.classList.toggle("is-telao", isTelao);
+  // a barra do QR code (Descubra) só aparece no telão ativo
+  if (!isTelao) root.classList.remove("finder-open");
   document.addEventListener("DOMContentLoaded", () => {
     const footer = document.querySelector(".site-footer");
     if (isHandheld || !footer || footer.querySelector(".telao-badge")) return;
