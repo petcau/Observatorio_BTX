@@ -3080,8 +3080,8 @@ body.internal-page .numbers-hero__lead {
 }
 .startup-profile__band.startup-profile__band { max-width: none; }
 .startup-profile__band:focus { outline: none; }
-/* quadro da esquerda: só a logo, em formato quadrado */
-.startup-profile .startup-profile__side { align-self: start; aspect-ratio: 1 / 1; }
+/* quadro da esquerda: só a logo, em formato quadrado, com 80% da largura da coluna */
+.startup-profile .startup-profile__side { width: 80%; align-self: start; aspect-ratio: 1 / 1; }
 .startup-profile .startup-profile__side .startup-profile__logo { flex: 1 1 auto; height: auto; min-height: 0; }
 .startup-profile__about h2 { color: #6b2394; letter-spacing: .04em; text-transform: uppercase; }
 .startup-profile__about p { margin: 0; color: var(--btx-night); font-size: clamp(1.3rem, 1.2vw + 1.2vh, 2.2rem); font-weight: 650; line-height: 1.32; }
@@ -3247,8 +3247,8 @@ html .startup-profile__side.btx-frame { position: relative; }
     padding: clamp(8px, 1.4vh, 16px) 0;
   }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__logo { height: auto; min-height: 140px; }
-  /* quadrado: a largura não passa da altura do painel */
-  html[data-layout="landscape"] .startup-profile--panel .startup-profile__side { width: min(100%, 100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px) - 2 * clamp(8px, 1.4vh, 16px)); }
+  /* quadrado: 80% da coluna, sem passar de 80% da altura do painel */
+  html[data-layout="landscape"] .startup-profile--panel .startup-profile__side { width: calc(.8 * min(100%, 100svh - var(--topbar-bottom, 140px) - clamp(30px, 4.5vh, 48px) - 2 * clamp(8px, 1.4vh, 16px))); }
   html[data-layout="landscape"] .startup-profile--panel .startup-profile__info { min-height: 0; gap: clamp(12px, 2vh, 24px); }
 }
 
