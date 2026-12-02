@@ -3102,8 +3102,9 @@ body.internal-page .numbers-hero__lead {
 .startup-profile__side-box .startup-profile__more { margin-top: clamp(14px, 2.4vh, 26px); }
 .startup-profile__side-box .startup-profile__more h2 { margin: 0 0 10px; color: var(--btx-night); font-family: var(--font-display); font-size: clamp(1.1rem, 2vh, 1.45rem); }
 .startup-profile__side-box .startup-profile__others.startup-profile__others { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.startup-profile__side-box .startup-mini.startup-mini { height: auto; padding: 8px; flex-direction: row; align-items: center; gap: 12px; font-size: .95rem; line-height: 1.15; }
-.startup-profile__side-box .startup-mini.startup-mini .startup-card__logo { --name-max: .8rem; flex: none; width: 96px; height: 56px; padding: 6px; }
+.startup-profile__side-box .startup-mini.startup-mini { height: auto; padding: 8px; flex-direction: row; align-items: center; gap: 10px; font-size: clamp(.8rem, .55rem + .5vw, .95rem); line-height: 1.15; }
+.startup-profile__side-box .startup-mini.startup-mini .startup-card__logo { --name-max: .7rem; flex: none; width: clamp(64px, 30%, 96px); height: auto; aspect-ratio: 16 / 10; padding: 5px; }
+.startup-profile__side-box .startup-mini strong { overflow-wrap: normal; word-break: normal; hyphens: auto; }
 .startup-profile__city svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: var(--btx-orange); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 /* "Startup" em branco na faixa de baixo da moldura, no lugar dos traços decorativos */
 .startup-profile__side .startup-profile__side-title {
@@ -3155,7 +3156,8 @@ body.internal-page .numbers-hero__lead {
     padding-bottom: 46px;
   }
   /* mesma altura do bloco ao lado (nome + diferencial), medida no startups.js */
-  html[data-layout="landscape"] .startup-profile .startup-profile__side { width: min(100%, var(--logo-size, 100%)); }
+  html[data-layout="landscape"] .startup-profile .startup-profile__side,
+  html[data-layout="landscape"] .startup-profile .startup-profile__side-box .startup-profile__more { width: min(100%, var(--logo-size, 100%)); }
 }
 @media (max-width: 760px) {
   .startup-profile__others { grid-template-columns: 1fr; }
