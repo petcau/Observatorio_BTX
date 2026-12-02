@@ -3154,7 +3154,8 @@ body.internal-page .numbers-hero__lead {
     grid-template-columns: minmax(288px, 32%) minmax(0, 1fr); /* coluna da logo do tamanho do quadro */
     padding-bottom: 46px;
   }
-  html[data-layout="landscape"] .startup-profile .startup-profile__side { width: 100%; }
+  /* mesma altura do bloco ao lado (nome + diferencial), medida no startups.js */
+  html[data-layout="landscape"] .startup-profile .startup-profile__side { width: min(100%, var(--logo-size, 100%)); }
 }
 @media (max-width: 760px) {
   .startup-profile__others { grid-template-columns: 1fr; }

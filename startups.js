@@ -130,6 +130,14 @@
   const CAROUSEL_PAUSE = 8_000;
   let carouselTimer = null;
 
+  // O quadro da logo acompanha a altura do bloco ao lado (nome + diferencial); o CSS usa --logo-size em paisagem
+  function bindLogoSize(root) {
+    const profile = root.querySelector(".startup-profile");
+    const box = profile?.querySelector(".startup-profile__about-box");
+    if (!box) return;
+    new ResizeObserver(() => profile.style.setProperty("--logo-size", `${Math.round(box.getBoundingClientRect().height)}px`)).observe(box);
+  }
+
   function bindCarousel(root) {
     window.clearInterval(carouselTimer);
     const carousel = root.querySelector(".research-carousel");
@@ -270,6 +278,7 @@
     addTelaoButton(root, item);
     bindLogoFallbacks(root);
     bindCarousel(root);
+    bindLogoSize(root);
   }
 
   // Só aparece no celular/tablet, como no perfil do pesquisador; o envio fica no app.js
@@ -371,6 +380,7 @@
     addTelaoButton(root, item);
     bindLogoFallbacks(root);
     bindCarousel(root);
+    bindLogoSize(root);
     root.querySelectorAll(".startup-mini").forEach((link, index) => link.addEventListener("click", (event) => {
       event.preventDefault();
       onStartup(others[index]);
