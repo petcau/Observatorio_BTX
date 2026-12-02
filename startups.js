@@ -28,15 +28,6 @@
     return Math.min(1, 8 / longestWord, Math.sqrt(11 / name.length)).toFixed(3);
   }
 
-  // "https://www.exemplo.com.br/inicio" → "exemplo.com.br"
-  function siteLabel(site) {
-    try {
-      return new URL(site).hostname.replace(/^www\./, "");
-    } catch {
-      return "Site da startup";
-    }
-  }
-
   function logoMarkup({ nome, logo, fundo }, className = "") {
     // fundo: "escuro", "verde" ou a cor do fundo da própria imagem (ex.: "#001c32")
     const color = logo && /^#[0-9a-f]{6}$/i.test(fundo || "") ? fundo : "";
@@ -293,13 +284,14 @@
     return `<article class="startup-profile${className}" aria-labelledby="startup-name">
       <section class="startup-profile__side btx-frame"><div class="btx-frame__inner">
         ${logoMarkup(item, "startup-profile__logo")}
-        <h1 id="startup-name" tabindex="-1">${escapeHTML(item.nome)}</h1>
-        ${item.site ? siteLinkMarkup(item, "startup-profile__site", `<span><small>Visitar site</small><strong>${escapeHTML(siteLabel(item.site))}</strong></span><span aria-hidden="true">↗</span>`) : ""}
       </div>${BTX_FRAME_DECOR}</section>
       <section class="startup-profile__info">
-        <div class="startup-profile__about">
-          <h2>Diferencial</h2>
-          <p>${escapeHTML(item.diferencial)}</p>
+        <div class="startup-profile__about-box">
+          <h1 id="startup-name" class="startup-profile__band" tabindex="-1">${escapeHTML(item.nome)}</h1>
+          <div class="startup-profile__about">
+            <h2>Diferencial</h2>
+            <p>${escapeHTML(item.diferencial)}</p>
+          </div>
         </div>
         ${researchersMarkup(item)}
         <div class="startup-profile__more">
