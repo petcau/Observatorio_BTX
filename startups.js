@@ -289,7 +289,6 @@
         <div class="startup-profile__about-box">
           <h1 id="startup-name" class="startup-profile__band" tabindex="-1">${escapeHTML(item.nome)}</h1>
           <div class="startup-profile__about">
-            <h2>Diferencial</h2>
             <p>${escapeHTML(item.diferencial)}</p>
           </div>
         </div>
