@@ -3725,6 +3725,11 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box 
 .filter-chip.is-active { color: #fff; background: var(--btx-night); border-color: var(--btx-night); }
 .filter-chip.is-active span { color: rgba(255, 255, 255, .75); }
 
-/* rodapé do telão oficial (?telao=1): selo "Modo Telão" */
-.site-footer > .telao-badge { margin-right: auto; padding: 2px 8px; display: inline-flex; align-items: center; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: var(--btx-orange, #f76b07); border-radius: 999px; }
+/* rodapé (computador): botão "Modo Telão Ativo/Inativo" (?telao=1 / ?telao=0) */
+.site-footer > .telao-badge { margin-right: auto; padding: 2px 9px; display: inline-flex; align-items: center; color: var(--ink-soft, #5b5570); font: inherit; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: #fff; border: 1px solid var(--line, #ddd); border-radius: 999px; cursor: pointer; }
+.site-footer > .telao-badge.is-active { color: #fff; background: var(--btx-orange, #f76b07); border-color: transparent; }
+.site-footer > .telao-badge:focus-visible { outline: 2px solid var(--btx-orange, #f76b07); outline-offset: 2px; }
 .site-footer > .telao-badge::before { content: none; }
+/* a chave de troca automática (Descubra) fica entre o botão de tela e este botão */
+.site-footer > .auto-rotation-control:has(+ .telao-badge) { margin-right: 0; }
+.site-footer > .auto-rotation-control + .telao-badge { margin-left: 10px; }

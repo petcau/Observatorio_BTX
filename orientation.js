@@ -77,24 +77,38 @@
   window.addEventListener("load", updateTopbarHeight);
   apply();
 
-  // Telão oficial (?telao=1, fica salvo; ?telao=0 desliga — a mesma regra do app.js):
-  // o rodapé mostra "Modo Telão" ao lado do botão de tela
+  // Telão oficial (?telao=1, fica salvo; ?telao=0 desliga — a mesma regra do app.js).
+  // No computador, o rodapé tem o botão "Modo Telão Ativo/Inativo", que liga e desliga.
   const isTelao = (() => {
     const flag = new URLSearchParams(window.location.search).get("telao");
-    if (flag === "1") return true;
-    if (flag === "0") return false;
-    try { return localStorage.getItem("btxTelaoOficial") === "1"; } catch { return false; }
+    try {
+      if (flag === "1") localStorage.setItem("btxTelaoOficial", "1"); // grava também nas páginas sem o app.js
+      if (flag === "0") localStorage.removeItem("btxTelaoOficial");
+      return localStorage.getItem("btxTelaoOficial") === "1";
+    } catch {
+      return flag === "1";
+    }
   })();
   root.classList.toggle("is-telao", isTelao);
   document.addEventListener("DOMContentLoaded", () => {
     const footer = document.querySelector(".site-footer");
-    if (!isTelao || !footer || footer.querySelector(".telao-badge")) return;
-    const badge = document.createElement("span");
-    badge.className = "telao-badge";
-    badge.textContent = "Modo Telão";
-    const modeButton = footer.querySelector("[data-screen-mode]");
-    if (modeButton) modeButton.after(badge);
-    else footer.prepend(badge);
+    if (isHandheld || !footer || footer.querySelector(".telao-badge")) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `telao-badge${isTelao ? " is-active" : ""}`;
+    button.textContent = isTelao ? "Modo Telão Ativo" : "Modo Telão Inativo";
+    button.setAttribute("aria-pressed", String(isTelao));
+    button.title = isTelao ? "Desligar o modo telão neste computador" : "Ligar o modo telão neste computador";
+    // recarrega com ?telao=1 ou ?telao=0: o app.js grava a escolha e passa (ou deixa) de pegar a fila do telão
+    button.addEventListener("click", () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("telao", isTelao ? "0" : "1");
+      window.location.replace(url);
+    });
+    // depois do botão de tela e, no Descubra, da chave de troca automática (que fica colada nele)
+    const anchor = footer.querySelector(".auto-rotation-control") || footer.querySelector("[data-screen-mode]");
+    if (anchor) anchor.after(button);
+    else footer.prepend(button);
   });
 
   document.addEventListener("DOMContentLoaded", () => {
