@@ -3724,3 +3724,7 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box 
 .filter-chip span { color: var(--ink-soft); font-size: .82em; font-weight: 700; }
 .filter-chip.is-active { color: #fff; background: var(--btx-night); border-color: var(--btx-night); }
 .filter-chip.is-active span { color: rgba(255, 255, 255, .75); }
+
+/* rodapé do telão oficial (?telao=1): selo "Modo Telão" */
+.site-footer > .telao-badge { margin-right: auto; padding: 2px 8px; display: inline-flex; align-items: center; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: var(--btx-orange, #f76b07); border-radius: 999px; }
+.site-footer > .telao-badge::before { content: none; }

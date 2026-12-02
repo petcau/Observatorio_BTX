@@ -1699,3 +1699,7 @@ html[data-layout="landscape"] .nav-card__content { grid-column: 1 / -1; grid-row
   .site-footer__credit { font-size: 10.5px; line-height: 1.2; }
   .site-footer > span { font-size: 10px; }
 }
+
+/* rodapé do telão oficial (?telao=1): selo "Modo Telão" */
+.site-footer > .telao-badge { margin-right: auto; padding: 2px 8px; display: inline-flex; align-items: center; color: #fff; font-size: .62rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap; background: var(--btx-orange, #f76b07); border-radius: 999px; }
+.site-footer > .telao-badge::before { content: none; }

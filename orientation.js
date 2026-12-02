@@ -77,6 +77,26 @@
   window.addEventListener("load", updateTopbarHeight);
   apply();
 
+  // Telão oficial (?telao=1, fica salvo; ?telao=0 desliga — a mesma regra do app.js):
+  // o rodapé mostra "Modo Telão" ao lado do botão de tela
+  const isTelao = (() => {
+    const flag = new URLSearchParams(window.location.search).get("telao");
+    if (flag === "1") return true;
+    if (flag === "0") return false;
+    try { return localStorage.getItem("btxTelaoOficial") === "1"; } catch { return false; }
+  })();
+  root.classList.toggle("is-telao", isTelao);
+  document.addEventListener("DOMContentLoaded", () => {
+    const footer = document.querySelector(".site-footer");
+    if (!isTelao || !footer || footer.querySelector(".telao-badge")) return;
+    const badge = document.createElement("span");
+    badge.className = "telao-badge";
+    badge.textContent = "Modo Telão";
+    const modeButton = footer.querySelector("[data-screen-mode]");
+    if (modeButton) modeButton.after(badge);
+    else footer.prepend(badge);
+  });
+
   document.addEventListener("DOMContentLoaded", () => {
     const button = document.querySelector("[data-screen-mode]");
     if (!button) return;
