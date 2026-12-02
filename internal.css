@@ -3123,6 +3123,7 @@ body.internal-page .numbers-hero__lead {
 }
 .startup-profile__side .btx-frame__marks { display: none; }
 .startup-profile .startup-profile__side .startup-profile__logo { flex: 1 1 auto; height: auto; min-height: 0; }
+.startup-profile .startup-profile__side .btx-frame__inner { padding-bottom: 0; } /* sem a faixa escura embaixo da logo */
 .startup-profile__about h2 { color: #6b2394; letter-spacing: .04em; text-transform: uppercase; }
 .startup-profile__about p { margin: 0; color: var(--btx-night); font-size: clamp(1.3rem, 1.2vw + 1.2vh, 2.2rem); font-weight: 650; line-height: 1.32; }
 .startup-profile__others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
