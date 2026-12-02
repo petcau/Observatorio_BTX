@@ -3084,10 +3084,24 @@ body.internal-page .numbers-hero__lead {
 .startup-profile__band:focus { outline: none; }
 @media (min-width: 900px) { .startup-profile__about-box .startup-profile__about { min-height: clamp(150px, 26vh, 290px); } }
 /* quadro da esquerda: só a logo, em formato quadrado, com 80% da largura da coluna */
-.startup-profile .startup-profile__side { width: 80%; aspect-ratio: 1 / 1; }
-.startup-profile__side-box { min-width: 0; align-self: start; }
-/* "Startup" acima do quadro, no estilo dos títulos da direita */
-.startup-profile__side-title { margin: 0 0 10px; color: var(--btx-night); font-family: var(--font-display); font-size: clamp(1.6rem, 1vw + 2vh, 2.4rem); font-weight: 700; line-height: 1.1; }
+.startup-profile .startup-profile__side { width: 80%; align-self: start; aspect-ratio: 1 / 1; }
+/* "Startup" em branco na faixa de baixo da moldura, no lugar dos traços decorativos */
+.startup-profile__side .startup-profile__side-title {
+  position: absolute;
+  z-index: 3;
+  left: 7cqw;
+  bottom: 0;
+  height: var(--foot);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: clamp(14px, 6.5cqw, 40px);
+  font-weight: 700;
+  line-height: 1;
+}
+.startup-profile__side .btx-frame__marks { display: none; }
 .startup-profile .startup-profile__side .startup-profile__logo { flex: 1 1 auto; height: auto; min-height: 0; }
 .startup-profile__about h2 { color: #6b2394; letter-spacing: .04em; text-transform: uppercase; }
 .startup-profile__about p { margin: 0; color: var(--btx-night); font-size: clamp(1.3rem, 1.2vw + 1.2vh, 2.2rem); font-weight: 650; line-height: 1.32; }
