@@ -622,6 +622,17 @@
       applyFilters();
       searchStartups();
     });
+    // Celular: "Pesquisar" (ou Enter) fecha o teclado e desce até os resultados (startups, se houver, ou cientistas)
+    const goToResults = () => {
+      search.blur();
+      const startups = document.querySelector("#startup-results");
+      const target = startups && !startups.hidden ? startups : document.querySelector("#results-title");
+      target?.scrollIntoView({ block: "start", behavior: reducedMotion ? "auto" : "smooth" });
+    };
+    document.querySelector("#search-go")?.addEventListener("click", goToResults);
+    search.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") goToResults();
+    });
     document.querySelector("#clear-filters").addEventListener("click", () => {
       search.value = "";
       selectedInstitution = "";
