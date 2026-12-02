@@ -3347,7 +3347,7 @@ html .startup-profile__side.btx-frame { position: relative; }
 .research-carousel__track a:focus-visible { outline: 3px solid var(--btx-orange); outline-offset: -3px; }
 .research-carousel__photo {
   position: relative;
-  aspect-ratio: 1 / 2; /* em pé: 1 de largura por 2 de altura */
+  aspect-ratio: 1 / 1.5; /* em pé: 1 de largura por 1,5 de altura */
   display: grid;
   place-items: center;
   overflow: hidden;
