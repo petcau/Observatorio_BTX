@@ -1,6 +1,6 @@
 {
-  "gerado_em": "2026-11-14T21:11:51.020Z",
-  "total": 88,
+  "gerado_em": "2026-12-02T21:43:23.997Z",
+  "total": 110,
   "resultados": [
     {
       "rank": 1,
@@ -60,13 +60,24 @@
     {
       "rank": 6,
       "startup": "MORADIA LEGAL & GeoSmart Fiscal GovTech",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
+      "status": "baixada",
+      "arquivo": "006-moradia-legal-geosmart-fiscal-govtech-full.jpg",
       "origem_pagina": "https://www.efirma.com.br/empresa/moradia-legal-geosmart-fiscal-govtech",
-      "origem_imagem": "https://www.efirma.com.br/images/site-logo.svg",
-      "metodo": "imagem marcada como logo no site",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/drive/folders/1DysAO2lvCUyZfaPJMjjaLsSr48KRoNL_?usp=drive_link",
-      "observacao": "a imagem encontrada é da plataforma eFirma, não da Moradia Legal"
+      "observacao": ""
+    },
+    {
+      "rank": 7,
+      "startup": "ITECH",
+      "status": "baixada",
+      "arquivo": "007-itech-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
     },
     {
       "rank": 8,
@@ -137,13 +148,13 @@
     {
       "rank": 14,
       "startup": "RSBUILD Inovação Corporativa",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "014-rsbuild-inovacao-corporativa-full.png",
+      "origem_pagina": "https://rs2build.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1mj-jyl6JRjurR9F-q39sXVNHmOVJ0aMF/view?usp=sharing",
-      "observacao": "https://rs2build.com.br/: fetch failed"
+      "observacao": ""
     },
     {
       "rank": 15,
@@ -190,6 +201,17 @@
       "observacao": ""
     },
     {
+      "rank": 19,
+      "startup": "Puba",
+      "status": "baixada",
+      "arquivo": "019-puba-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 20,
       "startup": "TempusMed",
       "status": "baixada",
@@ -231,6 +253,17 @@
       "origem_imagem": "fornecida pelo usuário",
       "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://www.makerlab3d.com.br/portifolio/",
+      "observacao": ""
+    },
+    {
+      "rank": 25,
+      "startup": "DUMAR",
+      "status": "baixada",
+      "arquivo": "025-dumar-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -313,24 +346,24 @@
     {
       "rank": 33,
       "startup": "QuGEM",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "033-qugem-full.png",
+      "origem_pagina": "https://qugem.com/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1MML9Fske3GAGtrphgBDePPNbWQMsTPja/view?usp=sharing",
       "observacao": ""
     },
     {
       "rank": 34,
       "startup": "Lyrio ESG IA",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "034-lyrio-esg-ia-full.jpg",
+      "origem_pagina": "https://www.instagram.com/lyrioesg_sustentabilidade/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1C8HvV5xjPDI3g03CSzi-DTppmXCv9gLR/view?usp=sharing",
-      "observacao": "https://www.instagram.com/lyrioesg_sustentabilidade/: nenhuma imagem identificada explicitamente como logo | https://www.instagram.com/: nenhuma imagem identificada explicitamente como logo"
+      "observacao": ""
     },
     {
       "rank": 35,
@@ -357,13 +390,24 @@
     {
       "rank": 38,
       "startup": "Levolt",
-      "status": "rejeitada na revisão",
-      "arquivo": "",
+      "status": "baixada",
+      "arquivo": "038-levolt-full.png",
       "origem_pagina": "https://www.levolt.com.br/",
-      "origem_imagem": "https://cdn.prod.website-files.com/667de5092852378b7bc665a8/693c809a52b542029a579b99_Linkedin--Streamline-Bootstrap%20(1).svg",
-      "metodo": "imagem marcada como logo no site",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/130ehmbe4Xo22BMXIUyaUv2hwcwpJYHh-/view?usp=sharing",
-      "observacao": "a imagem encontrada é o ícone do LinkedIn, não a logo da Levolt"
+      "observacao": ""
+    },
+    {
+      "rank": 39,
+      "startup": "Imersão Azul",
+      "status": "baixada",
+      "arquivo": "039-imersao-azul-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
     },
     {
       "rank": 40,
@@ -410,6 +454,17 @@
       "observacao": ""
     },
     {
+      "rank": 44,
+      "startup": "Syntro",
+      "status": "baixada",
+      "arquivo": "044-syntro-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 45,
       "startup": "Dre Metrics",
       "status": "baixada",
@@ -418,6 +473,17 @@
       "origem_imagem": "https://www.dremetrics.com.br/assets/logo-BiDGV4Ou.png",
       "metodo": "imagem marcada como logo no site",
       "pitch_deck": "https://drive.google.com/drive/folders/1opxYCcu9qEiaHxkZvtXJGha7smYDogYD?usp=sharing",
+      "observacao": ""
+    },
+    {
+      "rank": 46,
+      "startup": "O.S.10",
+      "status": "baixada",
+      "arquivo": "046-o-s-10-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -467,13 +533,13 @@
     {
       "rank": 51,
       "startup": "OPUS - Building Intelligence Ecosystem",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "051-opus-building-intelligence-ecosystem-full.jpg",
+      "origem_pagina": "https://opusecosystem.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1529nisfw6lbycM4T0pzLQR2FkC7gTW9A/view?usp=sharing",
-      "observacao": "https://opusecosystem.com.br/: This operation was aborted"
+      "observacao": ""
     },
     {
       "rank": 52,
@@ -495,6 +561,17 @@
       "origem_imagem": "fornecida pelo usuário",
       "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://docs.google.com/presentation/d/1SH_hCcqRb23OU2lLYEOVCWz1Ncom5HA6/edit?usp=drivesdk&ouid=101468746109095882993&rtpof=true&sd=true",
+      "observacao": ""
+    },
+    {
+      "rank": 54,
+      "startup": "TRILHA-i",
+      "status": "baixada",
+      "arquivo": "054-trilha-i-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -553,6 +630,17 @@
       "observacao": ""
     },
     {
+      "rank": 60,
+      "startup": "Forgalenic",
+      "status": "baixada",
+      "arquivo": "060-forgalenic-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 61,
       "startup": "EtiquetAí",
       "status": "baixada",
@@ -586,6 +674,28 @@
       "observacao": ""
     },
     {
+      "rank": 64,
+      "startup": "Lead.IA",
+      "status": "baixada",
+      "arquivo": "064-lead-ia-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
+      "rank": 65,
+      "startup": "RitMEI",
+      "status": "baixada",
+      "arquivo": "065-ritmei-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 67,
       "startup": "praticonfe",
       "status": "baixada",
@@ -605,6 +715,17 @@
       "origem_imagem": "https://www.participeai.com.br/favicon.jpg",
       "metodo": "favicon do site",
       "pitch_deck": "https://drive.google.com/drive/folders/1836wbMpXLszpqgVCtkRuUn6ZY69FRz6s?usp=sharinghttps://drive.google.com/drive/folders/1836wbMpXLszpqgVCtkRuUn6ZY69FRz6s?usp=sharinghttps://drive.google.com/drive/folders/1836wbMpXLszpqgVCtkRuUn6ZY69FRz6s?usp=sharing",
+      "observacao": ""
+    },
+    {
+      "rank": 70,
+      "startup": "ConnectPlant",
+      "status": "baixada",
+      "arquivo": "070-connectplant-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -660,6 +781,17 @@
       "origem_imagem": "https://previtasaude.com.br/_next/image?url=%2Flogo-mark.png&w=96&q=75",
       "metodo": "imagem marcada como logo no site",
       "pitch_deck": "https://drive.google.com/file/d/1BwukPE2hQBq_sVBOOShApdP7AJn9Ps-O/view?usp=sharing",
+      "observacao": ""
+    },
+    {
+      "rank": 76,
+      "startup": "Ludicus",
+      "status": "baixada",
+      "arquivo": "076-ludicus-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -740,6 +872,28 @@
       "observacao": ""
     },
     {
+      "rank": 84,
+      "startup": "MEPER INOVA SIMPLES (I.S.)",
+      "status": "baixada",
+      "arquivo": "084-meper-inova-simples-i-s-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
+      "rank": 85,
+      "startup": "INOVALE",
+      "status": "baixada",
+      "arquivo": "085-inovale-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 86,
       "startup": "MilIeco Moda que transforma",
       "status": "baixada",
@@ -786,13 +940,13 @@
     {
       "rank": 91,
       "startup": "HOWL MARKETING E VENDAS LTDA",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "091-howl-marketing-e-vendas-ltda-full.png",
+      "origem_pagina": "https://mkthowl.com/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1KQIqs1_AegcoWOc7BJh567pWisYVwLWp/view?usp=drivesdk",
-      "observacao": "https://mkthowl.com/: HTTP 403"
+      "observacao": ""
     },
     {
       "rank": 92,
@@ -803,6 +957,17 @@
       "origem_imagem": "fornecida pelo usuário",
       "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://drive.google.com/file/d/1qst6oMo9YZUOy__JsK--vONrbHwXYH8E/view?usp=drive_link",
+      "observacao": ""
+    },
+    {
+      "rank": 93,
+      "startup": "QLIFE",
+      "status": "baixada",
+      "arquivo": "093-qlife-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -819,13 +984,13 @@
     {
       "rank": 95,
       "startup": "NIB NUCLEO DE INOVACAO BIM",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "095-nib-nucleo-de-inovacao-bim-full.jpg",
+      "origem_pagina": "https://nucleobim.com/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://www.bahiatechexperience.com.br/",
-      "observacao": "https://nucleobim.com/: HTTP 503"
+      "observacao": ""
     },
     {
       "rank": 96,
@@ -861,6 +1026,28 @@
       "observacao": ""
     },
     {
+      "rank": 99,
+      "startup": "San'Mielle Hidromelaria",
+      "status": "baixada",
+      "arquivo": "099-san-mielle-hidromelaria-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
+      "rank": 101,
+      "startup": "GermFree",
+      "status": "baixada",
+      "arquivo": "101-germfree-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 102,
       "startup": "Bratecon",
       "status": "baixada",
@@ -883,15 +1070,48 @@
       "observacao": ""
     },
     {
+      "rank": 105,
+      "startup": "Prettu's Bee",
+      "status": "baixada",
+      "arquivo": "105-prettu-s-bee-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
+      "rank": 106,
+      "startup": "PlenÀsSoluções",
+      "status": "baixada",
+      "arquivo": "106-plenassolucoes-full.webp",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
+    },
+    {
       "rank": 107,
       "startup": "Minha Escola de Línguas",
-      "status": "não encontrada",
-      "arquivo": "",
-      "origem_pagina": "",
-      "origem_imagem": "",
-      "metodo": "",
+      "status": "baixada",
+      "arquivo": "107-minha-escola-de-linguas-full.png",
+      "origem_pagina": "https://minhaescoladelinguas.com.br/",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
       "pitch_deck": "https://canva.link/35q76nej7e9x2e7",
-      "observacao": "https://minhaescoladelinguas.com.br/: nenhuma imagem identificada explicitamente como logo"
+      "observacao": ""
+    },
+    {
+      "rank": 108,
+      "startup": "Malaika Academia Audiovisual",
+      "status": "baixada",
+      "arquivo": "108-malaika-academia-audiovisual-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
+      "observacao": ""
     },
     {
       "rank": 109,
@@ -902,6 +1122,17 @@
       "origem_imagem": "https://upver.app/icons/apple-touch-icon-180.png",
       "metodo": "ícone institucional do site",
       "pitch_deck": "https://drive.google.com/file/d/1wE2rXiTDK09gjubftws9aijfVU8V0z0j/view?usp=sharing",
+      "observacao": ""
+    },
+    {
+      "rank": 111,
+      "startup": "Recicla Valor",
+      "status": "baixada",
+      "arquivo": "111-recicla-valor-full.jpg",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {
@@ -946,6 +1177,17 @@
       "origem_imagem": "https://kontulari.com.br/static/20dd50157a159358d4196c97f4f97ded/4cefe/logoExGreen.webp",
       "metodo": "imagem marcada como logo no site",
       "pitch_deck": "https://advicegroupba-my.sharepoint.com/:b:/g/personal/carlos_filho_advicegroup_com_br/IQB0z8wcCJOQR67mKTivw4RhAZDz7SoDHYpDND3wjNi6AcU?e=sN5gQ7",
+      "observacao": ""
+    },
+    {
+      "rank": 117,
+      "startup": "Points",
+      "status": "baixada",
+      "arquivo": "117-points-full.png",
+      "origem_pagina": "",
+      "origem_imagem": "fornecida pelo usuário",
+      "metodo": "logotipo completo fornecido pelo usuário",
+      "pitch_deck": "",
       "observacao": ""
     },
     {

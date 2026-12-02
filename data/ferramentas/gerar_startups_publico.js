@@ -40,7 +40,10 @@ const FUNDOS = {
   "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia": "#0b6655",
   "praticonfe": "#004de7",
   "room-connect": "escuro",
-  "ae-comunicacao": "#aa529e"
+  "ae-comunicacao": "#aa529e",
+  "howl-marketing-e-vendas-ltda": "escuro",
+  "plenassolucoes": "escuro",
+  "san-mielle-hidromelaria": "escuro"
 };
 
 // CSV separado por ponto e vírgula, com campos entre aspas
