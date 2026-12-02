@@ -3584,6 +3584,8 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   .site-footer > span { font-size: 10px; }
   /* Números: some a caixa reservada para logos enquanto estiver vazia */
   .numbers-footer__logos:empty { display: none; }
+  /* título em uma linha (a letra é ajustada no app.js) */
+  [data-fit-line] { white-space: nowrap; }
   /* Perfil (cartão em pé): instituição e cidade já têm quadros próprios; a área quebra em 2 linhas em vez de encolher */
   .paulo-template__name span { display: none; }
   .paulo-template__info-label { font-size: 8.5px; }

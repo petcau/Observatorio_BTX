@@ -1727,7 +1727,24 @@
     }
   }
 
+  // Celular: títulos marcados com data-fit-line ficam em uma linha; a letra diminui só o necessário
+  function fitHeroLines() {
+    const lines = document.querySelectorAll("[data-fit-line]");
+    if (!lines.length) return;
+    const phone = window.matchMedia("(max-width: 760px)");
+    const fit = () => lines.forEach((line) => {
+      line.style.removeProperty("font-size");
+      if (!phone.matches || line.scrollWidth <= line.clientWidth) return;
+      const size = parseFloat(getComputedStyle(line).fontSize);
+      line.style.fontSize = `${(size * (line.clientWidth - 2) / line.scrollWidth).toFixed(2)}px`;
+    });
+    fit();
+    document.fonts?.ready.then(fit);
+    window.addEventListener("resize", fit);
+  }
+
   initializeNavigation();
+  fitHeroLines();
 
   if (page === "cientistas") initializeDataPage(renderCientistas);
   if (page === "tematicas") initializeDataPage(renderTematicas);
