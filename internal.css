@@ -3584,6 +3584,11 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
   .site-footer > span { font-size: 10px; }
   /* Números: some a caixa reservada para logos enquanto estiver vazia */
   .numbers-footer__logos:empty { display: none; }
+  /* Cientistas: instituições escondidas; o título abre e fecha a faixa */
+  .institution-picker .results-heading { cursor: pointer; }
+  .institution-picker:not(.is-open) .institution-grid { display: none; }
+  .institution-picker .institution-toggle svg { display: inline-block; }
+  .institution-picker.is-open .institution-toggle svg { transform: rotate(180deg); }
   /* título em uma linha (a letra é ajustada no app.js) */
   [data-fit-line] { white-space: nowrap; }
   /* Perfil (cartão em pé): instituição e cidade já têm quadros próprios; a área quebra em 2 linhas em vez de encolher */
@@ -3693,3 +3698,7 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box 
   .profile-land__info .research-startups__list { display: grid; }
   .profile-land__info .research-startups a { max-width: none; }
 }
+
+/* botão "Instituições" (Cientistas): parece o título; a seta só aparece no celular */
+.institution-toggle { padding: 0; display: inline-flex; align-items: center; gap: 6px; color: inherit; font: inherit; background: none; border: 0; cursor: inherit; }
+.institution-toggle svg { display: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }

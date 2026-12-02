@@ -1743,8 +1743,25 @@
     window.addEventListener("resize", fit);
   }
 
+  // Celular: a faixa de instituições (Cientistas) fica escondida; o título abre e fecha
+  function initializeInstitutionToggle() {
+    const picker = document.querySelector(".institution-picker");
+    const toggle = picker?.querySelector(".institution-toggle");
+    if (!toggle) return;
+    const phone = window.matchMedia("(max-width: 760px)");
+    const sync = () => toggle.setAttribute("aria-expanded", String(!phone.matches || picker.classList.contains("is-open")));
+    picker.querySelector(".results-heading").addEventListener("click", () => {
+      if (!phone.matches) return;
+      picker.classList.toggle("is-open");
+      sync();
+    });
+    phone.addEventListener("change", sync);
+    sync();
+  }
+
   initializeNavigation();
   fitHeroLines();
+  initializeInstitutionToggle();
 
   if (page === "cientistas") initializeDataPage(renderCientistas);
   if (page === "tematicas") initializeDataPage(renderTematicas);
