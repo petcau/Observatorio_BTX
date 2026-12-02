@@ -774,6 +774,9 @@
     draw();
   }
 
+  const TERRITORY_PAGE = 24; // cartões por vez em Território
+  const TERRITORY_CITIES = 3; // cidades listadas em cada cartão
+
   function renderTerritorio() {
     const grid = document.querySelector("#territory-grid");
     const buttons = document.querySelectorAll("[data-mode]");
@@ -788,15 +791,42 @@
         return map;
       }, new Map());
 
-      grid.innerHTML = [...groups].sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0], "pt-BR")).map(([label, info]) => `<button class="explore-card" type="button" data-filter-key="${key}" data-filter-value="${escapeHTML(label)}">
+      const cards = [...groups].sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0], "pt-BR"));
+      // até 3 cidades por cartão; o resto vira "e mais N"
+      const citiesText = (cities) => {
+        const list = [...cities];
+        const extra = list.length - TERRITORY_CITIES;
+        return list.slice(0, TERRITORY_CITIES).join(" • ") + (extra > 0 ? ` e mais ${formatNumber(extra)} ${extra === 1 ? "cidade" : "cidades"}` : "");
+      };
+      const cardMarkup = ([label, info]) => `<button class="explore-card" type="button" data-filter-key="${key}" data-filter-value="${escapeHTML(label)}">
         <span class="explore-card__icon" aria-hidden="true">${mode === "instituicao" ? escapeHTML(initials(info.sigla || label)) : "⌖"}</span>
         <h3>${escapeHTML(label)}</h3>
-        <p>${mode === "instituicao" ? escapeHTML([...info.cities].join(" • ")) : "Bahia"}</p>
+        <p>${mode === "instituicao" ? escapeHTML(citiesText(info.cities)) : "Bahia"}</p>
         <span class="explore-card__footer"><span>${info.count} ${info.count === 1 ? "cientista" : "cientistas"}</span><span>Conhecer →</span></span>
-      </button>`).join("");
-      grid.querySelectorAll("[data-filter-key]").forEach((card) => {
-        card.addEventListener("click", () => navigate(`cientistas.html?${card.dataset.filterKey}=${encodeURIComponent(card.dataset.filterValue)}`));
-      });
+      </button>`;
+      // mostra aos poucos: são milhares de instituições
+      let shown = 0;
+      const more = grid.nextElementSibling?.matches(".territory-more") ? grid.nextElementSibling : null;
+      more?.remove();
+      const button = document.createElement("button");
+      button.className = "touch-button territory-more";
+      button.type = "button";
+      const showMore = () => {
+        const next = cards.slice(shown, shown + TERRITORY_PAGE);
+        grid.insertAdjacentHTML("beforeend", next.map(cardMarkup).join(""));
+        grid.querySelectorAll("[data-filter-key]:not([data-bound])").forEach((card) => {
+          card.dataset.bound = "";
+          card.addEventListener("click", () => navigate(`cientistas.html?${card.dataset.filterKey}=${encodeURIComponent(card.dataset.filterValue)}`));
+        });
+        shown += next.length;
+        const rest = cards.length - shown;
+        button.hidden = rest <= 0;
+        button.textContent = `Mostrar mais (${formatNumber(rest)} restantes)`;
+      };
+      button.addEventListener("click", showMore);
+      grid.innerHTML = "";
+      grid.after(button);
+      showMore();
     };
     buttons.forEach((button) => button.addEventListener("click", () => {
       buttons.forEach((item) => item.classList.toggle("is-active", item === button));

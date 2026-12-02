@@ -3567,3 +3567,53 @@ html:not(.is-handheld) .startup-profile--panel .startup-profile__controls {
     );
   }
 }
+
+/* ===== Celular (e totem em pé) ===== */
+/* Território: botão para carregar mais cartões */
+.territory-more { display: flex; width: min(100%, 360px); margin: 22px auto 0; justify-content: center; }
+.territory-more[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  /* Temáticas: as grandes áreas numa faixa que rola para o lado, em vez de uma por linha */
+  .area-panel .chip-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+  .area-panel .chip { flex: none; min-height: 44px; scroll-snap-align: start; }
+  /* rodapé fixo: letra legível */
+  body { padding-bottom: 52px; }
+  .site-footer { height: auto; min-height: 26px; padding-block: 4px; }
+  .site-footer__credit { font-size: 10.5px; line-height: 1.2; }
+  .site-footer > span { font-size: 10px; }
+  /* Números: some a caixa reservada para logos enquanto estiver vazia */
+  .numbers-footer__logos:empty { display: none; }
+  /* Perfil (cartão em pé): instituição e cidade já têm quadros próprios; a área quebra em 2 linhas em vez de encolher */
+  .paulo-template__name span { display: none; }
+  .paulo-template__info-label { font-size: 8.5px; }
+  /* área e grau: sem ícone, para o texto ter a largura toda do quadro */
+  :is(.paulo-template__area, .paulo-template__degree) .paulo-template__info-icon { display: none; }
+  :is(.paulo-template__area, .paulo-template__degree) { gap: 0; padding-inline: 1.6cqw 1.2cqw; }
+  .paulo-template__degree .paulo-template__info-copy strong { font-size: 9.5px; overflow-wrap: anywhere; }
+  .paulo-template__area .paulo-template__info-copy strong,
+  .paulo-template__area.is-medium .paulo-template__info-copy strong,
+  .paulo-template__area.is-long .paulo-template__info-copy strong {
+    display: -webkit-box;
+    white-space: normal;
+    text-wrap: balance;
+    font-size: 9px;
+    line-height: 1.1;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+  }
+}
+
+/* Perfil da startup empilhado: logo, cidade, nome e diferencial, pesquisadores e, por último, "Conheça também" */
+@media (max-width: 899px) {
+  .startup-profile .startup-profile__side-box { display: contents; }
+  .startup-profile .startup-profile__side { order: 1; justify-self: center; }
+  .startup-profile .startup-profile__city { order: 2; margin: -8px 0 0; justify-content: center; }
+  .startup-profile .startup-profile__info { order: 3; }
+  .startup-profile .startup-profile__side-box .startup-profile__more { order: 4; margin: 0; }
+}
+html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box { display: contents; }
+html:not([data-layout="landscape"]) .startup-profile .startup-profile__side { order: 1; justify-self: center; }
+html:not([data-layout="landscape"]) .startup-profile .startup-profile__city { order: 2; margin: -8px 0 0; justify-content: center; }
+html:not([data-layout="landscape"]) .startup-profile .startup-profile__info { order: 3; }
+html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box .startup-profile__more { order: 4; margin: 0; }

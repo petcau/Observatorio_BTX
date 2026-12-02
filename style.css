@@ -1691,3 +1691,11 @@ html[data-layout="landscape"] .nav-card {
 html[data-layout="landscape"] .nav-card__icon { grid-column: 1; grid-row: 1; }
 html[data-layout="landscape"] .nav-card__arrow { grid-column: 3; grid-row: 1; align-self: center; }
 html[data-layout="landscape"] .nav-card__content { grid-column: 1 / -1; grid-row: 2; }
+
+/* celular: letra legível no rodapé fixo, que cresce para 2 linhas */
+@media (max-width: 760px) {
+  body { padding-bottom: 52px; }
+  .site-footer { height: auto; min-height: 26px; padding-block: 4px; }
+  .site-footer__credit { font-size: 10.5px; line-height: 1.2; }
+  .site-footer > span { font-size: 10px; }
+}
