@@ -174,7 +174,8 @@
   {
    "nome": "ConnectPlant",
    "diferencial": "IoT, sensores, automação e alertas num só produto para hidroponia e aquaponia.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "connectplant.jpg"
   },
   {
    "nome": "Delta Tecnologia e Sistemas",
@@ -203,7 +204,8 @@
   {
    "nome": "DUMAR",
    "diferencial": "Coletes inteligentes sob medida para profissionais do mar, com PI no INPI e SENAI CIMATEC.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "dumar.png"
   },
   {
    "nome": "Dyna Tecnologia",
@@ -263,7 +265,8 @@
   {
    "nome": "Forgalenic",
    "diferencial": "Bases galênicas com nanotecnologia embarcada para indústria e farmácias de manipulação.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "forgalenic.png"
   },
   {
    "nome": "Forpy",
@@ -282,7 +285,8 @@
   {
    "nome": "GermFree",
    "diferencial": "Nanopartículas metálicas antimicrobianas com base em microbiologia aplicada.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "germfree.jpg"
   },
   {
    "nome": "Gestor Condo",
@@ -323,7 +327,9 @@
    "nome": "HOWL MARKETING E VENDAS LTDA",
    "diferencial": "Produção audiovisual, estratégia e tráfego pago no mesmo time, com marcas como Nissan e Accor.",
    "cidade": "Lauro de Freitas",
-   "site": "https://mkthowl.com/"
+   "site": "https://mkthowl.com/",
+   "logo": "howl-marketing-e-vendas-ltda.png",
+   "fundo": "escuro"
   },
   {
    "nome": "IB Inteligência Baiana Inova Simples",
@@ -333,7 +339,8 @@
   {
    "nome": "Imersão Azul",
    "diferencial": "Coleção didática de cultura oceânica com chancela da UNESCO e formação de professores.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "imersao-azul.png"
   },
   {
    "nome": "Impactaê",
@@ -352,7 +359,8 @@
   {
    "nome": "INOVALE",
    "diferencial": "Isca com sensor sem fio que comprova a eficácia do controle de pragas.",
-   "cidade": "Vera Cruz"
+   "cidade": "Vera Cruz",
+   "logo": "inovale.jpg"
   },
   {
    "nome": "Instituto SDW",
@@ -365,7 +373,8 @@
   {
    "nome": "ITECH",
    "diferencial": "Sensores espectrais e modelos preditivos próprios para diagnóstico de solo mais rápido e barato.",
-   "cidade": "Feira de Santana"
+   "cidade": "Feira de Santana",
+   "logo": "itech.png"
   },
   {
    "nome": "K-TECH",
@@ -389,24 +398,28 @@
   {
    "nome": "Lead.IA",
    "diferencial": "Entrega a IA comercial implantada e acompanhada, não o software solto.",
-   "cidade": "Camaçari"
+   "cidade": "Camaçari",
+   "logo": "lead-ia.png"
   },
   {
    "nome": "Levolt",
    "diferencial": "Rede de microusinas solares de pequenos investidores, com créditos de energia ao consumidor.",
    "cidade": "Salvador",
-   "site": "https://www.levolt.com.br/"
+   "site": "https://www.levolt.com.br/",
+   "logo": "levolt.png"
   },
   {
    "nome": "Ludicus",
    "diferencial": "Material próprio de ensino maker, baixo custo de implantação e 100% de renovação em 4 anos.",
-   "cidade": "Camaçari"
+   "cidade": "Camaçari",
+   "logo": "ludicus.jpg"
   },
   {
    "nome": "Lyrio ESG IA",
    "diferencial": "Experiência prática em consultoria ESG transformada em plataforma com IA e monitoramento.",
    "cidade": "Salvador",
-   "site": "https://www.instagram.com/lyrioesg_sustentabilidade/"
+   "site": "https://www.instagram.com/lyrioesg_sustentabilidade/",
+   "logo": "lyrio-esg-ia.jpg"
   },
   {
    "nome": "Made In Rudado",
@@ -426,7 +439,8 @@
   {
    "nome": "Malaika Academia Audiovisual",
    "diferencial": "Formação audiovisual voltada a públicos sub-representados.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "malaika-academia-audiovisual.png"
   },
   {
    "nome": "Marargila",
@@ -438,7 +452,8 @@
   {
    "nome": "MEPER INOVA SIMPLES (I.S.)",
    "diferencial": "Kits de robótica modulares e reutilizáveis, mais baratos que kits tradicionais.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "meper-inova-simples-i-s.png"
   },
   {
    "nome": "MilIeco Moda que transforma",
@@ -451,7 +466,8 @@
    "nome": "Minha Escola de Línguas",
    "diferencial": "Idiomas aplicados a situações reais de negócio.",
    "cidade": "Lauro de Freitas",
-   "site": "https://minhaescoladelinguas.com.br/"
+   "site": "https://minhaescoladelinguas.com.br/",
+   "logo": "minha-escola-de-linguas.png"
   },
   {
    "nome": "Mobapps",
@@ -464,7 +480,8 @@
    "nome": "MORADIA LEGAL & GeoSmart Fiscal GovTech",
    "diferencial": "Une inteligência geoespacial, cadastro multifinalitário, regularização fundiária e fiscal numa só GovTech.",
    "cidade": "Vitória da Conquista",
-   "site": "https://www.efirma.com.br/empresa/moradia-legal-geosmart-fiscal-govtech"
+   "site": "https://www.efirma.com.br/empresa/moradia-legal-geosmart-fiscal-govtech",
+   "logo": "moradia-legal-geosmart-fiscal-govtech.jpg"
   },
   {
    "nome": "MTM Tecnologia",
@@ -498,12 +515,14 @@
    "nome": "NIB NUCLEO DE INOVACAO BIM",
    "diferencial": "Pioneirismo regional na adoção de BIM, com forte articulação institucional.",
    "cidade": "Salvador",
-   "site": "https://nucleobim.com/"
+   "site": "https://nucleobim.com/",
+   "logo": "nib-nucleo-de-inovacao-bim.jpg"
   },
   {
    "nome": "O.S.10",
    "diferencial": "Entre o caderninho e o ERP: completo para o campo, simples para o autônomo começar no primeiro dia.",
-   "cidade": "Feira de Santana"
+   "cidade": "Feira de Santana",
+   "logo": "o-s-10.png"
   },
   {
    "nome": "Ocean Ride",
@@ -528,7 +547,8 @@
    "nome": "OPUS - Building Intelligence Ecosystem",
    "diferencial": "Primeira plataforma brasileira a operar em software um método de maturidade BIM licenciado.",
    "cidade": "Salvador",
-   "site": "https://opusecosystem.com.br/"
+   "site": "https://opusecosystem.com.br/",
+   "logo": "opus-building-intelligence-ecosystem.jpg"
   },
   {
    "nome": "Orzon",
@@ -548,12 +568,15 @@
   {
    "nome": "PlenÀsSoluções",
    "diferencial": "Formação, mentoria e rede de apoio para mulheres numa só proposta.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "plenassolucoes.webp",
+   "fundo": "escuro"
   },
   {
    "nome": "Points",
    "diferencial": "Guia de entretenimento com recomendações por IA e imagens em 360°.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "points.png"
   },
   {
    "nome": "praticonfe",
@@ -573,7 +596,8 @@
   {
    "nome": "Prettu's Bee",
    "diferencial": "Chocolate sem açúcar com pólen apícola e formulação patenteada.",
-   "cidade": "Iaçu"
+   "cidade": "Iaçu",
+   "logo": "prettu-s-bee.png"
   },
   {
    "nome": "PreVita",
@@ -599,12 +623,14 @@
   {
    "nome": "Puba",
    "diferencial": "Plataforma própria de nanotecnologia verde e fermentação para ingredientes da biodiversidade.",
-   "cidade": "Feira de Santana"
+   "cidade": "Feira de Santana",
+   "logo": "puba.png"
   },
   {
    "nome": "QLIFE",
    "diferencial": "Ecossistema de cuidado que conecta paciente, família, cuidador e profissional de saúde.",
-   "cidade": "Lauro de Freitas"
+   "cidade": "Lauro de Freitas",
+   "logo": "qlife.png"
   },
   {
    "nome": "Quero Ser Interprete",
@@ -618,7 +644,8 @@
    "nome": "QuGEM",
    "diferencial": "Gerador quântico que monitora a entropia em operação, em vez de só interromper o fluxo ao falhar.",
    "cidade": "Salvador",
-   "site": "https://qugem.com/"
+   "site": "https://qugem.com/",
+   "logo": "qugem.png"
   },
   {
    "nome": "RAIZ BRASIL AGRO",
@@ -630,12 +657,14 @@
   {
    "nome": "Recicla Valor",
    "diferencial": "Máquinas inteligentes de reciclagem com recompensas ao usuário.",
-   "cidade": "Barra"
+   "cidade": "Barra",
+   "logo": "recicla-valor.jpg"
   },
   {
    "nome": "RitMEI",
    "diferencial": "Social media por R$ 99,90/mês com aprovação pelo WhatsApp, feito para o MEI.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "ritmei.png"
   },
   {
    "nome": "Room Connect",
@@ -656,7 +685,8 @@
    "nome": "RSBUILD Inovação Corporativa",
    "diferencial": "Publiscan automatiza o acompanhamento de publicações jurídicas, somado à frente de inovação corporativa.",
    "cidade": "Salvador",
-   "site": "https://rs2build.com.br/"
+   "site": "https://rs2build.com.br/",
+   "logo": "rsbuild-inovacao-corporativa.png"
   },
   {
    "nome": "SALUT BIOTECH",
@@ -668,7 +698,9 @@
   {
    "nome": "San'Mielle Hidromelaria",
    "diferencial": "Hidromel premium com fermentação otimizada a partir de pesquisa científica.",
-   "cidade": "Cruz das Almas"
+   "cidade": "Cruz das Almas",
+   "logo": "san-mielle-hidromelaria.png",
+   "fundo": "escuro"
   },
   {
    "nome": "Soff.ia",
@@ -694,7 +726,8 @@
   {
    "nome": "Syntro",
    "diferencial": "Cruza mais de dez bases oficiais a partir do polígono da fazenda: regularização, crédito e mercado.",
-   "cidade": "Cruz das Almas"
+   "cidade": "Cruz das Almas",
+   "logo": "syntro.png"
   },
   {
    "nome": "TAP IA INOVA SIMPLES (I.S)",
@@ -713,7 +746,8 @@
   {
    "nome": "TRILHA-i",
    "diferencial": "Uma plataforma de jornadas gamificadas usada em educação, treinamento, eventos e turismo.",
-   "cidade": "Salvador"
+   "cidade": "Salvador",
+   "logo": "trilha-i.jpg"
   },
   {
    "nome": "Tunero",
