@@ -3617,3 +3617,77 @@ html:not([data-layout="landscape"]) .startup-profile .startup-profile__side { or
 html:not([data-layout="landscape"]) .startup-profile .startup-profile__city { order: 2; margin: -8px 0 0; justify-content: center; }
 html:not([data-layout="landscape"]) .startup-profile .startup-profile__info { order: 3; }
 html:not([data-layout="landscape"]) .startup-profile .startup-profile__side-box .startup-profile__more { order: 4; margin: 0; }
+
+/* ===== Perfil do pesquisador no celular: o mesmo painel escuro do telão, empilhado =====
+   Ordem: nome, foto, produções, instituição e cidade, área e grau, biografia e startups.
+   O totem em pé (tela larga) continua com o cartão do modelo. */
+@media (max-width: 899px) {
+  .paulo-profile .paulo-template,
+  .paulo-profile .research-startups--portrait { display: none; }
+  .paulo-profile .profile-land { display: block; }
+  .profile-land__panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 18px 16px 20px;
+    color: #fff;
+    background:
+      radial-gradient(circle at 100% 0, rgba(111, 38, 143, .52), transparent 40%),
+      linear-gradient(145deg, var(--btx-night), #2f0d4d);
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(29, 8, 54, .2);
+  }
+  .profile-land__name { margin: 0; color: #fff; font-size: clamp(1.6rem, 7vw, 2.2rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; }
+  .profile-land__main { display: flex; flex-direction: column; gap: 12px; }
+  .profile-land__media { display: flex; flex-direction: column; gap: 10px; }
+  .profile-land__photo {
+    position: relative;
+    width: min(100%, 340px);
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+    overflow: hidden;
+    background: linear-gradient(160deg, #d6e6ee, #b9d3df);
+    border-radius: 16px;
+  }
+  .profile-land__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+  .profile-land__photo.is-empty img { display: none; }
+  .profile-land__initials { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(2, 74, 96, .35); font-size: 5rem; font-weight: 800; }
+  /* no celular o "Amei" fica na barra de cima */
+  html.is-handheld .profile-land__photo .paulo-template__love-button { display: none; }
+  .profile-land__photo .paulo-template__love-button { top: 10px; right: 10px; min-height: 40px; padding: 0 14px; }
+  .profile-land__metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .profile-land__metric {
+    min-width: 0;
+    padding: 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
+    background: #fff;
+    border-radius: 12px;
+  }
+  .profile-land__metric span { display: block; color: var(--ink-soft); font-size: .72rem; font-weight: 700; line-height: 1.1; }
+  .profile-land__metric svg { display: none; }
+  .profile-land__metric strong { color: var(--blue-deep); font-size: 1.45rem; line-height: 1.05; }
+  .profile-land__caption { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; }
+  .profile-land__caption strong { color: #fff; font-size: 1.05rem; line-height: 1.2; }
+  .profile-land__caption span { color: rgba(255, 255, 255, .78); font-size: .95rem; font-weight: 700; }
+  .profile-land__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .profile-land__fact { min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px; background: #fff; border-radius: 12px; }
+  .profile-land__fact-icon { flex: none; width: 32px; height: 32px; display: grid; place-items: center; color: var(--violet); background: #eff6ff; border-radius: 10px; }
+  .profile-land__fact-icon svg { width: 60%; height: 60%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .profile-land__fact > span:last-child { min-width: 0; display: flex; flex-direction: column; }
+  .profile-land__fact small { color: var(--ink-soft); font-size: .72rem; font-weight: 700; }
+  .profile-land__fact strong { color: var(--blue-deep); font-size: .92rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .profile-land__info { display: flex; flex-direction: column; gap: 14px; }
+  .profile-land__bio { padding: 12px 14px; color: var(--ink); background: #fff; border-radius: 14px; }
+  .profile-land__bio:has(.bio-timeline) { padding: 0; background: none; }
+  .profile-land__bio p { margin: 0; font-size: 1rem; line-height: 1.5; }
+  .profile-land__bio .bio-timeline { color: var(--ink); }
+  .bio-timeline.bio-timeline { --icon: 34px; }
+  .bio-timeline.bio-timeline .bio-timeline__text { font-size: .95rem; line-height: 1.35; }
+  .profile-land__info .research-startups h2 { color: #fff; }
+  .profile-land__info .research-startups__list { display: grid; }
+  .profile-land__info .research-startups a { max-width: none; }
+}
