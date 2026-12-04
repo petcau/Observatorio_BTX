@@ -1,9 +1,10 @@
 (() => {
   "use strict";
 
-  // Base gerada por data/atualizar_dados.js: índice leve + textos longos em partes
-  const DATA_VERSION = "20261204-performance";
-  const INDEX_URL = `data/publico/indice.json?v=${DATA_VERSION}`;
+  // Base gerada por data/atualizar_dados.js: índice compacto em 16 partes + textos longos em partes
+  const DATA_VERSION = "20261204-sharded-index";
+  const INDEX_MANIFEST_URL = `data/publico/indice/manifesto.json?v=${DATA_VERSION}`;
+  const INDEX_PARTS_URL = "data/publico/indice";
   const DETAILS_URL = "data/publico/detalhes";
   const INDEX_FIELDS = [
     "nome", "id", "area", "area_ia", "instituicao", "sigla",
@@ -222,18 +223,50 @@
     return [...unique.values()].sort((a, b) => collator.compare(a.nome, b.nome));
   }
 
-  // indice.json vem em colunas: { campos: [...], linhas: [[...], ...] }
+  function decodeIndexColumn(encoded, expectedLength) {
+    const binary = atob(encoded);
+    if (binary.length !== expectedLength * 2) throw new Error("Coluna compacta da base inválida");
+    const values = new Uint16Array(expectedLength);
+    for (let index = 0; index < expectedLength; index += 1) {
+      values[index] = binary.charCodeAt(index * 2) | (binary.charCodeAt(index * 2 + 1) << 8);
+    }
+    return values;
+  }
+
   async function loadResearchers() {
-    const response = await fetch(INDEX_URL);
-    if (!response.ok) throw new Error(`Falha ao carregar a base (${response.status})`);
-    const { campos, linhas } = await response.json();
-    if (!Array.isArray(campos) || !Array.isArray(linhas)) throw new Error("Estrutura da base inválida");
+    const manifestResponse = await fetch(INDEX_MANIFEST_URL);
+    if (!manifestResponse.ok) throw new Error(`Falha ao carregar o manifesto da base (${manifestResponse.status})`);
+    const manifest = await manifestResponse.json();
+    const { campos, dicionarios, partes, campos_diretos: directFields } = manifest;
+    if (!Array.isArray(campos) || !Array.isArray(partes) || !dicionarios || !Number.isInteger(directFields)) {
+      throw new Error("Estrutura do manifesto da base inválida");
+    }
+
+    const payloads = await Promise.all(partes.map(async ({ arquivo }) => {
+      const response = await fetch(`${INDEX_PARTS_URL}/${encodeURIComponent(arquivo)}?v=${DATA_VERSION}`);
+      if (!response.ok) throw new Error(`Falha ao carregar uma parte da base (${response.status})`);
+      const payload = await response.json();
+      if (!Number.isInteger(payload.registros) || !Array.isArray(payload.colunas) || payload.colunas.length !== campos.length) {
+        throw new Error("Estrutura de uma parte da base inválida");
+      }
+      return payload;
+    }));
+    const totalRows = payloads.reduce((total, payload) => total + payload.registros, 0);
+    if (totalRows !== manifest.total_registros) throw new Error("Base incompleta");
     // monta só as colunas que o painel usa (mais leve no celular)
     const columns = INDEX_FIELDS.map((field) => [field, campos.indexOf(field)]).filter(([, index]) => index >= 0);
-    const normalized = dedupeResearcherList(linhas.map((linha) => {
-      const record = {};
-      for (const [field, index] of columns) record[field] = linha[index];
-      return normalizeResearcher(record);
+    const normalized = dedupeResearcherList(payloads.flatMap((payload) => {
+      const decoded = payload.colunas.map((column, index) => index < directFields
+        ? column
+        : decodeIndexColumn(column, payload.registros));
+      return Array.from({ length: payload.registros }, (_, rowIndex) => {
+        const record = {};
+        for (const [field, index] of columns) {
+          const value = decoded[index][rowIndex];
+          record[field] = index < directFields ? value : dicionarios[field]?.[value];
+        }
+        return normalizeResearcher(record);
+      });
     }));
     if (!normalized.length) throw new Error("Base sem cientistas válidos");
     dataSourceLabel = "Base de dados do Observatório";

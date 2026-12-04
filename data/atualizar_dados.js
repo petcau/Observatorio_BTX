@@ -1206,6 +1206,7 @@ const CAMPOS_DETALHE = [
   "indice_h", "citacoes", "indice_i10", "trabalhos", "openalex", "classificacao",
   "biografia", "abstract_ai", "biografia_topicos", "tema_ia",
 ];
+const CAMPOS_DIRETOS_INDICE = 3; // id, nome e lattes_10_id; os demais usam dicionários
 const parteDoId = (id) => {
   const p = String(id || "").slice(0, 2).toLowerCase();
   return /^[0-9a-f]{2}$/.test(p) ? p : "xx";
@@ -1232,6 +1233,50 @@ function gravarPublico(saida) {
   fs.rmSync(pastaDetalhes, { recursive: true, force: true }); // remove partes antigas
   fs.mkdirSync(pastaDetalhes, { recursive: true });
   fs.writeFileSync(path.join(PUBLICO, "indice.json"), JSON.stringify(indice));
+
+  // Versão consumida pelo site: os valores repetidos ficam uma única vez no
+  // manifesto e as linhas são divididas pelo primeiro hexadecimal do id.
+  const dicionarios = {};
+  const mapas = {};
+  for (let coluna = CAMPOS_DIRETOS_INDICE; coluna < camposIndice.length; coluna += 1) {
+    const campo = camposIndice[coluna];
+    const valores = [...new Set(indice.linhas.map((linha) => linha[coluna] ?? ""))];
+    dicionarios[campo] = valores;
+    mapas[campo] = new Map(valores.map((valor, posicao) => [valor, posicao]));
+  }
+  const partesIndice = {};
+  for (const linha of indice.linhas) {
+    const inicial = String(linha[0]).charAt(0).toLowerCase();
+    const parte = /^[0-9a-f]$/.test(inicial) ? inicial : "x";
+    (partesIndice[parte] ||= []).push(linha);
+  }
+  const pastaIndice = path.join(PUBLICO, "indice");
+  fs.rmSync(pastaIndice, { recursive: true, force: true });
+  fs.mkdirSync(pastaIndice, { recursive: true });
+  const listaPartesIndice = Object.keys(partesIndice).sort().map((parte) => ({
+    arquivo: `${parte}.json`,
+    registros: partesIndice[parte].length,
+  }));
+  fs.writeFileSync(path.join(pastaIndice, "manifesto.json"), JSON.stringify({
+    versao: 1,
+    gerado_em: metadata.gerado_em,
+    total_registros: registros.length,
+    campos: camposIndice,
+    campos_diretos: CAMPOS_DIRETOS_INDICE,
+    dicionarios,
+    partes: listaPartesIndice,
+  }));
+  for (const { arquivo } of listaPartesIndice) {
+    const parte = path.basename(arquivo, ".json");
+    const linhas = partesIndice[parte];
+    const colunas = camposIndice.map((campo, coluna) => {
+      if (coluna < CAMPOS_DIRETOS_INDICE) return linhas.map((linha) => linha[coluna]);
+      const codigos = Buffer.allocUnsafe(linhas.length * 2);
+      linhas.forEach((linha, posicao) => codigos.writeUInt16LE(mapas[campo].get(linha[coluna] ?? ""), posicao * 2));
+      return codigos.toString("base64");
+    });
+    fs.writeFileSync(path.join(pastaIndice, arquivo), JSON.stringify({ registros: linhas.length, colunas }));
+  }
   for (const [parte, conteudo] of Object.entries(partes)) {
     fs.writeFileSync(path.join(pastaDetalhes, `${parte}.json`), JSON.stringify(conteudo));
   }
@@ -1260,9 +1305,13 @@ function gravarPublico(saida) {
   const tamanho = (f) => fs.statSync(f).size / 1024 / 1024;
   const arquivos = Object.keys(partes).map((p) => path.join(pastaDetalhes, `${p}.json`));
   const maior = Math.max(...arquivos.map(tamanho));
+  const arquivosIndice = listaPartesIndice.map(({ arquivo }) => path.join(pastaIndice, arquivo));
+  const tamanhoIndiceCompacto = tamanho(path.join(pastaIndice, "manifesto.json"))
+    + arquivosIndice.reduce((total, arquivo) => total + tamanho(arquivo), 0);
   console.log(
     `atualizar_dados: publico/indice.json (${tamanho(path.join(PUBLICO, "indice.json")).toFixed(1)} MB) ` +
-    `+ ${arquivos.length} partes em publico/detalhes (maior: ${(maior * 1024).toFixed(0)} KB)`
+    `| índice compacto em ${listaPartesIndice.length} partes (${tamanhoIndiceCompacto.toFixed(1)} MB) ` +
+    `| ${arquivos.length} partes em publico/detalhes (maior: ${(maior * 1024).toFixed(0)} KB)`
   );
 }
 
