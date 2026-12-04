@@ -2,7 +2,8 @@
   "use strict";
 
   // Base gerada por data/atualizar_dados.js: índice leve + textos longos em partes
-  const INDEX_URL = "data/publico/indice.json";
+  const DATA_VERSION = "20261204-performance";
+  const INDEX_URL = `data/publico/indice.json?v=${DATA_VERSION}`;
   const DETAILS_URL = "data/publico/detalhes";
   const INDEX_FIELDS = [
     "nome", "id", "area", "area_ia", "instituicao", "sigla",
@@ -223,7 +224,7 @@
 
   // indice.json vem em colunas: { campos: [...], linhas: [[...], ...] }
   async function loadResearchers() {
-    const response = await fetch(INDEX_URL, { cache: "no-cache" });
+    const response = await fetch(INDEX_URL);
     if (!response.ok) throw new Error(`Falha ao carregar a base (${response.status})`);
     const { campos, linhas } = await response.json();
     if (!Array.isArray(campos) || !Array.isArray(linhas)) throw new Error("Estrutura da base inválida");
@@ -247,7 +248,7 @@
     const prefix = id.slice(0, 2).toLowerCase();
     const part = /^[0-9a-f]{2}$/.test(prefix) ? prefix : "xx";
     try {
-      const response = await fetch(`${DETAILS_URL}/${part}.json`, { cache: "no-cache", signal: AbortSignal.timeout?.(10_000) });
+      const response = await fetch(`${DETAILS_URL}/${part}.json?v=${DATA_VERSION}`, { signal: AbortSignal.timeout?.(10_000) });
       if (!response.ok) throw new Error(`Falha ao carregar os detalhes (${response.status})`);
       const details = (await response.json())[id] || {};
       researcher.resumo = decodeEntities(details.biografia) || researcher.resumo;
@@ -260,6 +261,21 @@
       const shownBio = researcher.topicos.join(" ") || researcher.abstractAI || details.biografia;
       researcher.temBiografia = /\p{L}/u.test(validText(shownBio) || "");
       researcher.tema = decodeEntities(details.tema_ia);
+      researcher.sexo = (pick(details, "sexo") || researcher.sexo || "").toUpperCase();
+      researcher.lattesId = pick(details, "lattes_id") || researcher.lattesId;
+      researcher.orcid = pick(details, "orcid") || researcher.orcid;
+      researcher.artigos = toNumber(pick(details, "artigos"));
+      researcher.livros = toNumber(pick(details, "livros"));
+      researcher.capitulos = toNumber(pick(details, "capitulos"));
+      researcher.patentes = toNumber(pick(details, "patentes"));
+      researcher.softwares = toNumber(pick(details, "softwares"));
+      researcher.marcas = toNumber(pick(details, "marcas"));
+      researcher.indiceH = toNumber(pick(details, "indice_h"));
+      researcher.citacoes = toNumber(pick(details, "citacoes"));
+      researcher.indiceI10 = toNumber(pick(details, "indice_i10"));
+      researcher.trabalhos = toNumber(pick(details, "trabalhos"));
+      researcher.openalex = pick(details, "openalex") || researcher.openalex;
+      researcher.classificacao = pick(details, "classificacao") || researcher.classificacao;
       researcher.detailsLoaded = true;
     } catch (error) {
       console.warn("Detalhes do perfil indisponíveis:", error);

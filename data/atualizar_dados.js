@@ -1195,10 +1195,16 @@ async function main() {
 // (data/dados.html e data/ferramentas/resumos.js) e fica fora do git.
 // ---------------------------------------------------------------------------
 const PUBLICO = path.join(PASTA, "publico");
+const CAMPOS_INDICE = [
+  "id", "nome", "lattes_10_id", "formacao_ia", "graduacao",
+  "area", "area_ia", "tematica_ia", "cidade", "instituicao", "sigla",
+  "bolsa_produtividade",
+];
 const CAMPOS_DETALHE = [
-  "biografia", "abstract_ai", "abstract_ai_origem",
-  "biografia_topicos", "biografia_topicos_origem",
-  "tema_ia", "tema_ia_origem",
+  "sexo", "lattes_id", "orcid",
+  "artigos", "livros", "capitulos", "patentes", "softwares", "marcas",
+  "indice_h", "citacoes", "indice_i10", "trabalhos", "openalex", "classificacao",
+  "biografia", "abstract_ai", "biografia_topicos", "tema_ia",
 ];
 const parteDoId = (id) => {
   const p = String(id || "").slice(0, 2).toLowerCase();
@@ -1207,7 +1213,7 @@ const parteDoId = (id) => {
 
 function gravarPublico(saida) {
   const { metadata, data: registros } = saida;
-  const camposIndice = metadata.campos.filter((c) => !CAMPOS_DETALHE.includes(c));
+  const camposIndice = CAMPOS_INDICE.filter((c) => metadata.campos.includes(c));
 
   const indice = {
     metadata: { ...metadata, pipeline: undefined, campos_indice: camposIndice, campos_detalhe: CAMPOS_DETALHE },
@@ -1230,6 +1236,27 @@ function gravarPublico(saida) {
     fs.writeFileSync(path.join(pastaDetalhes, `${parte}.json`), JSON.stringify(conteudo));
   }
 
+  const pastaCarousel = path.join(PASTA, "..", "assets", "carousel");
+  const baseHistorica = JSON.parse(fs.readFileSync(path.join(PASTA, "dados_simcc_completo.json"), "utf8")).data || [];
+  const historicoPorId = new Map(baseHistorica.map((r) => [String(r.id), r]));
+  const registrosPorLattes = new Map(registros.filter((r) => r.lattes_id).map((r) => [String(r.lattes_id), r]));
+  const destaques = fs.readdirSync(pastaCarousel)
+    .filter((nome) => nome.endsWith(".webp"))
+    .map((nome) => {
+      const fotoId = path.basename(nome, ".webp");
+      const historico = historicoPorId.get(fotoId);
+      const r = historico?.lattes_id ? registrosPorLattes.get(String(historico.lattes_id)) : null;
+      return r && r.nome ? {
+        id: r.id,
+        nome: r.nome,
+        sigla: r.sigla || "",
+        instituicao: r.instituicao || "",
+        foto: `assets/carousel/${nome}`,
+      } : null;
+    })
+    .filter(Boolean);
+  fs.writeFileSync(path.join(PUBLICO, "destaques.json"), JSON.stringify({ destaques }));
+
   const tamanho = (f) => fs.statSync(f).size / 1024 / 1024;
   const arquivos = Object.keys(partes).map((p) => path.join(pastaDetalhes, `${p}.json`));
   const maior = Math.max(...arquivos.map(tamanho));
@@ -1239,7 +1266,11 @@ function gravarPublico(saida) {
   );
 }
 
-main().catch((erro) => {
+const executar = process.argv.includes("--public-only")
+  ? Promise.resolve().then(() => gravarPublico(JSON.parse(fs.readFileSync(SAIDA, "utf8"))))
+  : main();
+
+executar.catch((erro) => {
   console.error(`atualizar_dados: ERRO — ${erro.message}`);
   process.exit(1);
 });

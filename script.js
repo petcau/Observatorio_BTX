@@ -1,7 +1,6 @@
 (() => {
-  const INDEX_URL = "data/publico/indice.json";
+  const HIGHLIGHTS_URL = "data/publico/destaques.json?v=20261204-performance";
   const CAROUSEL_MIN_PHOTOS = 8;
-  const CAROUSEL_PHOTO_TIMEOUT = 7_000;
   // Fotos locais usadas só no destaque do topo (os nomes dos arquivos são ids da base antiga)
   const CAROUSEL_APPROVED_PHOTO_IDS = new Set([
     "22fc7ca5-1f2f-4c66-9876-44659f00a80c",
@@ -406,36 +405,6 @@
     return copy;
   }
 
-  function photoURL(researcher) {
-    const lattes10Id = validText(researcher.lattes_10_id);
-    return lattes10Id
-      ? `https://servicosweb.cnpq.br/wspessoa/servletrecuperafoto?tipo=1&id=${encodeURIComponent(lattes10Id)}`
-      : null;
-  }
-
-  function preloadCarouselPhoto(researcher) {
-    const photo = photoURL(researcher);
-    if (!photo) return Promise.resolve(null);
-
-    return new Promise((resolve) => {
-      const image = new Image();
-      const timer = window.setTimeout(() => resolve(null), CAROUSEL_PHOTO_TIMEOUT);
-
-      image.onload = () => {
-        window.clearTimeout(timer);
-        resolve(image.naturalWidth >= 40 && image.naturalHeight >= 40 ? { ...researcher, carouselPhoto: photo } : null);
-      };
-
-      image.onerror = () => {
-        window.clearTimeout(timer);
-        resolve(null);
-      };
-
-      image.decoding = "async";
-      image.src = photo;
-    });
-  }
-
   function carouselCardMarkup(researcher) {
     const name = validText(researcher.nome) || "Cientista";
     const institution = validText(researcher.sigla) || validText(researcher.instituicao) || "Bahia";
@@ -449,25 +418,22 @@
     </a>`;
   }
 
-  // indice.json vem em colunas: { campos: [...], linhas: [[...], ...] }
+  // Manifesto pequeno, gerado junto com a base, com cientistas que possuem foto local.
   async function loadCarouselRecords() {
-    const response = await fetch(INDEX_URL, { cache: "no-cache" });
-    if (!response.ok) throw new Error(`Falha ao carregar a base (${response.status})`);
-    const { campos, linhas } = await response.json();
-    const keys = ["id", "nome", "lattes_10_id", "sigla", "instituicao"];
-    return linhas.map((linha) => Object.fromEntries(keys.map((key) => [key, linha[campos.indexOf(key)]])));
+    const response = await fetch(HIGHLIGHTS_URL);
+    if (!response.ok) throw new Error(`Falha ao carregar os destaques (${response.status})`);
+    const { destaques } = await response.json();
+    if (!Array.isArray(destaques)) throw new Error("Manifesto de destaques inválido");
+    return destaques.map((item) => ({ ...item, carouselPhoto: item.foto }));
   }
 
   async function initializeScientistCarousel() {
     if (!carouselTrack) return;
 
     try {
-      const researchers = (await loadCarouselRecords())
-        .filter((item) => validText(item.id)
-          && validText(item.nome)
-          && validText(item.lattes_10_id));
-      const candidates = shuffle(researchers).slice(0, 48);
-      const loaded = (await Promise.all(candidates.map(preloadCarouselPhoto))).filter(Boolean).slice(0, 18);
+      const loaded = shuffle(await loadCarouselRecords())
+        .filter((item) => validText(item.id) && validText(item.nome) && validText(item.carouselPhoto))
+        .slice(0, 18);
       if (loaded.length < CAROUSEL_MIN_PHOTOS) throw new Error("Poucas fotos carregadas para o carrossel");
 
       carouselTrack.innerHTML = [...loaded, ...loaded].map(carouselCardMarkup).join("");
