@@ -42,6 +42,7 @@ const FUNDOS = {
   "upver": "escuro",
   "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia": "#0b6655",
   "praticonfe": "#004de7",
+  "raiz-brasil-agro": "escuro",
   "room-connect": "escuro",
   "ae-comunicacao": "#aa529e"
 };
