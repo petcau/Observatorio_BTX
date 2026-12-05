@@ -37,6 +37,7 @@ const FUNDOS = {
   "eletroid": "escuro",
   "howl-marketing-e-vendas-ltda": "escuro",
   "maker-lab-3d": "escuro",
+  "plenassolucoes": "escuro",
   "quero-ser-interprete": "escuro",
   "upver": "escuro",
   "participe-ai-plataforma-que-conecta-solucoes-sustentaveis-e-tecnologia": "#0b6655",
