@@ -33,6 +33,7 @@ const FUNDOS = {
   "uze-collection-center": "escuro",
   "solidario-educacao-e-tecnologias-esg": "#001c32",
   "canteiro-circular": "escuro",
+  "dyna-tecnologia": "escuro",
   "eletroid": "escuro",
   "maker-lab-3d": "escuro",
   "quero-ser-interprete": "escuro",
