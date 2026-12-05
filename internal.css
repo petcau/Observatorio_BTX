@@ -1564,6 +1564,7 @@ body[data-page="perfil"] .internal-shell {
   max-height: none;
   margin: 0 auto;
   display: block;
+  cursor: zoom-in;
   border-radius: 18px;
   box-shadow: 0 18px 48px rgba(2,74,96,.12);
   opacity: 1;
@@ -1571,6 +1572,53 @@ body[data-page="perfil"] .internal-shell {
 }
 
 .numbers-gallery__stage img.is-switching { opacity: .35; }
+
+body.infographic-lightbox-open { overflow: hidden; }
+.infographic-lightbox[hidden] { display: none; }
+.infographic-lightbox {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  padding: clamp(10px, 2vw, 28px);
+  display: grid;
+  place-items: center;
+  background: rgba(12, 4, 28, .94);
+  backdrop-filter: blur(8px);
+}
+.infographic-lightbox img {
+  position: absolute;
+  inset: 12px;
+  width: calc(100% - 24px);
+  max-width: none;
+  height: calc(100% - 24px);
+  max-height: none;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.infographic-lightbox__close {
+  position: fixed;
+  z-index: 1;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font: 400 2rem/1 system-ui, sans-serif;
+  background: rgba(42, 13, 67, .92);
+  border: 2px solid rgba(255, 255, 255, .78);
+  border-radius: 50%;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .32);
+  cursor: pointer;
+}
+.infographic-lightbox__close:hover,
+.infographic-lightbox__close:focus-visible {
+  background: var(--orange);
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
 .data-status { min-height: 58px; width: max-content; max-width: 100%; margin-top: 28px; padding: 0 18px; display: flex; align-items: center; gap: 11px; color: var(--violet); background: white; border: 1px solid var(--line); border-radius: 999px; font-weight: 750; }
 .data-status__pulse { width: 10px; height: 10px; background: var(--magenta); border-radius: 50%; animation: data-pulse 1s ease infinite alternate; }
 .data-status.is-error { width: min(100%, 680px); padding: 18px 22px; flex-direction: column; align-items: flex-start; color: #1e40af; border-radius: 16px; }
