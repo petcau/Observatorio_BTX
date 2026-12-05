@@ -35,6 +35,7 @@ const FUNDOS = {
   "canteiro-circular": "escuro",
   "dyna-tecnologia": "escuro",
   "eletroid": "escuro",
+  "howl-marketing-e-vendas-ltda": "escuro",
   "maker-lab-3d": "escuro",
   "quero-ser-interprete": "escuro",
   "upver": "escuro",
